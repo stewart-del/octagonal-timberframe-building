@@ -146,7 +146,13 @@ body>header #toggleControls{margin-left:0}
  body>header>div:first-child{grid-column:1;grid-row:1}
  body>header #toggleControls{grid-column:2;grid-row:1;min-height:30px}
  .workspace-actions{grid-column:1/-1;grid-row:2;margin:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .workspace-actions button{font-size:12px;min-width:0;min-height:38px;padding:6px}
+/* TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002 */
+ /* TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004 */
+ .workspace-actions{grid-template-columns:.88fr .65fr 1.3fr 1.25fr;gap:4px}
+ @media(max-width:520px){.workspace-actions button.primary-button{white-space:normal;line-height:1.07;overflow-wrap:normal}}
+ /* TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004 */
+ .workspace-actions button{font-size:clamp(10px,3vw,12px);min-width:0;min-height:38px;padding:4px}
+ /* TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002 */
 }
 /* TIMESTAMP END 2026-11-10T17:47:18-05:00 | REVISION R000001 */
 /* TIMESTAMP START 2026-12-12T18:40:29-05:00 | REVISION R000001 */
@@ -168,7 +174,13 @@ body>header #toggleControls{margin-left:0}
 <header><div><h1>Octagonal Timberframe Building</h1><p id="modelSummary">Explore the frame · investigate a connection · inspect a timber</p></div><span class="badge" id="modelRevisionBadge">Proposed step-lap</span><div class="header-actions"><button id="materialsButton" class="primary-button">Materials list</button><button id="plansButton" class="primary-button">Architectural plans</button><button id="allCutAngles">Cut list</button><button id="scheduleButton">Parts schedule</button><details class="menu-disclosure"><summary>Export</summary><div class="menu-content"><button id="downloadCSV">Parts CSV</button><button id="downloadJSON">Selected model JSON</button><a id="modelVariantAssembled" href="downloads/Octagon-PROPOSED-step-lap-assembled.glb" download>Selected assembled GLB</a><a id="modelVariantExploded" href="downloads/Octagon-PROPOSED-step-lap-exploded.glb" download>Selected exploded GLB</a></div></details></div><!-- TIMESTAMP START 2026-11-10T16:22:44+00:00 | REVISION R000008 -->
 <!-- TIMESTAMP START 2026-11-10T17:47:18-05:00 | REVISION R000001 -->
 <nav class="workspace-actions" aria-label="Plans and joint inspection">
+<!-- TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
+<!-- TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
+<button id="footingsTop" type="button" class="primary-button" aria-controls="modelViewport" disabled>Footings</button>
+<button id="porchTop" type="button" class="primary-button" aria-controls="modelViewport" disabled>Porch</button>
+<!-- TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
 <button id="openPlansTop" type="button" class="primary-button" aria-controls="plansModal" disabled>Architectural Plans</button>
+<!-- TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
 <button id="jointInspectionTop" type="button" class="primary-button" aria-controls="controlDock" disabled>Joint Inspection</button>
 </nav>
 <!-- TIMESTAMP END 2026-11-10T17:47:18-05:00 | REVISION R000001 -->
@@ -212,7 +224,9 @@ body>header #toggleControls{margin-left:0}
 <!-- TIMESTAMP END 2026-11-03T12:04:27-05:00 | REVISION R005002 -->
 <!-- TIMESTAMP END 2026-11-02T21:09:01-05:00 | REVISION R004877 -->
 <!-- TIMESTAMP START 2026-11-02T14:22:13-05:00 | REVISION R004792 -->
-<section class="section" id="mudroomControls"><h2>Sunken porch</h2><label class="checkline"><input id="layerMudroom" type="checkbox" checked> Show porch</label><p class="description">8 × 8 ft inside · one step below the main floor · slopes outward to a drain grate</p><div class="mini-actions"><button id="viewMudroom">View porch</button><button id="lookInsideMudroom" aria-pressed="false">Hide porch roof</button></div><p class="description" id="mudroomStatus" role="status">Open porch · roof shown</p></section>
+<!-- TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
+<section class="section" id="mudroomControls"><h2>West &amp; northwest porch</h2><label class="checkline"><input id="layerMudroom" type="checkbox" checked> Show porch</label><p class="description">Two square bays, 6 in below the west door. Follow the level turns to the north stair. Eight treads descend east to grade.</p><div class="mini-actions"><button id="viewMudroom">View porch</button><button id="northStair">North stair</button><button id="porchPlans">Porch plans</button><button id="lookInsideMudroom" aria-pressed="false">Hide porch roof</button></div><p class="description" id="mudroomStatus" role="status">Open porch · roof shown</p></section>
+<!-- TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
 <!-- TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792 -->
 <details class="section" id="browsePieces" open><summary>Find a piece</summary><input id="search" class="search" placeholder="ID, type or member name" aria-label="Search pieces"><div id="partCount" class="count-line"></div><div id="partList" class="parts"></div></details>
 <details class="section"><summary>Visible member groups</summary><div id="groupList" class="groups"></div><div class="mini-actions"><button id="constructionAids" aria-pressed="false">Show construction aids</button><button id="allPermanent">Complete building</button><button id="allGroups">Show all</button><button id="hidePieces">Hide all</button></div></details>
@@ -223,7 +237,9 @@ body>header #toggleControls{margin-left:0}
 <!-- TIMESTAMP END 2026-11-01T23:19:38-05:00 | REVISION R004668 -->
 </aside>
 <!-- TIMESTAMP START 2026-11-01T23:06:10-05:00 | REVISION R004659 -->
-<!-- TIMESTAMP START 2026-11-03T08:08:16-05:00 | REVISION R004938 --><section class="viewport" id="modelViewport" tabindex="-1" aria-label="Interactive three-dimensional model"><div class="viewport-stage"><canvas id="scene" tabindex="0" aria-label="Octagon 3D model. Choose Free / WASD to travel and move the mouse to look. Q and E move down and up. Press Escape to release the mouse. In Orbit, drag to rotate."></canvas><div id="labels"></div><div id="loadReviewOverlay" aria-label="Applied self-weight and unresolved connection markers" hidden></div><div id="loadReviewViewportLegend" hidden>Applied timber self-weight only · red width = force, not pressure · ! unresolved review locations · unflagged ≠ safe</div><div id="pieceCenter" class="center-marker" hidden><span id="pieceCenterLabel"></span></div><div class="axis-key">Site west: porch / door · North: P0–P1</div><div class="hint" id="viewHint">Drag to orbit · wheel / pinch to zoom · click a piece</div><div class="legend"><span><i style="background:#a47748"></i>Frame</span><span><i style="background:#208caa"></i>Selected</span><span><i style="background:#363c40"></i>Temporary</span></div><div id="error"></div></div><div class="viewport-toolbar">
+<!-- TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
+<!-- TIMESTAMP START 2026-11-03T08:08:16-05:00 | REVISION R004938 --><section class="viewport" id="modelViewport" tabindex="-1" aria-label="Interactive three-dimensional model"><div class="viewport-stage"><canvas id="scene" tabindex="0" aria-label="Octagon 3D model. Choose Free / WASD to travel and move the mouse to look. Q and E move down and up. Press Escape to release the mouse. In Orbit, drag to rotate."></canvas><div id="labels"></div><div id="loadReviewOverlay" aria-label="Applied self-weight and unresolved connection markers" hidden></div><div id="loadReviewViewportLegend" hidden>Applied timber self-weight only · red width = force, not pressure · ! unresolved review locations · unflagged ≠ safe</div><div id="pieceCenter" class="center-marker" hidden><span id="pieceCenterLabel"></span></div><div class="axis-key">West door · Northwest porch · North stair</div><div id="footingCaption" hidden style="position:absolute;left:12px;top:12px;max-width:min(405px,85%);padding:10px 13px;border-radius:8px;background:#fffcf4f2;color:#263a4a;box-shadow:0 2px 12px #263a4a18;font-size:13px"><strong>31 square footings · Concept study</strong><br>52 in of buried shaft + 8 in of concrete pad. Depth and bearing require site review.<div class="mini-actions" style="margin-top:6px"><button id="showPadPlan">Plan &amp; quantities</button><button id="leavePads">Full building</button></div></div><div class="hint" id="viewHint">Drag to orbit · wheel / pinch to zoom · click a piece</div><div class="legend"><span><i style="background:#a47748"></i>Frame</span><span><i style="background:#208caa"></i>Selected</span><span><i style="background:#363c40"></i>Temporary</span></div><div id="error"></div></div><div class="viewport-toolbar">
+<!-- TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
 <!-- TIMESTAMP START 2026-11-06T03:14:49+00:00 | REVISION R000083 -->
 <!--__PUBLICATION_STATUS__-->
 <!-- TIMESTAMP END 2026-11-06T03:14:49+00:00 | REVISION R000083 -->
@@ -298,7 +314,11 @@ body>header #toggleControls{margin-left:0}
 <div class="modal step-lap-modal" id="stepLapModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="stepLapTitle"><div class="modal-card"><div class="modal-head"><h2 id="stepLapTitle">Proposed step-lap joinery</h2><button id="closeStepLap">Close comparison</button></div><div class="step-lap-toolbar"><label>Joint <select id="stepLapPair"></select></label><label>View <select id="stepLapView"><option value="iso">Isometric</option><option value="top">Top</option><option value="section">Longitudinal center section</option></select></label><label><input type="checkbox" id="stepLapExplode"> Lift rafter for inspection</label><label><input type="checkbox" id="stepLapRemoved"> Show removed and restored wood</label><label><input type="checkbox" id="stepLapNormals"> Contact face normals</label><button id="stepLapReset">Reset view</button></div><div class="step-lap-scroll"><p class="step-lap-note"><strong>Real proposed mating-cut geometry.</strong> Geometry review only—not fabrication approved. This comparison does not change the main model selection. Main plans and self-weight follow that selection; baseline force markers are not applied to proposed geometry.</p><div id="stepLapState" class="step-lap-state" role="status"></div><div class="step-lap-grid"><div id="stepLapCurrent"></div><div id="stepLapProposed"></div></div><div class="step-lap-key"><span><i style="background:#789b92"></i>Rafter</span><span><i style="background:#c59d68"></i>Receiving timber</span><span><i style="background:#d67c2e"></i>Removed wood</span><span><i style="background:#4b9b71"></i>Restored within original stock</span><span><i style="background:#a84762"></i>Contact normals, not forces</span></div><p class="step-lap-note">Both views use the same local crop and scale. Cut edges at the crop boundary are not new timber cuts. In the section view, lines are actual mesh intersections with the longitudinal center plane. The exploded view lifts only the rafter 6 in for inspection; it is not an assembly instruction.</p><details><summary>Chosen parameters and measured geometry</summary><p class="step-lap-note">Dimensions are chosen design assumptions, not measurements from the reference image or verified construction details. Areas below are geometric measurements at named sections, not whole-member minimum sections or strength checks. The complete contact and neighbor audit remains in the JSON download.</p><table><thead><tr><th>Parameter or result</th><th>Value and basis</th></tr></thead><tbody id="stepLapMetrics"></tbody></table></details><details><summary>Limits and unresolved design inputs</summary><ul id="stepLapLimitations"></ul><p class="step-lap-note">The owner-uploaded timber-frame manual has not been read. The independently checked external TFEC reference is not a substitute for that attachment or a professional review.</p></details><div class="selection-actions"><button id="stepLapSVG">Download proposed view SVG</button><button id="stepLapJSON">Download proposed pair JSON</button><a href="downloads/Octagon-PROPOSED-step-lap-model.json" download>Proposed full-model JSON</a></div><p class="step-lap-note">Comparison downloads are separate from the baseline and named PROPOSED-NOT-FABRICATION.</p></div></div></div>
 <div class="modal" id="cutAnglesModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cutAnglesTitle"><div class="modal-card"><div class="modal-head"><h2 id="cutAnglesTitle">Cut angles</h2><button id="closeCutAngles">Close cut angles</button></div><div class="cut-angle-toolbar"><button id="cutAnglesAll">All pieces</button><button id="cutAnglesCSV">Download CSV</button><button id="cutAnglesJSON">Download full JSON</button></div><p class="plans-note" id="cutAnglesSummary" role="status"></p><p class="plans-note">Angles measured from the selected model's actual planar faces and stock axes. These are geometric angles, not saw settings or a verified manufacturing cut list. Cut depth and joint capacity require separate verification. The full list includes frame and room-layer meshes; components without recorded stock axes show unavailable reference angles.</p><div id="cutAnglesScroll" class="cut-angle-scroll"><div id="cutFaceSketch"></div><div id="cutAnglesContent"></div></div></div></div>
 <!-- TIMESTAMP START 2026-11-03T12:04:27-05:00 | REVISION R005002 -->
-<div class="modal" id="pierModal" role="dialog" aria-modal="true" aria-labelledby="pierTitle"><div class="modal-card"><div class="modal-head"><h2 id="pierTitle">17-pier setting-out</h2><button id="closePierModal">Close</button></div><button id="printPiers">Print setting-out</button><button id="downloadPiers">Download SVG</button><!-- TIMESTAMP START 2026-11-05T04:09:58+00:00 | REVISION R000018 --><details open><summary>Concrete and forming takeoff</summary><label>Concrete order allowance (%) <input id="concreteAllowance" type="number" min="0" max="100" step="0.5" value="10"></label><label>Round form actual inside diameter (in; blank = nominal 16) <input id="tubeInsideDiameter" type="number" min="1" max="60" step="0.125" placeholder="16 nominal"></label><p id="concreteInputStatus" role="status"></p><button id="downloadConcrete">Download pier / concrete CSV</button><div id="concreteTakeoff" style="overflow-x:auto"></div></details><!-- TIMESTAMP END 2026-11-05T04:09:58+00:00 | REVISION R000018 --><div id="pierDrawing"></div></div></div><style>#pierDrawing>svg{width:100%;height:auto}@media print{body.pier-print> :not(#pierModal){display:none!important}body.pier-print #pierModal{display:block!important;position:static!important;background:white}body.pier-print #pierModal button{display:none!important}}</style><script type="application/json" id="model-data">__PARTS_JSON__</script>
+<!-- TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
+<!-- TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
+<div class="modal" id="pierModal" role="dialog" aria-modal="true" aria-labelledby="pierTitle"><div class="modal-card"><div class="modal-head"><h2 id="pierTitle">Pier setting-out and square footings</h2><button id="closePierModal">Close</button></div><button id="printPiers">Print setting-out</button><button id="downloadPiers">Download SVG</button><!-- TIMESTAMP START 2026-11-05T04:09:58+00:00 | REVISION R000018 --><details><summary>Concrete and forming takeoff · Download CSV</summary><label>Concrete order allowance (%) <input id="concreteAllowance" type="number" min="0" max="100" step="0.5" value="10"></label><label>Round form actual inside diameter (in; blank = nominal 16) <input id="tubeInsideDiameter" type="number" min="1" max="60" step="0.125" placeholder="16 nominal"></label><p id="concreteInputStatus" role="status"></p><button id="downloadConcrete">Download pier / concrete CSV</button><div id="concreteTakeoff" style="overflow-x:auto"></div></details><!-- TIMESTAMP END 2026-11-05T04:09:58+00:00 | REVISION R000018 --><div id="pierDrawing"></div></div></div><style>#pierDrawing>svg{width:100%;height:auto}@media print{body.pier-print> :not(#pierModal){display:none!important}body.pier-print #pierModal{display:block!important;position:static!important;background:white}body.pier-print #pierModal button{display:none!important}}</style><script type="application/json" id="model-data">__PARTS_JSON__</script>
+<!-- TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
+<!-- TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
 <!-- TIMESTAMP END 2026-11-03T12:04:27-05:00 | REVISION R005002 -->
 <script>
 'use strict';
@@ -469,7 +489,18 @@ const canonicalPartId=id=>DATA.component_id_history?.[id]||id;
 // TIMESTAMP START 2026-11-05T12:40:59+00:00 | REVISION R000041
 const schematicLayout=MODEL_CONTEXT.parametricLayouts?.schematicLayout||OctagonFloorFoundation.roomLayout(DATA,OctagonWallJoinery.applyLayout(TimberSchematicWalls.build(parts),MODEL_CONTEXT.wallJoinery),FLOOR_FOUNDATION_DATA);
 const rawMudroomLayout=MODEL_CONTEXT.parametricLayouts?.mudroomLayout||OctagonMudroom.build(DATA);
-const schematicParts=MODEL_CONTEXT.parametricLayouts?.components||OctagonArchitecture.compose(DATA,[...schematicLayout.components,...TimberRoofCoverings.build(DATA).components,...rawMudroomLayout.components],FLOOR_FOUNDATION_DATA.architecture).components;
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+const wrap=FLOOR_FOUNDATION_DATA.wrapPorch;
+function revisedParametricParts(layout){
+ if(!layout||!wrap)return layout?.components;
+ const retired=new Set(wrap.retired);
+ const kept=layout.components.filter(p=>!retired.has(p.id)&&!/^MUD-(?:SILL|LANDING|STAIR|ENTRY|GUARD|BENCH|COAT|FRONT|PAN|CHANNEL|GRATE|DRAIN|FLOOR|SIDE|SUPPORT)-?/.test(p.id));
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+ return kept.concat(FLOOR_FOUNDATION_DATA.architecture.parts.filter(p=>p.wrapPorch||p.padFor));
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
+}
+const schematicParts=revisedParametricParts(MODEL_CONTEXT.parametricLayouts)||OctagonArchitecture.compose(DATA,[...schematicLayout.components,...TimberRoofCoverings.build(DATA).components,...rawMudroomLayout.components],FLOOR_FOUNDATION_DATA.architecture).components;
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP START 2026-12-12T18:40:29-05:00 | REVISION R000001
 if(!MODEL_CONTEXT.parametric)for(const part of schematicParts){
  const fit=FLOOR_FOUNDATION_DATA.entryFit?.[part.id];
@@ -478,7 +509,32 @@ if(!MODEL_CONTEXT.parametric)for(const part of schematicParts){
 // TIMESTAMP END 2026-12-12T19:09:46-05:00 | REVISION R000004
 }
 // TIMESTAMP END 2026-12-12T18:40:29-05:00 | REVISION R000001
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
 const mudroomLayout={...rawMudroomLayout,components:schematicParts.filter(p=>p.mudroomRole||p.mudroomRoof||p.displayRole==='mudroom')};
+if(wrap){
+ const existing=new Set(mudroomLayout.components.map(p=>p.id));
+ const seats=id=>id?.replace(/^MUD-SILL-/,'WRAP-SEAT-');
+ mudroomLayout.joinery={joints:(rawMudroomLayout.joinery?.joints||[])
+  .map(j=>({...j,donor:seats(j.donor),receiver:seats(j.receiver)}))
+  .filter(j=>existing.has(j.donor)&&existing.has(j.receiver))};
+ mudroomLayout.dimensions={...mudroomLayout.dimensions,clearWidthM:wrap.side,clearDepthM:wrap.side,
+  backFloorY_M:wrap.deck,frontFloorY_M:wrap.deck,floorSlope:0,floorFallM:0,stairWidthM:wrap.side,
+  stairRiserCount:9,stairRiserM:wrap.rise,stairTreadM:wrap.run};
+ mudroomLayout.floorHeight=()=>wrap.deck;
+ mudroomLayout.notes=['Square west and northwest bays linked by level landings. The stair ascends west along the north wall.'];
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+ const foundation=schematicLayout.foundation;
+ foundation.pads=schematicParts.filter(p=>p.padFor);
+ foundation.piers=foundation.piers.map(p=>({...p,embedDepthM:wrap.foundationStudy.shaft,footing:'PAD-'+p.id}));
+ foundation.warnings=FLOOR_FOUNDATION_DATA.layout.warnings;
+ PLAN_DATA.wrapPorch=wrap;
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
+ PLAN_DATA.wrapParts=mudroomLayout.components.filter(p=>p.wrapPorch||/^MUD-(POST|BRACE|THRESHOLD)-/.test(p.id));
+ for(const p of schematicParts){
+  if(!p.wrapPorch&&(p.mudroomRoof||p.mudroomRole==='roof'||/^MUD-(?:POST|BRACE|PEG|RAFTER|HEADER|PLATE|ROOF)-/.test(p.id)||/PORCH[LRA-]/.test(p.id)))p.mudroomScreen=true;
+ }
+}
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP END 2026-11-05T12:40:59+00:00 | REVISION R000041
 // TIMESTAMP END 2026-11-03T13:30:29-05:00 | REVISION R005026
 // TIMESTAMP END 2026-11-02T20:38:50-05:00 | REVISION R004870
@@ -920,7 +976,9 @@ function requestCameraRender(){
 // TIMESTAMP END 2026-11-08T22:10:22-05:00 | REVISION R000002
 // TIMESTAMP START 2026-11-03T07:02:34-05:00 | REVISION R004905
 // TIMESTAMP START 2026-11-03T12:04:27-05:00 | REVISION R005002
-function logicalPieceId(id){return /^(PIER-(C|[0-7]|MID-[0-7])|MUD-SUPPORT-(L|R)-(BACK|FRONT))(-BELOW)?$/.test(id)?id.replace(/-BELOW$/,''):id;}
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+function logicalPieceId(id){return /^(PIER-(C|[0-7]|MID-[0-7])|MUD-SUPPORT-(?:[0-9]+|(L|R)-(BACK|FRONT)))(-BELOW)?$/.test(id)?id.replace(/-BELOW$/,''):id;}
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP END 2026-11-03T12:04:27-05:00 | REVISION R005002
 // TIMESTAMP START 2026-11-10T13:53:58+00:00 | REVISION R000003
 const columnMembers=new Map(),columnCenters=new Map();
@@ -938,7 +996,9 @@ function columnCenter(p){
 }
 // TIMESTAMP END 2026-11-10T13:53:58+00:00 | REVISION R000003
 // TIMESTAMP START 2026-11-03T12:04:27-05:00 | REVISION R005002
-function isColumn(p){return /^(PIER-(C|[0-7]|MID-[0-7])|MUD-SUPPORT-(L|R)-(BACK|FRONT))(-BELOW)?$/.test(p.id);}
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+function isColumn(p){return /^(PIER-(C|[0-7]|MID-[0-7])|MUD-SUPPORT-(?:[0-9]+|(L|R)-(BACK|FRONT)))(-BELOW)?$/.test(p.id);}
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP END 2026-11-03T12:04:27-05:00 | REVISION R005002
 // TIMESTAMP START 2026-11-10T13:53:58+00:00 | REVISION R000003
 function isSelectedMember(p) {return selectedPartIds.size>0&&selectedPartIds.has(logicalPieceId(p.id));}
@@ -1198,14 +1258,94 @@ function fallbackFaceEdges(p, tri) {
   cached.faces.set(key, result);return result;
 }
 
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+// A software depth buffer keeps the porch, rail gaps and stair visible in the
+// right order in browsers without WebGL. Reuse screen storage between poses.
+// Detailed inspection and ghosted multi-selection use the original edge renderer.
+let softwareFrame=null;
+function drawDepthFrame(items){
+ const W=canvas.width,H=canvas.height,sz=W*H;
+ if(!softwareFrame||softwareFrame.image.width!==W||softwareFrame.image.height!==H){
+  const image=fallback.createImageData(W,H);
+  softwareFrame={image,z:new Float32Array(sz),owners:new Uint32Array(sz),projected:new Float64Array(0)};
+ }
+ const {image,z,owners}=softwareFrame,bytes=image.data;
+ for(let i=0;i<bytes.length;i+=4){bytes[i]=241;bytes[i+1]=243;bytes[i+2]=237;bytes[i+3]=255;}
+ z.fill(0);owners.fill(0);
+ const M=VP;
+ let drawn=0,faces=0,projectedVertices=0;
+ for(let pass=0;pass<2;pass++){
+  for(let index=0;index<items.length;index++){
+   const p=items[index];
+   if((p.displayOpacity<1?1:0)!==pass||!isShown(p))continue;
+   const vertices=p.vertices,triangles=p.triangles;
+   if(!vertices?.length||!triangles?.length)continue;
+   const [dx,dy,dz]=offset(p),base=isSelectedMember(p)?[.12,.62,.75]:partDisplayColor(p),alpha=selectionAlpha(p);
+   if(softwareFrame.projected.length<vertices.length*3)softwareFrame.projected=new Float64Array(vertices.length*3);
+   const points=softwareFrame.projected;
+   ++drawn;projectedVertices+=vertices.length;
+   for(let j=0;j<vertices.length;j++){
+    const v=vertices[j],x=v[0]+dx,y=v[1]+dy,h=v[2]+dz,t=M[3]*x+M[7]*y+M[11]*h+M[15],inv=t>.0005?1/t:0;
+    points[3*j]=(1+(M[0]*x+M[4]*y+M[8]*h+M[12])*inv)*W/2;
+    points[3*j+1]=(1-(M[1]*x+M[5]*y+M[9]*h+M[13])*inv)*H/2;
+    points[3*j+2]=inv;
+   }
+   for(let j=0;j<triangles.length;j++){
+    const tri=triangles[j],a=3*tri[0],b=3*tri[1],c=3*tri[2];
+    const ax=points[a],ay=points[a+1],bx=points[b],by=points[b+1],cx=points[c],cy=points[c+1];
+    const az=points[a+2],bz=points[b+2],cz=points[c+2];
+    if(!az||!bz||!cz)continue;
+    const ux=bx-ax,uy=by-ay,vx=cx-ax,vy=cy-ay,det=ux*vy-uy*vx;
+    if(Math.abs(det)<1e-9)continue;
+    const l=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5)),r=Math.min(W-1,Math.floor(Math.max(ax,bx,cx)-.5));
+    const top=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),bottom=Math.min(H-1,Math.floor(Math.max(ay,by,cy)-.5));
+    if(l>r||top>bottom)continue;
+    faces++;
+    const du=vy/det,dv=-uy/det;
+    let color;
+    for(let y=top;y<=bottom;y++){
+     const yy=y+.5-ay;
+     let u=du*(l+.5-ax)-vx*yy/det,v=dv*(l+.5-ax)+ux*yy/det;
+     for(let x=l,at=y*W+l;x<=r;x++,at++,u+=du,v+=dv){
+      if(u< -1e-9||v< -1e-9||u+v>1.000000001)continue;
+      const depth=az+u*(bz-az)+v*(cz-az);
+      if(depth<=z[at])continue;
+      if(!color){
+       const A=vertices[tri[0]],B=vertices[tri[1]],C=vertices[tri[2]];
+       color=surfaceDisplayColor(base,cross(vsub(B,A),vsub(C,A))).map(t=>255*t);
+      }
+      z[at]=depth;owners[at]=index+1;
+      for(let k=0;k<3;k++)bytes[4*at+k]=alpha*color[k]+(1-alpha)*bytes[4*at+k];
+     }
+    }
+   }
+  }
+ }
+ if(edgesOn){
+  for(let i=W+1;i<sz;i++){
+   if(!owners[i]||(owners[i]===owners[i-1]&&owners[i]===owners[i-W]))continue;
+   for(let k=0;k<3;k++)bytes[4*i+k]*=.59;
+  }
+ }
+ fallback.putImageData(image,0,0);
+ const stats=canvasRenderer.stats;
+ Object.assign(stats,{parts:drawn,faces,projectedVertices,completed:stats.completed+1,phase:'complete',pending:false});
+}
 function drawFallback() {
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
   // TIMESTAMP START 2026-11-08T22:10:22-05:00 | REVISION R000002
   const projection=VP.slice(),eye=basis.eye.slice(),frameWidth=width,frameHeight=height,contrast=highContrast;
   const edgeColors=[memberEdgeColor(false),memberEdgeColor(true)];
 // TIMESTAMP START 2026-12-12T19:09:46-05:00 | REVISION R000004
   const sheet=activeSheet(),items=[...parts,...schematicParts];
   if(sheet){const i=items.findIndex(p=>p.id===sheet.id);if(i>=0)items[i]=sheet;}
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+  if((!selected||!showHollows)&&selectedPartIds.size<=1&&navigation==='orbit'&&fallback.createImageData){
+   drawDepthFrame(items);
+   return Promise.resolve(true);
+  }
   return canvasRenderer.render({parts:items,width:frameWidth,height:frameHeight,dpr,isShown,offset,opacity:selectionAlpha,highlighted:isSelectedMember,edges:edgesOn,lineWidth:contrast?1:.4,featureEdges,
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
     cachedEdges:p=>p.partialSheet||MODEL_CONTEXT.parametric||p.windowMotion==='sash'?null:MODEL_CONTEXT.meshCache?.get(p.id),
 // TIMESTAMP END 2026-12-12T19:09:46-05:00 | REVISION R000004
     project:p=>{const q=[0,0,0,0];for(let r=0;r<4;r++)q[r]=projection[r]*p[0]+projection[4+r]*p[1]+projection[8+r]*p[2]+projection[12+r];if(q[3]<=.0005)return null;return {x:(q[0]/q[3]+1)*frameWidth/2,y:(1-q[1]/q[3])*frameHeight/2,distance:Math.hypot(p[0]-eye[0],p[1]-eye[1],p[2]-eye[2])};},
@@ -1313,7 +1453,10 @@ function applyDisplayPreset(key,{preserveMotion=false}={}){
 // TIMESTAMP END 2026-11-10T13:53:58+00:00 | REVISION R000003
 // TIMESTAMP END 2026-11-09T08:35:08-05:00 | REVISION R000001
 // TIMESTAMP START 2026-11-02T14:22:13-05:00 | REVISION R004792
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+ $('footingCaption').hidden=true;
  if(!OctagonDisplayPresets.PRESETS[key])throw Error('Unknown preset');
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
  // TIMESTAMP START 2026-11-02T20:19:08-05:00 | REVISION R004863
  mudroomCutaway=false;mudroomStructureOnly=key==='skeleton';
  // TIMESTAMP END 2026-11-02T20:19:08-05:00 | REVISION R004863
@@ -1349,10 +1492,14 @@ function updateMudroomControls(){
  $('lookInsideMudroom').textContent=mudroomCutaway?'Show porch roof':'Hide porch roof';
  $('lookInsideMudroom').setAttribute('aria-pressed',String(mudroomCutaway));
  // TIMESTAMP START 2026-11-02T20:19:08-05:00 | REVISION R004863
- $('mudroomStatus').textContent=!mudroomEnabled?'Porch hidden':mudroomStructureOnly?'Porch structure':mudroomCutaway?'Porch interior · roof hidden':'Open porch · roof shown';
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+ $('mudroomStatus').textContent=!mudroomEnabled?'Porch hidden':mudroomStructureOnly?'Porch structure':mudroomCutaway?'West gable hidden · both turns open':'Gable over west entrance · northwest bay open';
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
  // TIMESTAMP END 2026-11-02T20:19:08-05:00 | REVISION R004863
 }
-function viewMudroom(inside=false){
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+function viewMudroom(inside=false,stair=false){
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP START 2026-11-10T16:40:40+00:00 | REVISION R000009
  applyDisplayPreset('complete');releaseMouseLook();setNavigation('orbit');clearMovement();clearPieceSelection();isolatedId=null;
 // TIMESTAMP END 2026-11-10T16:40:40+00:00 | REVISION R000009
@@ -1363,12 +1510,35 @@ function viewMudroom(inside=false){
  $('explode').value='0';$('explodeValue').textContent='0%';$('cutExplode').value='0';$('cutExplodeValue').textContent='0%';
  for(const p of mudroomLayout.components)hiddenPieces.delete(p.id);
  const d=mudroomLayout.dimensions,w=schematicLayout.walls.find(w=>w.face==='W');
- camera.target=mudroomLayout.world(0,inside?.6:.7,d.rearZ_M+d.clearDepthM*.52);
- camera.theta=Math.atan2(w.normal[0],w.normal[2])+(inside?.10:.35);camera.phi=inside?.78:.30;camera.distance=inside?6.2:8.5;
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+ if(wrap){
+  resize();
+  const focus=PLAN_DATA.wrapParts.filter(p=>p.wrapPorch&&!p.underground&&(!stair||p.id.startsWith('WRAP-N-')||p.id.startsWith('WRAP-GUARD-6-')));
+  const points=focus.flatMap(p=>p.vertices);
+  camera.target=[0,1,2].map(k=>(Math.min(...points.map(v=>v[k]))+Math.max(...points.map(v=>v[k])))/2);
+  camera.theta=stair?1.49:2.81;
+  camera.phi=stair?.39:inside?.75:.43;
+  const frame=orbitBasis(),t=Math.tan(25*Math.PI/180);
+  let distance=0;
+  for(const point of points){
+   const r=vsub(point,camera.target),depth=dot(r,frame.forward);
+   distance=Math.max(distance,Math.abs(dot(r,frame.right))/(t*aspect)-depth,Math.abs(dot(r,frame.up))/t-depth);
+  }
+  camera.distance=Math.max(5,distance*1.19);
+ }else{
+  camera.target=mudroomLayout.world(0,inside?.6:.7,d.rearZ_M+d.clearDepthM*.52);
+  camera.theta=Math.atan2(w.normal[0],w.normal[2])+(inside?.10:.35);camera.phi=inside?.78:.30;camera.distance=inside?6.2:8.5;
+ }
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
  syncDisplayControls();updateMudroomControls();requestRender();
 }
 function initSchematicWalls(){
- $('viewMudroom').onclick=()=>viewMudroom(false);
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+ $('porchTop').disabled=false;
+ $('viewMudroom').onclick=$('porchTop').onclick=()=>viewMudroom(true);
+ $('northStair').onclick=()=>viewMudroom(true,true);
+ $('porchPlans').onclick=()=>{$('plansMudroom').checked=true;openPlans();};
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
  $('lookInsideMudroom').onclick=()=>viewMudroom(!mudroomCutaway);
 // TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792
  $('schematicFloor').onchange=()=>{foundationEnabled=floorStructureEnabled=floorFinishEnabled=$('schematicFloor').checked;syncDisplayControls();requestRender();};
@@ -1477,7 +1647,13 @@ function selectWallFraming(p,additive=false,preserveSelection=false){
  const button=document.createElement('button');button.id=id;button.textContent=label;button.onclick=action;actions.appendChild(button);}
  host.appendChild(actions);
 // TIMESTAMP START 2026-11-03T07:02:34-05:00 | REVISION R004905
- if(column){const b=columnBounds(p);addMetric(host,'Full column height',num((b.max[1]-b.min[1])/.0254,3)+' in');addMetric(host,'Buried depth','6 ft');// TIMESTAMP START 2026-11-05T04:09:58+00:00 | REVISION R000018
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+ if(column){const b=columnBounds(p);addMetric(host,'Full column height',num((b.max[1]-b.min[1])/.0254,3)+' in');addMetric(host,'Buried shaft',wrap?num(wrap.foundationStudy.shaft/.0254,2)+' in':'6 ft');
+ if(wrap){
+  const pad=schematicLayout.foundation.pads.find(q=>q.padFor===logicalPieceId(p.id));
+  if(pad)addMetric(host,'Square footing study',pad.publishedDimensionsIn.join(' × ')+' in · '+num(pad.padDepthM/.0254,1)+' in to underside');
+ }// TIMESTAMP START 2026-11-05T04:09:58+00:00 | REVISION R000018
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
  const takeoff=OctagonFoundationTakeoff.build(schematicLayout.foundation,mudroomLayout),pour=takeoff.columns.find(q=>q.id===logicalPieceId(p.id));
  if(pour){addMetric(host,'Form section',OctagonFoundationTakeoff.section(pour));addMetric(host,'Net column concrete',OctagonFoundationTakeoff.quantity(pour.netVolumeM3));}
  const setting=document.createElement('button');setting.textContent='Forms, concrete and setting-out';setting.onclick=()=>openPierSettingOut(p.id);host.appendChild(setting);
@@ -1488,7 +1664,14 @@ function selectWallFraming(p,additive=false,preserveSelection=false){
 // TIMESTAMP START 2026-11-03T12:04:27-05:00 | REVISION R005002
 // TIMESTAMP START 2026-11-05T12:40:59+00:00 | REVISION R000041
  addMetric(host,column?'Column':'Component',column?'One continuous support; buried portion shown transparent':p.constructionPhase||p.floorRole||p.mudroomRole||[p.face,p.framingRole].filter(Boolean).join(' / ')||p.name||p.id);
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+ if(p.padFor){
+  addMetric(host,'Supports',p.padFor);
+  addMetric(host,'Contact area',num((p.padWidthM/.0254)**2,1)+' in²');
+  addMetric(host,'Illustrative depth to base',num(p.padDepthM/.0254,1)+' in');
+ }
  if(p.material)addMetric(host,'Material',p.material);
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
 // TIMESTAMP START 2026-11-05T17:09:28+00:00 | REVISION R000057
  if(p.windowSpec){OctagonWindowAssemblies.renderSpecification(host,p,document,FLOOR_FOUNDATION_DATA.architecture?.windowAssemblies?.componentReferences);windowControls.select(p.unitId);}
 // TIMESTAMP END 2026-11-05T17:09:28+00:00 | REVISION R000057
@@ -1657,7 +1840,9 @@ function fitModel(){
  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(const v of verts)for(let i=0;i<3;i++){min[i]=Math.min(min[i],v[i]);max[i]=Math.max(max[i],v[i]);}
  const wholeRoom=!isolatedId&&parts.filter(p=>p.group==='perimeter_posts').every(isShown);
  camera.target=wholeRoom?interiorCenter():min.map((v,i)=>(v+max[i])/2);
- camera.theta=mudroomEnabled?Math.atan2(mudroomLayout.outward[0],mudroomLayout.outward[2])+.65:.72;camera.phi=.34;
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+ camera.theta=mudroomEnabled?(wrap?2.81:Math.atan2(mudroomLayout.outward[0],mudroomLayout.outward[2])+.65):.72;camera.phi=wrap&&mudroomEnabled?.48:.34;
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP START 2026-11-10T16:22:44+00:00 | REVISION R000008
  // The rectangular fit below replaces the enclosing-sphere radius.
 // TIMESTAMP END 2026-11-10T16:22:44+00:00 | REVISION R000008
@@ -2257,7 +2442,18 @@ function updateConcreteTakeoff(){
   OctagonFoundationTakeoff.render($('concreteTakeoff'),concreteReport,document);$('concreteInputStatus').textContent='';$('downloadConcrete').disabled=false;
  }catch(error){concreteReport=null;$('concreteTakeoff').replaceChildren();$('concreteInputStatus').textContent=error.message;$('downloadConcrete').disabled=true;}
 }
-function openPierSettingOut(id=null){releaseMouseLook();clearMovement();pierReturnFocus=document.activeElement;const report=OctagonFloorFoundation.build(DATA);pierSVG=OctagonFloorFoundation.settingOutSVG(report);$('pierTitle').textContent=(id?id+' · ':'')+'21 pier forms, concrete and main setting-out';updateConcreteTakeoff();$('pierDrawing').innerHTML=pierSVG;$('pierModal').classList.add('open');document.querySelector('header').inert=true;document.querySelector('main').inert=true;$('closePierModal').focus();}
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+function openPierSettingOut(id=null){releaseMouseLook();clearMovement();pierReturnFocus=document.activeElement;const report=OctagonFloorFoundation.build(DATA);pierSVG=OctagonFloorFoundation.settingOutSVG(report);
+ if(wrap){
+  const sheet=OctagonFoundationTakeoff.footingDrawing(schematicLayout.foundation,wrap.foundationStudy,wrap.basis);
+  const detail=pierSVG.replace('6ft below-grade column shown','square base dimensions on the first sheet');
+  const h=Number(detail.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)?.[1]||2600);
+  pierSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 '+(1040+h)+'">'+
+   sheet.replace('<svg ','<svg width="1100" height="1040" ')+detail.replace('<svg ','<svg y="1040" width="1100" height="'+h+'" ')+'</svg>';
+ }$('pierTitle').textContent=(id?id+' · ':'')+(report.piers.length+(wrap?.piers.length??4))+' pier forms, concrete and main setting-out';updateConcreteTakeoff();$('pierDrawing').innerHTML=pierSVG;$('pierModal').classList.add('open');document.querySelector('header').inert=true;document.querySelector('main').inert=true;$('closePierModal').focus();}
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 $('concreteAllowance').oninput=updateConcreteTakeoff;$('tubeInsideDiameter').oninput=updateConcreteTakeoff;
 // TIMESTAMP START 2026-11-05T12:40:59+00:00 | REVISION R000041
 $('downloadConcrete').onclick=()=>{if(concreteReport)download('forms-and-concrete-takeoff.csv',OctagonFoundationTakeoff.csv(concreteReport),'text/csv');};
@@ -2265,7 +2461,9 @@ $('downloadConcrete').onclick=()=>{if(concreteReport)download('forms-and-concret
 // TIMESTAMP END 2026-11-05T04:09:58+00:00 | REVISION R000018
 // TIMESTAMP END 2026-11-03T12:04:27-05:00 | REVISION R005002
 // TIMESTAMP START 2026-11-03T12:04:27-05:00 | REVISION R005002
-$('pierSettingOut').onclick=()=>openPierSettingOut();$('closePierModal').onclick=closePierSettingOut;$('downloadPiers').onclick=()=>download('17-pier-setting-out.svg',pierSVG,'image/svg+xml');$('printPiers').onclick=()=>{document.body.classList.add('pier-print');window.print();};window.addEventListener('afterprint',()=>document.body.classList.remove('pier-print'));
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+$('pierSettingOut').onclick=()=>openPierSettingOut();$('closePierModal').onclick=closePierSettingOut;$('downloadPiers').onclick=()=>download('square-footings-and-setting-out.svg',pierSVG,'image/svg+xml');$('printPiers').onclick=()=>{document.body.classList.add('pier-print');window.print();};window.addEventListener('afterprint',()=>document.body.classList.remove('pier-print'));
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
 // TIMESTAMP END 2026-11-03T12:04:27-05:00 | REVISION R005002
 $('pierModal').onclick=e=>{if(e.target===$('pierModal'))closePierSettingOut();};document.addEventListener('keydown',e=>{if(!$('pierModal').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closePierSettingOut();}else if(e.key==='Tab'){const first=$('closePierModal'),last=$('downloadPiers');if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 
@@ -2316,10 +2514,29 @@ async function setMotionMode(mode){
 // TIMESTAMP START 2026-12-12T19:09:46-05:00 | REVISION R000004
 $('motionMode').onchange=()=>setMotionMode($('motionMode').value);
 // Direct links keep the original camera, selection and part links intact.
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+function showFootings(){
+ applyDisplayPreset('foundation');
+ releaseMouseLook();setNavigation('orbit');
+ for(const p of [...parts,...schematicParts])if(!p.padFor&&!isColumn(p))hiddenPieces.add(p.id);
+ $('footingCaption').hidden=false;
+ syncDisplayControls();fitModel();
+}
+$('footingsTop').disabled=!wrap;
+$('footingsTop').onclick=showFootings;
+$('showPadPlan').onclick=()=>openPierSettingOut();
+$('leavePads').onclick=()=>applyDisplayPreset('complete');
 function openStudyView(){
+ if(window.location?.hash==='#footings'&&wrap){showFootings();return;}
+ if(window.location?.hash==='#footing-plan'&&wrap){openPierSettingOut();return;}
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
  if(MODEL_CONTEXT.id!=='top-entry'||MODEL_CONTEXT.parametric)return;
  const view=window.location?.hash?.slice(1);
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+ if(view==='porch'||view==='north-stair'){viewMudroom(true,view==='north-stair');return;}
+ if(view==='porch-plans'){$('plansMudroom').checked=true;openPlans();return;}
  if(!['frame','floor','building'].includes(view))return;
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
  openViewerPanel('view',true,false);
  if(view==='floor')applyDisplayPreset('floor');
  else setMotionMode(view==='frame'?'frame-strip':'disassembly');

@@ -42,9 +42,82 @@ function measurements(model,porch=false){
 }
 
 // TIMESTAMP END 2026-11-02T20:56:29-05:00 | REVISION R004874
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+function wrapDrawing(model,view){
+ const w=model.wrapPorch,parts=model.wrapParts;
+ const [d,w0,w1,nw0,nw1,nn,ne,a,b,c]=w.corners;
+ const ink='#243b55',wood='#efcf9f',line='#b58d5d',accent='#a6421c';
+ const inch=m=>(m/.0254).toFixed(2)+' in';
+ const plan=view==='top',title=plan?'WEST &amp; NORTHWEST   /   PORCH PLAN':'NORTH STAIR   /   ELEVATION';
+ const svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 936" role="img" aria-label="'+title+'"><rect width="1000" height="936" fill="#fffdf8"/><g font-family="Arial,sans-serif" fill="'+ink+'">'];
+ const txt=(x,y,label,size=16,anchor='middle',color=ink)=>svg.push('<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" text-anchor="'+anchor+'" fill="'+color+'">'+label+'</text>');
+ const rule=(x,y,X,Y,color=ink,width=1)=>svg.push('<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+color+'" stroke-width="'+width+'" fill="none"/>');
+ const poly=(pts,fill,stroke=ink)=>svg.push('<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.7"/>');
+ const box=(x,y,width,height,color)=>poly([[x,y],[x+width,y],[x+width,y+height],[x,y+height]],color);
+ txt(44,50,title,25,'start');txt(950,49,'0'+(plan?1:2)+'   /   02',16,'end',accent);
+ rule(44,72,956,72);
+ if(plan){
+  const xy=([x,y])=>[615+66*x,655-66*y];
+  const face=(pieces,color)=>poly(pieces.map(xy),color);
+  face([d,c,b,a,[a[0],d[1]]],'#e4ebef');
+  face([d,w0,w1,c],wood);face([c,nw0,nw1,b],wood);
+  face([w1,nw0,c],'#f6e3c6');face([nw1,nn,b],'#f6e3c6');
+  face([nn,ne,a,b],'#f8e6ce');
+  const r=66*w.run,[sx,sy]=xy(nn),length=66*w.side;
+  for(let i=1;i<8;i++)rule(sx+i*r,sy,sx+i*r,sy+length,line,2);
+  box(sx+length,sy,66*1.035,length,'#d8dad9');
+  for(let i=0;i<6;i++)rule(...xy(w.corners[i]),...xy(w.corners[i+1]),accent,4);
+  const y=sy+length/2;
+  rule(sx+length-20,y,sx+22,y,accent,4);
+  poly([[sx+16,y],[sx+32,y-8],[sx+32,y+8]],accent,accent);
+  txt(sx+length/2,y-20,'UP TO WEST',16,'middle',accent);
+  txt(sx+length/2,sy-15,'NORTH STAIR',16);
+  txt(204,627,'WEST',21);txt(204,654,inch(w.side)+' square',15);
+  txt(325,357,'NORTHWEST',20);txt(325,383,inch(w.side)+' square',15);
+  txt(164,478,'TURN',14);txt(439,250,'TURN',14);
+  txt(536,545,'OCTAGON',21);txt(536,570,'Main floor ±0',15);
+  rule(...xy([-w.apothem,-.47]),...xy([-w.apothem,.47]),accent,7);
+  txt(349,658,'Door',15,'start',accent);
+  txt(878,150,'N',20);rule(878,165,878,222,ink,3);
+  poly([[878,162],[871,181],[885,181]],ink);
+  txt(45,819,'Two equal bays  ·  '+inch(w.side)+' per side  ·  6 in below the west door',18,'start');
+  txt(45,850,'Heavy line marks the outer guard. Both turning platforms are level.',16,'start');
+ }else{
+  // Looking south, west is on the right. Project the eight exposed treads, with
+  // the walking surface of the turning platform forming the ninth rise.
+  const scale=150,base=629,x=225,top=base-(w.deck-w.grade)*scale,edge=x+w.side*scale;
+  box(70,base,155,18,'#d8dad9');rule(45,base+18,955,base+18);
+  for(let i=0;i<8;i++){
+   const yy=base-(i+1)*w.rise*scale,xx=x+i*w.run*scale;
+   box(xx,yy,w.run*scale,base-yy,wood);
+   rule(xx,yy,xx+w.run*scale,yy,ink,4);
+  }
+  box(edge,top,163,22,wood);
+  const high=top-w.guardHeight*scale;
+  for(const [X,Y] of [[x,base-w.rise*scale],[x+w.side*scale/2,base-4.5*w.rise*scale],[edge,top]]){
+   rule(X,Y,X,Y-w.guardHeight*scale,ink,8);
+  }
+  rule(x,base-w.guardHeight*scale-w.rise*scale,edge,high,ink,7);
+  rule(edge,high,edge+163,high,ink,7);
+  txt(496,155,'EIGHT TREADS   /   NINE EQUAL RISES',22);
+  txt(496,194,inch(w.run)+' going   ·   '+inch(w.rise)+' rise   ·   '+inch(w.side)+' stair width',18);
+  txt(148,base-19,'EAST  /  GRADE',15);txt(edge+82,top-21,'WEST  /  TURN',15);
+  rule(x,690,edge,690);for(const X of [x,edge])rule(X,680,X,700);
+  txt((x+edge)/2,723,inch(w.side)+' total run',18);
+  txt(45,819,'The stair climbs west alongside the north wall to the northwest porch.',18,'start');
+  txt(45,850,'The deck is '+inch(w.deck-w.grade)+' above grade. The west entry is one 6 in step higher.',16,'start');
+ }
+ rule(44,875,956,875);txt(44,907,'PORCH STUDY   /   Roof omitted for clarity. Connections and loads remain unverified.',15,'start');
+ svg.push('</g></svg>');
+ return {svg:svg.join(''),parts,bounds:bounds(parts),measurements:w};
+}
 const layouts=new WeakMap(),results=new WeakMap();
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP START 2026-11-02T14:22:13-05:00 | REVISION R004792
+// TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
 function* drawSteps(model,{view='top',aids=false,hidden=false,walls=false,shelves=false,cupolaWindows=false,floor=false,roofCover=false,mudroom=false,modelHash=''}={}){
+ if(mudroom&&model.wrapPorch)return wrapDrawing(model,view);
+// TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792
 // TIMESTAMP START 2026-11-02T21:09:01-05:00 | REVISION R004877
 // TIMESTAMP START 2026-11-03T13:32:57-05:00 | REVISION R005027

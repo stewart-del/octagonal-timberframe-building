@@ -65,7 +65,17 @@ async function check(search,expected){
  assert.equal(sheets.length,28,'The runtime must load every installed cut sheet');
  assert(!data.meshCache.has('FLOOR-SUBFLOOR'),'The obsolete single floor slab must be absent');
  const allIds=Object.keys(data.commonMeshRanges).concat(Object.keys(data.meshRanges));
- assert.equal(data.meshCache.size,expected==='top-entry'?3202:3194);
+// TIMESTAMP START 2026-12-13T09:02:25-05:00 | REVISION R000003
+// TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+ assert.equal(data.meshCache.size,expected==='top-entry'?3292:3284);
+ const pads=data.foundation.architecture.parts.filter(p=>p.padFor);
+ assert.equal(new Set(pads.map(p=>p.padFor)).size,31);
+ assert(pads.every(p=>data.meshCache.has(p.id)));
+// TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
+ for(const key of ['WRAP-W-BOARD-01','WRAP-NW-BOARD-25','WRAP-N-TREAD-8-3','WRAP-N-PAD'])
+  assert(data.meshCache.has(key),'Missing porch mesh '+key);
+ assert(!data.foundation.wrapPorch.retired.some(k=>data.meshCache.has(k)),'Retired west stair or pan still present');
+// TIMESTAMP END 2026-12-13T09:02:25-05:00 | REVISION R000003
  assert.deepEqual([...data.meshCache.keys()].sort(),allIds.sort());
  assert(data.disassembly.variants[expected].physical_ids.every(id=>data.meshCache.has(id)),'Every routed piece must be covered');
  // Rebuild actual occupied edges, including the high-density crease algorithm.

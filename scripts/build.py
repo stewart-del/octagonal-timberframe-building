@@ -144,7 +144,11 @@ foundation_data={**foundation_data,'architecture':architecture_data}
 # TIMESTAMP START 2026-12-12T18:40:29-05:00 | REVISION R000001
 if REVIEW_PUBLICATION:
     from fitted_scene import apply_fit,prepare_detail,schedule_for_fit,publish_fit
+# TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
     apply_fit(foundation_data,architecture_data)
+    import wrap_porch
+    porch_changes=wrap_porch.integrate(foundation_data,architecture_data)
+# TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
     fitted_pack=prepare_detail(foundation_data)
 # TIMESTAMP END 2026-12-12T18:40:29-05:00 | REVISION R000001
 # TIMESTAMP END 2026-11-05T12:40:59+00:00 | REVISION R000041
@@ -326,7 +330,9 @@ template=template.replace('/*__COMPONENT_INVENTORY__*/',(ROOT/'src/component-inv
 from assembly_step_publication import load_schedule, load_frame_plan
 assembly_steps=load_schedule(ROOT)
 # TIMESTAMP START 2026-12-12T18:40:29-05:00 | REVISION R000001
-if REVIEW_PUBLICATION:assembly_steps=schedule_for_fit(assembly_steps)
+# TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+if REVIEW_PUBLICATION:assembly_steps=wrap_porch.reschedule(schedule_for_fit(assembly_steps),*porch_changes)
+# TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 # TIMESTAMP END 2026-12-12T18:40:29-05:00 | REVISION R000001
 frame_assembly=load_frame_plan(ROOT)
 assert template.count('/*__ASSEMBLY_STEPS__*/')==1
@@ -499,7 +505,9 @@ print(json.dumps(write_runtime(template, model=data, variants=model_variants,
     wall_joinery=wall_joinery, foundation=foundation_data, mudroom=mudroom_fit,
     disassembly=disassembly_plans, study=step_lap, assembly_steps=assembly_steps, frame_assembly=frame_assembly)))
 # TIMESTAMP START 2026-12-12T18:40:29-05:00 | REVISION R000001
-if REVIEW_PUBLICATION:publish_fit(dist,foundation_data,fitted_pack)
+# TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+if REVIEW_PUBLICATION:wrap_porch.publish(dist,foundation_data,fitted_pack,assembly_steps)
+# TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 # TIMESTAMP END 2026-12-12T18:40:29-05:00 | REVISION R000001
 # TIMESTAMP END 2026-11-09T08:35:08-05:00 | REVISION R000001
 # TIMESTAMP END 2026-11-04T19:27:13+00:00 | REVISION R000001
