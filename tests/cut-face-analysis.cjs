@@ -13,12 +13,16 @@ const separated={id:'PATCH',vertices:[[0,0,0],[1,0,0],[0,1,0],[2,0,0],[3,0,0],[2
 // Partial shared-edge/T-junction triangulation is one connected coplanar face.
 const tee={id:'TEE',vertices:[[0,0,0],[2,0,0],[0,1,0],[1,0,0],[0,-1,0]],triangles:[[0,1,2],[0,4,3]]};assert.equal(A.analysePart(tee).faces.length,1);
 // TIMESTAMP START 2026-11-02T15:19:38-05:00 | REVISION R004803
-const model=JSON.parse(fs.readFileSync(__dirname+'/../src/model-data.json')),snapshot=JSON.stringify(model);const t=Date.now(),all=A.analyseModel(model,{revision:'actual-baseline'});assert.equal(JSON.stringify(model),snapshot);assert.equal(all.parts.length,model.parts.length);assert.equal(model.parts.filter(p=>p.is_timber).length,112);
+// TIMESTAMP START 2026-11-10T16:53:04+00:00 | REVISION R000012
+const model=JSON.parse(fs.readFileSync(__dirname+'/../src/model-data.json')),snapshot=JSON.stringify(model);const t=Date.now(),all=A.analyseModel(model,{revision:'actual-baseline'});assert.equal(JSON.stringify(model),snapshot);assert.equal(all.parts.length,model.parts.length);assert.equal(model.parts.filter(p=>p.is_timber).length,129);
+// TIMESTAMP END 2026-11-10T16:53:04+00:00 | REVISION R000012
 // TIMESTAMP END 2026-11-02T15:19:38-05:00 | REVISION R004803
 for(const p of model.parts.filter(p=>p.is_timber)){const a=all.parts.find(x=>x.partId===p.id);assert(a.faces.length>0);assert.equal(a.skippedTriangleCount,0);assert.equal(new Set(a.faces.flatMap(f=>f.triangleIndices)).size,p.triangles.length);for(const f of a.faces){assert(f.areaM2>0&&Number.isFinite(f.areaM2));assert(f.angles.offSquareDeg===null||Number.isFinite(f.angles.offSquareDeg));assert(f.contactStatus.includes('No mating-contact'));}}
 const csv=A.toCSV(all);assert(csv.includes('geometry_fingerprint')&&csv.includes('actual-baseline')&&csv.includes('unknown'));assert(A.toCSV(r).includes('TEST-F001'));
 // TIMESTAMP START 2026-11-02T15:19:38-05:00 | REVISION R004803
-console.log(JSON.stringify({pass:true,actualPieces:all.parts.length,timbers:112,faces:all.parts.reduce((s,p)=>s+p.faces.length,0),elapsedMs:Date.now()-t,coverage:'mesh triangles accounted for; manufacturing-cut coverage NOT certified'}));
+// TIMESTAMP START 2026-11-10T16:53:04+00:00 | REVISION R000012
+console.log(JSON.stringify({pass:true,actualPieces:all.parts.length,timbers:129,faces:all.parts.reduce((s,p)=>s+p.faces.length,0),elapsedMs:Date.now()-t,coverage:'mesh triangles accounted for; manufacturing-cut coverage NOT certified'}));
+// TIMESTAMP END 2026-11-10T16:53:04+00:00 | REVISION R000012
 // TIMESTAMP END 2026-11-02T15:19:38-05:00 | REVISION R004803
 
 const proposed=JSON.parse(fs.readFileSync(__dirname+'/../src/step-lap-proposed-model.json'));for(const id of ['R0','J0-0','B0']){const x=A.analysePart(model.parts.find(p=>p.id===id),{revision:'baseline'}),y=A.analysePart(proposed.parts.find(p=>p.id===id),{revision:'proposed'});assert.notEqual(x.geometryFingerprint,y.geometryFingerprint);assert(y.faces.length>0);assert.equal(new Set(y.faces.flatMap(f=>f.triangleIndices)).size,proposed.parts.find(p=>p.id===id).triangles.length);}

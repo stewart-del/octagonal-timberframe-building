@@ -1,0 +1,70 @@
+{
+  "scope": "Top-entry study, saved dimensions. Geometry only. Structural capacity, site access, temporary shoring and lifting are outside the checks.",
+  "sources": {
+    "src/fitted-parts.json.gz": "35844fc5511a074bee9060dfd1df62bf62c88b21015ff0aa009ac706ada43feb",
+    "src/fitted-schedule.json.gz": "7d55c4c14594d4d419cadcb5f9a56cea0302796faca5717d4bc7bc2e9aaa2b1f",
+    "scripts/fit_building.py": "5e4442c43c2cca1c9c4df9f610f8b41230fcd38899323f3502258c5a5686ca1b",
+    "scripts/sweep_fit.cpp": "cbdc72ff3eb4c7a062e67527a971d1153cfa9b8de60088e242bf29bc0b78365d",
+    "scripts/fit_motion.py": "a7a70fe77f08d210511308bcef56e3177875edd307e066449a486606d36b2fa2",
+    "scripts/fitted_scene.py": "529e572a310955c96182090ccf1f7224e4e90f13e343f94703482f2c0445033a",
+    "scripts/hex-floor.cjs": "fa6e2ff744667ee5f88de40ef432198ba758a221cfa4f5957572ebcca9487bd3",
+    "src/ordered-explode.js": "83aaf0a3f94ffc8b18aa76742481c9d1e331b59615eabd3d47195283e56dc22b",
+    "src/viewer.template.html": "e1d2c1764b694f294389c020e4eef57091da7882f38c6afc79cacca8e0b49d97",
+    "scripts/complete_fit.py": "11b3720b49bb2643db0faf54b9c7a493a5e7b0f2c4e820760e3aae48f332c7e7",
+    "scripts/fit-routing.json.gz": "20142b57cb66b2842ed1748c42339e66942293c8a12eacbc65f79afaca3cb017",
+    "scripts/frame-paths.json.gz": "57616f2fd7fd1ad1d63050d88f8ed4cf9bd59ef3743d6454ad9ea806326ec59b",
+    "tests/check_fitted_motion.py": "23fae0df82ac65a0bd87c427b2be7fe96fc2eacd9aad21bd1ca8c1c5f01dfd2e",
+    "tests/test_fitted_building.py": "7944673226a1c6e6b7cf0fbad73f726945407137fc59f5f1f916e1dded0db8cb",
+    "tests/fitted-playback.cjs": "6b271dd645cca76c6190db836fa7b3cb5a70414ea59bdd6c8810493ea43f1e11"
+  },
+  "components": 33609,
+  "assembly_steps": 3356,
+  "assembled": {
+    "checked_parts": 13307,
+    "exempt_nails": 20302,
+    "exact_tests": 164778,
+    "tolerance_in3": 1e-06,
+    "max_in3": 8.52110316701014e-07,
+    "intersections": []
+  },
+  "frame_and_cupola": {
+    "steps": 476,
+    "parts": 1500
+  },
+  "motion": {
+    "frame": {
+      "steps": 476,
+      "pieces": 1500,
+      "surface_pairs": 9733,
+      "conflicts": []
+    },
+    "system": {
+      "steps": 3356,
+      "pieces": 33609,
+      "surface_pairs": 197825,
+      "conflicts": []
+    },
+    "progressive_application": 51,
+    "scope": "Continuous relative sweeps along the local fitting paths in either direction. In-place films and mat progressively reveal a subset of the assembled surface. Nails exempt. No crane or delivery paths."
+  },
+  "finish": {
+    "pattern": "Concentric hexagons",
+    "pieces": 561,
+    "underlayment": "8 cork pieces above 28 structural panels",
+    "thickness_in": 0.375,
+    "floor_area_sqft": 583.6955500578925,
+    "cut_edges": "External geometry only. Confirm miter attachment and carton lengths."
+  },
+  "connections": {
+    "measured_joints": 184,
+    "projection_inches": {
+      "3": 152,
+      "2": 16,
+      "1": 16
+    },
+    "frame_pegs": 120,
+    "minimum_equivalent_surround_in": 0.9999999999989581,
+    "scope": "Connector depth, contact, peg placement order and annular wood engagement in the two named members. No capacity claim.",
+    "exceptions": []
+  }
+}

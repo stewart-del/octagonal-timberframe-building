@@ -29,12 +29,36 @@ function createController({document,analysis,getModel,getOptions,save,release,on
   const host=$('cutAnglesContent');host.replaceChildren();const table=el('table'),head=el('tr');for(const label of ['Piece','Planar faces','Stock reference','View'])head.appendChild(el('th',label));table.appendChild(head);for(const p of report.parts){const row=el('tr');addCell(row,p.partId);addCell(row,p.faces.length);addCell(row,p.frame?'Recorded local axes':'Unavailable');const td=el('td'),button=el('button','Cut angles · '+p.partId);button.onclick=()=>{load(p.partId);$('cutAnglesScroll').scrollTop=0;};td.appendChild(button);row.appendChild(td);table.appendChild(row);}host.appendChild(table);
  }
  function renderAll(){showAllReport(analysis.analyseModel(getModel(),getOptions()));}
- async function load(partId){const token=++request;report=null;$('cutAnglesCSV').disabled=true;$('cutAnglesJSON').disabled=true;$('cutAnglesSummary').textContent='Calculating current model faces…';$('cutAnglesContent').replaceChildren();$('cutFaceSketch').replaceChildren();await new Promise(resolve=>setTimeout(resolve,0));if(token!==request)return;try{if(partId)renderPiece(partId);else{const currentModel=getModel();let completed=0;const result=await analysis.analyseModelAsync(currentModel,{...getOptions(),isCancelled:()=>token!==request},async()=>{completed++;if(token===request)$('cutAnglesSummary').textContent='Calculating current model faces… '+completed+' / '+currentModel.parts.length+' components';await new Promise(resolve=>setTimeout(resolve,0));});if(!result||token!==request)return;showAllReport(result);}$('cutAnglesCSV').disabled=false;$('cutAnglesJSON').disabled=false;}catch(error){if(token===request){$('cutAnglesSummary').textContent='Unable to calculate current geometry: '+error.message;report=null;}}}
+// TIMESTAMP START 2026-11-10T17:07:43+00:00 | REVISION R000016
+ async function load(partId){const token=++request;report=null;$('cutAnglesCSV').disabled=true;$('cutAnglesJSON').disabled=true;$('cutAnglesSummary').textContent='Calculating current model faces…';$('cutAnglesContent').replaceChildren();$('cutFaceSketch').replaceChildren();await new Promise(resolve=>setTimeout(resolve,0));if(token!==request)return;try{if(partId)renderPiece(partId);else{const currentModel=getModel();let completed=0,lastYield=performance.now();const result=await analysis.analyseModelAsync(currentModel,{...getOptions(),isCancelled:()=>token!==request},async()=>{completed++;const now=performance.now();if(now-lastYield<8&&completed<currentModel.parts.length)return;if(token===request)$('cutAnglesSummary').textContent='Calculating current model faces… '+completed+' / '+currentModel.parts.length+' components';await new Promise(resolve=>setTimeout(resolve,0));lastYield=performance.now();});if(!result||token!==request)return;showAllReport(result);}$('cutAnglesCSV').disabled=false;$('cutAnglesJSON').disabled=false;}catch(error){if(token===request){$('cutAnglesSummary').textContent='Unable to calculate current geometry: '+error.message;report=null;}}}
+// TIMESTAMP END 2026-11-10T17:07:43+00:00 | REVISION R000016
+
  function open(partId){returnFocus=document.activeElement;release();$('cutAnglesModal').classList.add('open');$('cutAnglesModal').setAttribute('aria-hidden','false');onOpen();$('closeCutAngles').focus();load(partId);}
  function close(){request++;if(!$('cutAnglesModal').classList.contains('open'))return;$('cutAnglesModal').classList.remove('open');$('cutAnglesModal').setAttribute('aria-hidden','true');onClose();release();(returnFocus?.isConnected?returnFocus:$('allCutAngles')).focus();}
  $('allCutAngles').onclick=()=>open();$('cutAnglesAll').onclick=()=>load();$('closeCutAngles').onclick=close;
  $('cutAnglesCSV').onclick=()=>{if(report)save('modeled-cut-faces'+(piece?'-'+piece.id:'-all')+'.csv',analysis.toCSV(report),'text/csv');};
- $('cutAnglesJSON').onclick=()=>{if(report)save('modeled-cut-faces'+(piece?'-'+piece.id:'-all')+'.json',JSON.stringify(report,null,2),'application/json');};
+// TIMESTAMP START 2026-11-10T17:07:43+00:00 | REVISION R000016
+ $('cutAnglesJSON').onclick=async()=>{
+  if(!report)return;
+  const current=report,token=request,name='modeled-cut-faces'+(piece?'-'+piece.id:'-all')+'.json',button=$('cutAnglesJSON'),label=button.textContent;
+  button.disabled=true;button.textContent='Preparing JSON…';
+  try{
+   let blob;
+   if(Array.isArray(current.parts)){
+    // Blob chunks avoid the browser's single-string limit for a full scene.
+    const {parts,...metadata}=current,chunks=[JSON.stringify(metadata).slice(0,-1)+',"parts":['];let lastYield=performance.now();
+    for(let i=0;i<parts.length;i++){
+     if(token!==request)return;
+     chunks.push(new Blob([(i?',':'')+JSON.stringify(parts[i])]));
+     if(performance.now()-lastYield>=8){await new Promise(resolve=>setTimeout(resolve,0));lastYield=performance.now();}
+    }
+    chunks.push(']}');blob=new Blob(chunks,{type:'application/json'});
+   }else blob=new Blob([JSON.stringify(current,null,2)],{type:'application/json'});
+   if(token===request)save(name,blob,'application/json');
+  }catch(error){if(token===request)$('cutAnglesSummary').textContent='Unable to export JSON: '+error.message;}
+  finally{button.textContent=label;if(token===request)button.disabled=!report;}
+ };
+// TIMESTAMP END 2026-11-10T17:07:43+00:00 | REVISION R000016
  $('cutAnglesModal').onclick=e=>{if(e.target===$('cutAnglesModal'))close();};
  document.addEventListener('keydown',e=>{if(!$('cutAnglesModal').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='Tab'){const items=[...$('cutAnglesModal').querySelectorAll('button:not([disabled]),summary')],first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
  return {openPiece:open,openAll:()=>open(),close,renderPiece,renderAll,load,getReport:()=>report};

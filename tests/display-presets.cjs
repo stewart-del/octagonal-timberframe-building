@@ -11,7 +11,10 @@ for(const key of ['frame','roof','joist'])assert(!api.included(examples[key],'fo
 for(const key of ['foundation','stand','joist','finish','cleat'])assert(api.included(examples[key],'floor'));
 const fs=require('fs'),model=JSON.parse(fs.readFileSync(__dirname+'/../src/model-data.json')),solids=JSON.parse(fs.readFileSync(__dirname+'/../src/floor-foundation-solids.json'));
 // TIMESTAMP START 2026-11-02T20:27:45-05:00 | REVISION R004866
-assert(model.parts.filter(p=>api.included(p,'complete')).every(p=>!p.temporary||p.id==='M-TMP'));
+// TIMESTAMP START 2026-11-10T16:48:00+00:00 | REVISION R000011
+assert(model.parts.filter(p=>api.included(p,'complete')).every(p=>!p.temporary||p.id==='M-TMP'||p.showWithTemporaryConnector));
+const fixtureScrews=model.parts.filter(p=>p.showWithTemporaryConnector);assert.equal(fixtureScrews.length,40);assert(fixtureScrews.every(p=>p.is_fastener&&p.id.startsWith('M-TMP-SCREW-')));
+// TIMESTAMP END 2026-11-10T16:48:00+00:00 | REVISION R000011
 assert(api.included(model.parts.find(p=>p.id==='M-TMP'),'complete'));
 // TIMESTAMP END 2026-11-02T20:27:45-05:00 | REVISION R004866
 assert(solids.parts.every(p=>api.included(p,'complete')));

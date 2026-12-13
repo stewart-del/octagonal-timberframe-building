@@ -8,7 +8,10 @@ function context(variants,search=''){
  const isProposed=id!=='baseline',sha=v.sha256;
  if(v.loadReview?.source_model_sha256!==sha)throw new Error('Selected model self-weight data is stale: '+id);
  if(v.materials?.source_sha256!==sha)throw new Error('Selected model inventory is stale: '+id);
- if(v.enclosureFit?.source_model_sha256!==sha)throw new Error('Selected model enclosure clearance data is stale: '+id);
+// TIMESTAMP START 2026-11-05T20:08:59+00:00 | REVISION R000063
+ const enclosureMatches=typeof OctagonCurrentCacheBindings!=='undefined'?OctagonCurrentCacheBindings.matches(v.enclosureFit,{...v,id},'enclosure-'+id):v.enclosureFit?.source_model_sha256===sha;
+ if(!enclosureMatches)throw new Error('Selected model enclosure clearance data is stale: '+id);
+// TIMESTAMP END 2026-11-05T20:08:59+00:00 | REVISION R000063
  if(v.cavities&&v.cavities.source_model_sha256!==sha)throw new Error('Selected model cavity data is stale: '+id);
  const loadReview=isProposed?{...v.loadReview,issues:[]}:v.loadReview;
  const cavityAuditPassed=v.cavities?.fit_audit?.status==='PASS';
@@ -17,7 +20,9 @@ function context(variants,search=''){
 // TIMESTAMP START 2026-11-02T18:01:36-05:00 | REVISION R004828
  const label=id==='top-entry'?'Removable joinery proposal':isProposed?'Perimeter step-lap proposal':'Saved baseline model';
 // TIMESTAMP END 2026-11-02T18:01:36-05:00 | REVISION R004828
- return {...v,id,isProposed,label,loadReview,cavities,cavityAuditPassed:cavityAvailable,pressureAvailable:!isProposed,contactMarkersAvailable:!isProposed,exportPrefix:id==='top-entry'?'TOP-ENTRY-NOT-FABRICATION-':isProposed?'PROPOSED-NOT-FABRICATION-':'BASELINE-',status:isProposed?label+' · geometry review only, not fabrication approved':'Saved baseline · geometry study, not construction approved'};
+// TIMESTAMP START 2026-11-03T16:17:49-05:00 | REVISION R005051
+ return {...v,id,isProposed,label,loadReview,cavities,cavityAuditPassed:cavityAvailable,pressureAvailable:!isProposed&&!v.loadReview.baseline_pressure_disabled,contactMarkersAvailable:!isProposed&&!v.loadReview.baseline_pressure_disabled,exportPrefix:id==='top-entry'?'TOP-ENTRY-NOT-FABRICATION-':isProposed?'PROPOSED-NOT-FABRICATION-':'BASELINE-',status:isProposed?label+' · geometry review only, not fabrication approved':'Saved baseline · geometry study, not construction approved'};
+// TIMESTAMP END 2026-11-03T16:17:49-05:00 | REVISION R005051
 }
 function exportName(selected,name){return name.startsWith('TOP-ENTRY-NOT-FABRICATION-')||name.startsWith('PROPOSED-NOT-FABRICATION-')||name.startsWith('BASELINE-')?name:selected.exportPrefix+name;}
 function bind(selected,{document,location,beforeChange=()=>{}}){

@@ -1,3 +1,6 @@
+// TIMESTAMP START 2026-11-10T16:48:00+00:00 | REVISION R000011
+globalThis.OctagonPhysicalParts=require('../src/physical-parts.js');
+// TIMESTAMP END 2026-11-10T16:48:00+00:00 | REVISION R000011
 // TIMESTAMP START 2026-11-02T20:53:48-05:00 | REVISION R004873
 const fs=require('node:fs'),path=require('node:path');
 const candidates=[path.resolve(__dirname,'../src/viewer.template.html'),path.resolve(__dirname,'../site/src/viewer.template.html')];
@@ -28,13 +31,19 @@ function extractFunction(text,name){
   throw Error('Unterminated '+name);
 }
 // TIMESTAMP START 2026-11-02T13:08:24-05:00 | REVISION R004780
-const names=['surfaceDisplayColor','memberEdgeColor','fallbackSegmentIndex','fallbackFaceEdges','featureEdges','render'];
+// TIMESTAMP START 2026-11-10T16:48:00+00:00 | REVISION R000011
+const names=['surfaceDisplayColor','memberEdgeColor','fallbackSegmentIndex','fallbackFaceEdges','featureEdges','render','finishRender'];
+// TIMESTAMP END 2026-11-10T16:48:00+00:00 | REVISION R000011
+
 // TIMESTAMP END 2026-11-02T13:08:24-05:00 | REVISION R004780
 const functions=names.map(name=>extractFunction(source,name)).join('\n');
 const results=new Function('source','TimberEdgeMeasurements',`
 const passed=[],check=(yes,msg)=>{if(!yes)throw Error(msg);passed.push(msg)};
 const vadd=(a,b)=>a.map((x,i)=>x+b[i]),vsub=(a,b)=>a.map((x,i)=>x-b[i]),vmul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),length=a=>Math.hypot(...a),unit=a=>vmul(a,1/(length(a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 let highContrast=true,edgesOn=true;
+// TIMESTAMP START 2026-11-10T16:48:00+00:00 | REVISION R000011
+const cameraMoving=false,MODEL_CONTEXT={parametric:false},sceneVersion=0,batchRenderer=null,physicalRenderer=null,canvasRenderer=null;
+// TIMESTAMP END 2026-11-10T16:48:00+00:00 | REVISION R000011
 const fallbackFeatureCache=new Map();
 let requested=true,VP=[],program={},loc={opacity:'opacity',lineMode:'lineMode',color:'color',translation:'translation',viewProjection:'VP',surfaceContrast:'surfaceContrast'};
 let depth=true,blend=false,polygon=false,opacity=1,bound=null,log=[],throwOn=null;

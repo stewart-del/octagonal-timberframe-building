@@ -12,6 +12,9 @@ async function runMouseLookTests(html){
     const vadd=(a,b)=>a.map((v,i)=>v+b[i]),vsub=(a,b)=>a.map((v,i)=>v-b[i]),vmul=(a,n)=>a.map(v=>v*n),length=v=>Math.hypot(...v);
     const freeFromOrbit=()=>{},freeBasis=()=>({eye:fly.eye.slice(),forward:[0,0,-1]});
     let renderCount=0,pickCalls=[];const requestRender=()=>renderCount++,pick=(...args)=>pickCalls.push(args);
+    // TIMESTAMP START 2026-11-10T16:48:00+00:00 | REVISION R000011
+    const requestCameraRender=requestRender;
+    // TIMESTAMP END 2026-11-10T16:48:00+00:00 | REVISION R000011
     const setFlySpeed=()=>{},startFlyTick=()=>{},moveFree=()=>{},matrix=()=>{};const width=900,height=600,basis={right:[1,0,0],up:[0,1,0]};
     const docEvents={},winEvents={};let document;
     const nodes=new Map();function element(id){if(!nodes.has(id)){const classes=new Set();nodes.set(id,{id,tagName:id==='search'?'INPUT':'BUTTON',parentElement:null,style:{},attributes:{},events:{},classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x)},setAttribute(k,v){this.attributes[k]=v;},getAttribute(k){return this.attributes[k]??null;},focus(){document.activeElement=this;},getBoundingClientRect(){return {left:0,top:0};},setPointerCapture(){},addEventListener(k,f){this.events[k]=f;}});}return nodes.get(id);}

@@ -1,0 +1,565 @@
+{
+  "status": "PASS",
+  "revision": "R000014",
+  "timestamp": "2026-11-04T19:33:21+00:00",
+  "script_sha256": "772e147a7b78b1662c09b54cca542b8479b744fce9182ac48897ba98e7ddf845",
+  "variants": [
+    {
+      "variant": "baseline",
+      "status": "PASS",
+      "sources": {
+        "src/model-data.json": "d4978e388ad82eff7e39671dc069348bca6e8f89c4d7fbcffe0e7a435263afee",
+        "src/enclosure-fit.json": "5b82ade9a17822d30421e42c5d22a72d0d6d2e7bf933593118e3405c042da3c8",
+        "src/wall-joinery-fit.json": "4cf1c9dad53de6aa3b5781381909f52ed6c916267ceeccae0ef86a5954664699",
+        "src/wall-joinery.js": "1822e828eb5108c055b6cda3751ed80f88364ccdbcd99db3edf3ba5148ed3886",
+        "src/floor-foundation-solids.json": "4b990584305eb421348afb3f2bedc02d371277bd6197974a2bebc97bf1d7be47",
+        "src/mudroom-joinery-fit.json": "da19fd084006eea06f184eb3961c718f683d28ea6198542582f814b649682b3d",
+        "src/mudroom.js": "c24c846803d1500474a3e06c387cd2856cc67ea291d144d42a5efa9bb6242c51",
+        "src/mudroom-roof.js": "480fc669689b8a23439d0579383883dfe8c2f602bf9f14c70133d0c69ff3bcec",
+        "src/roof-coverings.js": "a956b8626e061e054f1c0c1a70e1643361b1fd16767e7f58223ef723dcb31fb9",
+        "src/floor-foundation.js": "e4fa0d8152ad90a210ce1f278697e02ff4bc8cd3f2125e712e000154eefe037d",
+        "src/schematic-walls.js": "c36bbd6d14757739ae71c2b20b7d8e1291a0d7ca287a61c8397b9c7f9e8e27e7",
+        "src/display-presets.js": "e0dbf59c673711306db1edb131b9b6661d8e92ebde5f08d99d605c29c9c9b42a"
+      },
+      "outer_joints": [
+        {
+          "brace": "K0-A",
+          "receiver": "B7",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K0-B",
+          "receiver": "B0",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K1-A",
+          "receiver": "B0",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K1-B",
+          "receiver": "B1",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K2-A",
+          "receiver": "B1",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K2-B",
+          "receiver": "B2",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275611,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K3-A",
+          "receiver": "B2",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K3-B",
+          "receiver": "B3",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K4-A",
+          "receiver": "B3",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K4-B",
+          "receiver": "B4",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K5-A",
+          "receiver": "B4",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K5-B",
+          "receiver": "B5",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.2348918327561,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K6-A",
+          "receiver": "B5",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K6-B",
+          "receiver": "B6",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275611,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K7-A",
+          "receiver": "B6",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K7-B",
+          "receiver": "B7",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694666,
+          "body_reference_length_in": 38.2348918327561,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        }
+      ],
+      "inward_foot_in": 44,
+      "outer_foot_in": 62,
+      "foot_separation_in": 18,
+      "minimum_internal_post_bearing_area_in2": 2.999999999999919
+    },
+    {
+      "variant": "proposed",
+      "status": "PASS",
+      "sources": {
+        "src/step-lap-proposed-model.json": "43c540f947e5e5130928a14a14600ca64f01bafc317e8276201c0190db2f2333",
+        "src/step-lap-proposed-enclosure-fit.json": "8621b16ca2e34ad75787ebb3ada5bea0bc217a71755bc1c8b98dc3dc6567f78d",
+        "src/wall-joinery-fit.json": "4cf1c9dad53de6aa3b5781381909f52ed6c916267ceeccae0ef86a5954664699",
+        "src/wall-joinery.js": "1822e828eb5108c055b6cda3751ed80f88364ccdbcd99db3edf3ba5148ed3886",
+        "src/floor-foundation-solids.json": "4b990584305eb421348afb3f2bedc02d371277bd6197974a2bebc97bf1d7be47",
+        "src/mudroom-joinery-fit.json": "da19fd084006eea06f184eb3961c718f683d28ea6198542582f814b649682b3d",
+        "src/mudroom.js": "c24c846803d1500474a3e06c387cd2856cc67ea291d144d42a5efa9bb6242c51",
+        "src/mudroom-roof.js": "480fc669689b8a23439d0579383883dfe8c2f602bf9f14c70133d0c69ff3bcec",
+        "src/roof-coverings.js": "a956b8626e061e054f1c0c1a70e1643361b1fd16767e7f58223ef723dcb31fb9",
+        "src/floor-foundation.js": "e4fa0d8152ad90a210ce1f278697e02ff4bc8cd3f2125e712e000154eefe037d",
+        "src/schematic-walls.js": "c36bbd6d14757739ae71c2b20b7d8e1291a0d7ca287a61c8397b9c7f9e8e27e7",
+        "src/display-presets.js": "e0dbf59c673711306db1edb131b9b6661d8e92ebde5f08d99d605c29c9c9b42a"
+      },
+      "outer_joints": [
+        {
+          "brace": "K0-A",
+          "receiver": "B7",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K0-B",
+          "receiver": "B0",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K1-A",
+          "receiver": "B0",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K1-B",
+          "receiver": "B1",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K2-A",
+          "receiver": "B1",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K2-B",
+          "receiver": "B2",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275611,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K3-A",
+          "receiver": "B2",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K3-B",
+          "receiver": "B3",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K4-A",
+          "receiver": "B3",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K4-B",
+          "receiver": "B4",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K5-A",
+          "receiver": "B4",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K5-B",
+          "receiver": "B5",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.2348918327561,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K6-A",
+          "receiver": "B5",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K6-B",
+          "receiver": "B6",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275611,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K7-A",
+          "receiver": "B6",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K7-B",
+          "receiver": "B7",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694666,
+          "body_reference_length_in": 38.2348918327561,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        }
+      ],
+      "inward_foot_in": 44,
+      "outer_foot_in": 62,
+      "foot_separation_in": 18,
+      "minimum_internal_post_bearing_area_in2": 2.999999999999919
+    },
+    {
+      "variant": "top-entry",
+      "status": "PASS",
+      "sources": {
+        "src/top-entry-proposed-model.json": "60d28d017da04b6c002ca4f1931d92d219c3863009813a4576152387c5164692",
+        "src/top-entry-proposed-enclosure-fit.json": "57331e58b0106160ac2d2fbb84b5bda566ce97b65cdcdebd0d90b4c890dffaac",
+        "src/wall-joinery-fit.json": "4cf1c9dad53de6aa3b5781381909f52ed6c916267ceeccae0ef86a5954664699",
+        "src/wall-joinery.js": "1822e828eb5108c055b6cda3751ed80f88364ccdbcd99db3edf3ba5148ed3886",
+        "src/floor-foundation-solids.json": "4b990584305eb421348afb3f2bedc02d371277bd6197974a2bebc97bf1d7be47",
+        "src/mudroom-joinery-fit.json": "da19fd084006eea06f184eb3961c718f683d28ea6198542582f814b649682b3d",
+        "src/mudroom.js": "c24c846803d1500474a3e06c387cd2856cc67ea291d144d42a5efa9bb6242c51",
+        "src/mudroom-roof.js": "480fc669689b8a23439d0579383883dfe8c2f602bf9f14c70133d0c69ff3bcec",
+        "src/roof-coverings.js": "a956b8626e061e054f1c0c1a70e1643361b1fd16767e7f58223ef723dcb31fb9",
+        "src/floor-foundation.js": "e4fa0d8152ad90a210ce1f278697e02ff4bc8cd3f2125e712e000154eefe037d",
+        "src/schematic-walls.js": "c36bbd6d14757739ae71c2b20b7d8e1291a0d7ca287a61c8397b9c7f9e8e27e7",
+        "src/display-presets.js": "e0dbf59c673711306db1edb131b9b6661d8e92ebde5f08d99d605c29c9c9b42a"
+      },
+      "outer_joints": [
+        {
+          "brace": "K0-A",
+          "receiver": "B7",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K0-B",
+          "receiver": "B0",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K1-A",
+          "receiver": "B0",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K1-B",
+          "receiver": "B1",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K2-A",
+          "receiver": "B1",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K2-B",
+          "receiver": "B2",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275611,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K3-A",
+          "receiver": "B2",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K3-B",
+          "receiver": "B3",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275609,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K4-A",
+          "receiver": "B3",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K4-B",
+          "receiver": "B4",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K5-A",
+          "receiver": "B4",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K5-B",
+          "receiver": "B5",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.2348918327561,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K6-A",
+          "receiver": "B5",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K6-B",
+          "receiver": "B6",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000003277,
+          "minimum_blank_length_in": 48.030992426946646,
+          "body_reference_length_in": 38.23489183275611,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K7-A",
+          "receiver": "B6",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 3.0000000000017044,
+          "minimum_blank_length_in": 48.03099242694665,
+          "body_reference_length_in": 38.234891832756105,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        },
+        {
+          "brace": "K7-B",
+          "receiver": "B7",
+          "tenon_depth_in": 3.0000000000000018,
+          "internal_bearing_area_in2": 2.999999999998951,
+          "minimum_blank_length_in": 48.03099242694666,
+          "body_reference_length_in": 38.2348918327561,
+          "flat_tip_and_square_sides": true,
+          "peg_crosses_tenon": true
+        }
+      ],
+      "inward_foot_in": 44,
+      "outer_foot_in": 62,
+      "foot_separation_in": 18,
+      "minimum_internal_post_bearing_area_in2": 2.999999999999919
+    }
+  ],
+  "image": {
+    "path": "public/review/brace-shoulders.png",
+    "sha256": "fffc3fc079d73d994e0535b32ccf333715a19c4fd28c19e9039692cb7ce5be24"
+  },
+  "scope": "Nominal joint geometry and minimum blank envelope; no machining allowances or structural capacity calculation."
+}

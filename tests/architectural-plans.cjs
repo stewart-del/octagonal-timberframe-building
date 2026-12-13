@@ -1,3 +1,4 @@
+// TIMESTAMP START 2026-11-04T23:48:03+00:00 | REVISION R000012
 // TIMESTAMP START 2026-11-02T21:09:01-05:00 | REVISION R004877
 const fs=require('fs'),assert=require('node:assert/strict');
 require('../src/edge-measurements.js');require('../src/schematic-walls.js');require('../src/architectural-plans.js');
@@ -15,7 +16,14 @@ for(const view of ['top','side']){
  assert(main.svg.includes('Model SHA-256: '+hash));assert(main.svg.includes('NOT CONSTRUCTION APPROVED'));
  assert(!/<polygon|<rect/.test(main.svg),'Sheets use hidden-line geometry');
 // TIMESTAMP START 2026-11-03T12:04:27-05:00 | REVISION R005002
- assert(main.parts.filter(p=>p.schematicKind==='floorAssembly').length===105);
+ // TIMESTAMP START 2026-11-04T19:48:56+00:00 | REVISION R000004
+// TIMESTAMP START 2026-11-10T16:54:32+00:00 | REVISION R000013
+ const floorIds=require('../src/floor-foundation-solids.json').parts.filter(p=>p.schematicKind==='floorAssembly').map(p=>p.id).sort();
+ assert.deepEqual(main.parts.filter(p=>p.schematicKind==='floorAssembly').map(p=>p.id).sort(),floorIds);
+ assert(!main.parts.some(p=>p.schematicKind==='shelf'),'Bookshelf actors in the floor archive still follow the separate shelf toggle');
+// TIMESTAMP END 2026-11-10T16:54:32+00:00 | REVISION R000013
+ assert(main.parts.some(p=>p.floorRole==='underlayment_sheet'),'Plans include the separate underlayment sheets');
+ // TIMESTAMP END 2026-11-04T19:48:56+00:00 | REVISION R000004
 // TIMESTAMP END 2026-11-03T12:04:27-05:00 | REVISION R005002
  assert(main.measurements.rows.some(([k,v])=>k.includes('Underground')&&Math.abs(v-1.8288)<1e-9));
  fs.writeFileSync('/tmp/octagon-main-'+view+'.svg',main.svg);fs.writeFileSync('/tmp/octagon-porch-'+view+'.svg',porch.svg);
@@ -43,8 +51,11 @@ console.log('PASS: separate main/porch sheets, compass alignment, exact spans an
 // TIMESTAMP START 2026-11-03T07:12:33-05:00 | REVISION R004914
 assert(!aids.parts.some(p=>p.id==='M-SP0'||p.group==='metal_spacers'),'Retired construction aid is excluded from plans');
 const support=aids.parts.find(p=>p.id==='M-TMP');assert(support);assert.deepEqual(support.vertices,model.parts.find(p=>p.id==='M-TMP').vertices);
-assert.equal(support.source_geometry_metadata.revision,'central-support-original-form-raised-3');
-assert.equal(support.display_assumptions.steel_thickness_in,.125);assert.equal(support.display_assumptions.top_elevation_in,109);
+// TIMESTAMP START 2026-11-10T16:54:32+00:00 | REVISION R000013
+assert.equal(support.source_geometry_metadata.revision,'EXTERNAL40-RSS-BRIDGE');
+assert.equal(support.source_geometry_metadata.hole_count,40);
+assert.equal(support.display_assumptions.steel_thickness_in,.125);assert.equal(support.display_assumptions.capacity_verified,false);
+// TIMESTAMP END 2026-11-10T16:54:32+00:00 | REVISION R000013
 // TIMESTAMP END 2026-11-03T07:12:33-05:00 | REVISION R004914
 
 // TIMESTAMP START 2026-11-03T07:17:50-05:00 | REVISION R004916
@@ -52,3 +63,5 @@ for(const porch of [false,true]){const m=api.measurements(model,porch),r=m.roofS
 assert(measurements['Main hip R0 inclination'].endsWith('°'));assert(measurements['Radial tie T0 overall axial length']>0);assert.equal(measurements['Main post / cupola post sections'],'8 × 8 in / 6 × 6 in');
 
 // TIMESTAMP END 2026-11-03T07:17:50-05:00 | REVISION R004916
+
+// TIMESTAMP END 2026-11-04T23:48:03+00:00 | REVISION R000012

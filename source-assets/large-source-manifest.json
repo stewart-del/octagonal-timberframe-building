@@ -1,0 +1,57 @@
+{
+  "schema": "octagon-lossless-large-source-1",
+  "revision": "R000005",
+  "timestamp": "2026-12-12T20:28:11-05:00",
+  "purpose": "Reassemble both geometry caches byte for byte and validate their hashes before building.",
+  "files": [
+    {
+      "path": "src/wall-joinery-fit.json",
+      "bytes": 31392052,
+      "sha256": "cad0e5ba74497cf4b31d1471e5f213f642621b80a5fcac7db5472e752c002c11",
+      "parts": [
+        {
+          "path": "source-assets/wall-joinery-fit.json.part01",
+          "bytes": 8388608,
+          "sha256": "cc6057fb20e97e5d358070704d18fb352e1a0aa49a245b7b791073888c368f57"
+        },
+        {
+          "path": "source-assets/wall-joinery-fit.json.part02",
+          "bytes": 8388608,
+          "sha256": "6b3936cdb791995b9a106fdc7b573b6b308009f203da6ad9ebd59b8d801c8a7f"
+        },
+        {
+          "path": "source-assets/wall-joinery-fit.json.part03",
+          "bytes": 8388608,
+          "sha256": "c454e7f72b1002186205be4ec95f8d74ad1ef1d681562693bb5d85f069a38de3"
+        },
+        {
+          "path": "source-assets/wall-joinery-fit.json.part04",
+          "bytes": 6226228,
+          "sha256": "1589254eba73d2297a55935999ff219ecd03b1ff094ee7ed5b9b810114184526"
+        }
+      ]
+    },
+    {
+      "path": "src/fitted-parts.json.gz",
+      "bytes": 18590368,
+      "sha256": "35844fc5511a074bee9060dfd1df62bf62c88b21015ff0aa009ac706ada43feb",
+      "parts": [
+        {
+          "path": "source-assets/fitted-parts.json.gz.part01",
+          "bytes": 8388606,
+          "sha256": "942577429aae7bd7b6206810a3df07007ab1698f650e9274eb490f1b4f58de7d"
+        },
+        {
+          "path": "source-assets/fitted-parts.json.gz.part02",
+          "bytes": 8388606,
+          "sha256": "e569c0ae7f41cc8368a37366556767f8bee8674b35f944a1c25d38e555189be3"
+        },
+        {
+          "path": "source-assets/fitted-parts.json.gz.part03",
+          "bytes": 1813156,
+          "sha256": "aa07c0c62fd01eb81cfade6ecda4c23a889c36db1948803dfa40c95016e571e2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+# TIMESTAMP START 2026-11-04T23:48:03+00:00 | REVISION R000012
+# TIMESTAMP START 2026-11-04T23:23:25+00:00 | REVISION R000011
+# TIMESTAMP START 2026-11-04T20:33:26+00:00 | REVISION R000023
 name: Check R01 geometry and viewer
 on: [push, pull_request]
 permissions:
@@ -14,13 +17,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # TIMESTAMP START 2026-11-05T08:15:49+00:00 | REVISION R000034
+      - run: python3 -m pip install --only-binary=:all: -r requirements-geometry.txt
+      # TIMESTAMP END 2026-11-05T08:15:49+00:00 | REVISION R000034
       - run: python3 scripts/build.py
       # TIMESTAMP START 2026-11-01T22:44:38-05:00 | REVISION R004653
       # TIMESTAMP START 2026-11-02T09:09:36-05:00 | REVISION R004753
-      - run: "python3 -m pip install --only-binary=:all: numpy scipy manifold3d==3.5.4"
-      - run: python3 scripts/audit_cavity_fit.py --check
+      # TIMESTAMP START 2026-11-05T08:15:49+00:00 | REVISION R000034
+      # Geometry dependencies are installed once before the build above.
+      # TIMESTAMP END 2026-11-05T08:15:49+00:00 | REVISION R000034
+      # TIMESTAMP START 2026-11-03T17:08:46-05:00 | REVISION R005066
+      # Current-model cavity replay and adversarial checks run together below.
+      # TIMESTAMP END 2026-11-03T17:08:46-05:00 | REVISION R005066
       # TIMESTAMP START 2026-11-02T10:05:34-05:00 | REVISION R004758
-      - run: python3 scripts/audit_cavity_fit.py --model src/step-lap-proposed-model.json --cavities src/step-lap-proposed-cavities.json --output docs/step-lap-proposed-cavity-fit-audit.json --check
+      # TIMESTAMP START 2026-11-03T17:08:46-05:00 | REVISION R005066
+      # Legacy report comparators use a frozen fixture, not current geometry.
+      # TIMESTAMP END 2026-11-03T17:08:46-05:00 | REVISION R005066
       # TIMESTAMP END 2026-11-02T10:05:34-05:00 | REVISION R004758
       # TIMESTAMP START 2026-11-02T10:05:34-05:00 | REVISION R004758
       - run: python3 -m unittest discover -s tests -p "test_*cavit*.py"
@@ -34,7 +46,10 @@ jobs:
       - run: node --check tests/viewer-script-check.js
       - run: node tests/check_viewer.cjs
       - run: node tests/fallback-edge-index.cjs
-      - run: node tests/viewer-regression.cjs dist/index.html
+      # TIMESTAMP START 2026-11-04T19:27:13+00:00 | REVISION R000001
+      - run: node tests/viewer-regression.cjs index.html
+      - run: node tests/runtime-loading.cjs
+      # TIMESTAMP END 2026-11-04T19:27:13+00:00 | REVISION R000001
       - run: node tests/multi-selection.cjs src/viewer.template.html
       - run: node tests/mouse-look-regression.cjs src/viewer.template.html
       - run: node tests/surface-contrast.cjs src/viewer.template.html
@@ -61,6 +76,9 @@ jobs:
       - run: node tests/disassembly.cjs
 # TIMESTAMP START 2026-11-02T17:13:18-05:00 | REVISION R004819
       - run: python3 tests/test_cupola_foot.py
+      # TIMESTAMP START 2026-11-04T19:57:30+00:00 | REVISION R000005
+      - run: python3 tests/test_cupola_entry.py
+      # TIMESTAMP END 2026-11-04T19:57:30+00:00 | REVISION R000005
       - run: python3 tests/test_architectural_disassembly.py --replay-plan
       - run: python3 tests/test_main_disassembly.py
 # TIMESTAMP END 2026-11-02T17:13:18-05:00 | REVISION R004819
@@ -84,6 +102,9 @@ jobs:
       - run: python3 tests/test_enclosure_fit.py
 # TIMESTAMP START 2026-11-02T17:13:18-05:00 | REVISION R004819
       - run: python3 tests/test_enclosure_seams.py
+      # TIMESTAMP START 2026-11-04T20:06:20+00:00 | REVISION R000007
+      - run: python3 tests/test_wall_panel_entry.py
+      # TIMESTAMP END 2026-11-04T20:06:20+00:00 | REVISION R000007
 # TIMESTAMP END 2026-11-02T17:13:18-05:00 | REVISION R004819
 # TIMESTAMP START 2026-11-02T18:39:35-05:00 | REVISION R004836
       - run: python3 tests/test_brace_visibility.py
@@ -95,6 +116,12 @@ jobs:
       - run: node tests/cut-face-analysis.cjs
       - run: node tests/floor-foundation.cjs
       - run: python3 tests/test_floor_solids.py
+      # TIMESTAMP START 2026-11-04T19:48:56+00:00 | REVISION R000004
+      - run: python3 tests/test_subfloor_panels.py
+      # TIMESTAMP END 2026-11-04T19:48:56+00:00 | REVISION R000004
+      # TIMESTAMP START 2026-11-04T23:17:24+00:00 | REVISION R000029
+      - run: python3 scripts/audit_underlayment.py --check --self-test
+      # TIMESTAMP END 2026-11-04T23:17:24+00:00 | REVISION R000029
       - run: node tests/foundation-integration.cjs
       # TIMESTAMP START 2026-11-03T12:04:27-05:00 | REVISION R005002
       - run: node tests/floor-selection.cjs
@@ -105,3 +132,23 @@ jobs:
 
       - run: python3 tests/test_seated_support.py
       - run: node tests/roof-coverings.cjs
+
+      # TIMESTAMP START 2026-11-03T17:08:46-05:00 | REVISION R005066
+      - run: python3 tests/test_revised_joinery.py
+      - run: python3 tests/test_peg_engagement.py
+      # TIMESTAMP START 2026-11-04T19:39:10+00:00 | REVISION R000015
+      - run: python3 scripts/audit_brace_shoulders.py --self-test
+      # TIMESTAMP END 2026-11-04T19:39:10+00:00 | REVISION R000015
+      - run: node tests/joinery-dimensions.cjs
+      - run: node tests/motion-modes.cjs
+      # TIMESTAMP START 2026-11-04T20:00:49+00:00 | REVISION R000006
+      - run: python3 tests/test_construction_order.py
+      # TIMESTAMP END 2026-11-04T20:00:49+00:00 | REVISION R000006
+      - run: node tests/parametric-model.cjs top-entry 5 96
+      - run: python3 tests/test_parametric_geometry.py /tmp/octagon-parameter-top-entry-5-96.json
+      # TIMESTAMP END 2026-11-03T17:08:46-05:00 | REVISION R005066
+# TIMESTAMP END 2026-11-04T20:33:26+00:00 | REVISION R000023
+
+# TIMESTAMP END 2026-11-04T23:23:25+00:00 | REVISION R000011
+
+# TIMESTAMP END 2026-11-04T23:48:03+00:00 | REVISION R000012
