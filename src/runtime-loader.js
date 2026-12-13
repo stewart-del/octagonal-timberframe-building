@@ -6,20 +6,53 @@
 // TIMESTAMP START 2026-11-05T13:07:26+00:00 | REVISION R000043
 const pending=new Map(),decodedEdges=new WeakMap(),detailBundles=new Map();
 // TIMESTAMP END 2026-11-05T13:07:26+00:00 | REVISION R000043
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+// Some hosts already decode .gz responses. Look only at the two magic bytes,
+// then replay every peeked byte into the same stream, including split headers.
+async function unpack(response){
+ if(!response.body?.getReader||!root.ReadableStream){
+  const raw=new Uint8Array(await response.arrayBuffer());
+  return raw[0]===31&&raw[1]===139?
+   new Response(new Response(raw).body.pipeThrough(new DecompressionStream('gzip'))):new Response(raw);
+ }
+ const reader=response.body.getReader(),prefix=[],magic=[];
+ while(magic.length<2){
+  const {done,value}=await reader.read();
+  if(done)break;
+  prefix.push(value);
+  for(let n=0;n<value.length&&magic.length<2;n++)magic.push(value[n]);
+ }
+ const stream=new root.ReadableStream({
+  start(controller){for(const chunk of prefix)controller.enqueue(chunk);prefix.length=0;},
+  async pull(controller){
+   const {done,value}=await reader.read();
+   if(done)controller.close();else controller.enqueue(value);
+  },
+  cancel(reason){return reader.cancel(reason);}
+ });
+ return new Response(magic[0]===31&&magic[1]===139?stream.pipeThrough(new DecompressionStream('gzip')):stream);
+}
 function resource(path,type){
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
  const url=new URL(path,root.location.href).href,key=type+':'+url;
  if(!pending.has(key)){
   // TIMESTAMP START 2026-11-04T19:29:44+00:00 | REVISION R000002
-  const request=fetch(url,{cache:'force-cache'}).then(async response=>{
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+  const request=fetch(url,{cache:'force-cache',priority:type==='edges'?'low':'auto'}).then(async response=>{
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
    if(!response.ok)throw Error('Could not load model data ('+response.status+')');
-   if(new URL(url).pathname.endsWith('.gz')){
-    const buffer=await response.arrayBuffer(),magic=new Uint8Array(buffer);
-    response=new Response(buffer);
-    if(magic[0]===31&&magic[1]===139)response=new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
-   }
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+   if(new URL(url).pathname.endsWith('.gz'))response=await unpack(response);
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
    // TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
-   if(type==='json'&&new URL(url).pathname.endsWith('.pack.gz'))return root.OctagonRuntimeTransport.decode(await response.arrayBuffer());
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+   if(type==='json'&&new URL(url).pathname.endsWith('.pack.gz')){
+    const {decodeAsync,decode}=root.OctagonRuntimeTransport;
+    return (decodeAsync||decode)(await response.arrayBuffer());
+   }
+   if(type==='edges')return root.OctagonRuntimeTransport.decodeEdges(await response.arrayBuffer());
    return type==='json'?response.json():response.arrayBuffer();
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
    // TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
   }).catch(error=>{pending.delete(key);throw error;});
   // TIMESTAMP END 2026-11-04T19:29:44+00:00 | REVISION R000002
@@ -29,7 +62,11 @@ function resource(path,type){
 }
 function showError(error){
  const node=root.document.getElementById('parameterStatus');
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
  if(node)node.textContent='The model could not load. Reload to try again. '+error.message;
+ const notice=root.document.getElementById('firstViewStatus');
+ if(notice)notice.textContent='The interactive model could not load. Reload the page to retry.';
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
  root.console.error(error);
 }
 function configure(manifest){
@@ -43,7 +80,10 @@ function configure(manifest){
  const id=requested==='baseline'||requested==='proposed'?requested:'top-entry';
  // TIMESTAMP START 2026-11-04T19:29:44+00:00 | REVISION R000002
 // TIMESTAMP START 2026-11-05T13:07:26+00:00 | REVISION R000043
- api.data=Promise.all([resource(manifest.common,'json'),resource(manifest.variants[id],'json'),resource(manifest.meshBuffers[id],'buffer'),manifest.commonMesh?resource(manifest.commonMesh,'buffer'):null]).then(async([common,selected,buffer,sharedBuffer])=>{
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+ const edgeType=manifest.edgeEncoding==='EDG2'?'edges':'buffer';
+ api.data=Promise.all([resource(manifest.common,'json'),resource(manifest.variants[id],'json'),resource(manifest.meshBuffers[id],edgeType),manifest.commonMesh?resource(manifest.commonMesh,edgeType):null]).then(async([common,selected,buffer,sharedBuffer])=>{
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
   const shared=sharedBuffer?edgeCache(new Float32Array(sharedBuffer),common.commonMeshRanges):new Map();
   const meshCache=new Map([...shared,...edgeCache(new Float32Array(buffer),selected.meshRanges)]);
   if(api.detailPromise){const detail=await api.detailPromise;for(const [key,value]of detail.meshCache)meshCache.set(key,value);api.detailReady=true;}

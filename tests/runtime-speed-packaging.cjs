@@ -12,25 +12,47 @@ if(process.argv[2]==='digest'){
 const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 const manifest=JSON.parse(html.match(/<script[^>]*id="site-assets"[^>]*>([\s\S]*?)<\/script>/)[1]);
 assert(html.indexOf('charset="utf-8"')<1024,'Early downloads preserve browser UTF-8 detection');
-assert(html.indexOf('OctagonSiteLoader.configure(')<html.indexOf('<link rel="stylesheet"'),'Selected downloads begin before stylesheet blocking');
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+assert(html.includes('OctagonSiteLoader.configure(')&&html.includes('<style>')&&!/<link[^>]+rel="stylesheet"/i.test(html),'Inline CSS leaves no render-blocking stylesheet');
+assert(html.includes('<link rel="preload" as="image" href="'+manifest.preview+'" fetchpriority="high">'));
+assert.equal((html.match(/<img /g)||[]).length,1);
+assert(html.includes('<img src="'+manifest.preview+'" fetchpriority="high"'),'Use the preloaded frame sketch at either viewport size');
+assert(html.includes('id="firstViewStatus"')&&html.indexOf('id="firstViewStatus"')<html.indexOf('</body>'));
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 assert(html.indexOf('OctagonRuntimeTransport=')<html.indexOf('OctagonSiteLoader.configure('),'Lossless decoder precedes the loader');
 assert.equal((html.match(/<script defer src=/g)||[]).length,1,'Viewer script executes once');
 assert(!html.includes('id="model-data"'),'Page shell does not contain another copy of the model');
 for(const file of [manifest.common,...Object.values(manifest.variants)])assert(file.endsWith('.pack.gz'));
 const allAssets=[manifest.runtime,manifest.common,manifest.commonMesh,manifest.study,manifest.detail,...Object.values(manifest.variants),...Object.values(manifest.meshBuffers)].filter(Boolean);
 for(const file of allAssets)assert(fs.existsSync(path.join(dist,file)),file);
-const css=html.match(/<link rel="stylesheet" href="([^"]+)"/)[1];
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+const preview=manifest.preview;
+assert.equal(manifest.edgeEncoding,'EDG2');
+assert(fs.existsSync(path.join(dist,preview)));
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 const bytes=file=>fs.statSync(path.join(dist,file)).size;
-const sizes=Object.fromEntries(Object.keys(manifest.variants).map(id=>[id,Buffer.byteLength(html)+[manifest.runtime,css,manifest.common,manifest.commonMesh,manifest.variants[id],manifest.meshBuffers[id]].reduce((total,file)=>total+bytes(file),0)]));
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+const sizes=Object.fromEntries(Object.keys(manifest.variants).map(id=>[id,Buffer.byteLength(html)+[manifest.runtime,preview,manifest.common,manifest.commonMesh,manifest.variants[id],manifest.meshBuffers[id]].reduce((total,file)=>total+bytes(file),0)]));
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 
 function digest(filename){const result=spawnSync(process.execPath,[__filename,'digest',filename],{encoding:'utf8',maxBuffer:1024*1024});assert.equal(result.status,0,result.stderr);return result.stdout.trim();}
 const before=process.env.OCTAGON_BEFORE_DIRECTORY;
 if(before){
  const priorHTML=fs.readFileSync(path.join(before,'live-before.html'),'utf8'),prior=JSON.parse(priorHTML.match(/<script[^>]*id="site-assets"[^>]*>([\s\S]*?)<\/script>/)[1]);
- for(const [name,oldFile,newFile]of [['common',prior.common,manifest.common],['top-entry',prior.variants['top-entry'],manifest.variants['top-entry']]]){
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+ for(const [name,oldFile,newFile]of [['common',prior.common,manifest.common],...Object.keys(manifest.variants).map(id=>[id,prior.variants[id],manifest.variants[id]])]){
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
   assert.equal(digest(path.join(before,'before-assets',oldFile)),digest(path.join(dist,newFile)),'Every decoded value matches the previously published '+name+' payload');
  }
+// TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+ for(const [oldFile,newFile] of [[prior.commonMesh,manifest.commonMesh],...Object.keys(manifest.meshBuffers).map(id=>[prior.meshBuffers[id],manifest.meshBuffers[id]])]){
+  const original=zlib.gunzipSync(fs.readFileSync(path.join(before,'before-assets',oldFile)));
+  const raw=zlib.gunzipSync(fs.readFileSync(path.join(dist,newFile)));
+  const restored=Buffer.from(transport.decodeEdges(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength)));
+  assert(original.equals(restored),'Drawing edges changed in '+oldFile);
+ }
  const previous=JSON.parse(fs.readFileSync(path.join(before,'before-assets.json')));
+// TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
  const oldSize=Buffer.byteLength(priorHTML)+previous.reduce((sum,item)=>sum+item.bytes,0);
  assert(sizes['top-entry']<oldSize*.85,'Default startup transfer shrinks by at least 15 percent');
  console.log(JSON.stringify({beforeBytes:oldSize,afterBytes:sizes['top-entry'],reductionPercent:100*(1-sizes['top-entry']/oldSize),decodedPublishedDataUnchanged:true}));

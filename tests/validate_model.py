@@ -27,7 +27,22 @@ else:
     assets = re.search(r'<script[^>]*id="site-assets"[^>]*>(.*?)</script>', html, re.S)
     assert assets, 'Missing model asset manifest'
     manifest = json.loads(assets.group(1))
-    bundle = json.loads(gzip.decompress((path.parent / manifest['variants']['baseline']).read_bytes()))
+# TIMESTAMP START 2026-12-12T22:07:47-05:00 | REVISION R000007
+    import subprocess
+    asset = path.parent / manifest['variants']['baseline']
+    raw = gzip.decompress(asset.read_bytes())
+    if asset.name.endswith('.pack.gz'):
+        decode = """const {decode}=require('./src/runtime-transport.js');
+process.stdout.write(JSON.stringify(decode(require('node:fs').readFileSync(0))))"""
+        raw = subprocess.run(['node', '-e', decode], input=raw, cwd=ROOT,
+                             check=True, stdout=subprocess.PIPE).stdout
+        # Include the deferred control markup in the ID and local-link checks.
+        runtime = (path.parent / manifest['runtime']).read_text()
+        if "insertAdjacentHTML('afterend'," in runtime.splitlines()[0]:
+            payload = runtime.splitlines()[0].split("insertAdjacentHTML('afterend',", 1)[1]
+            html += json.loads(payload[:-2])
+    bundle = json.loads(raw)
+# TIMESTAMP END 2026-12-12T22:07:47-05:00 | REVISION R000007
     data = bundle['variants']['baseline']['model']
 # TIMESTAMP END 2026-11-04T19:27:13+00:00 | REVISION R000001
 source = json.loads((ROOT / "src/model-data.json").read_text())

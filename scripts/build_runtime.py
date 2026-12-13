@@ -21,7 +21,10 @@ import struct
 # TIMESTAMP END 2026-11-05T06:13:38+00:00 | REVISION R000027
 # TIMESTAMP END 2026-11-04T19:29:44+00:00 | REVISION R000002
 # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
-from runtime_transport import encode_transport
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+from runtime_transport import encode_transport, encode_edges
+from first_paint import split_viewer, inline_styles
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 # TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -185,13 +188,18 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
         build_edges(payload,base)
         # TIMESTAMP END 2026-11-06T03:31:53+00:00 | REVISION R000085
         common_mesh_ranges=json.loads(base.with_suffix('.json').read_text())
-        manifest['commonMesh']=asset('shared-edges',base.with_suffix('.bin').read_bytes(),'bin',compress=True)
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+        manifest['edgeEncoding'] = 'EDG2'
+        manifest['commonMesh'] = asset('shared-edges', encode_edges(base.with_suffix('.bin').read_bytes()), 'bin', compress=True)
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 # TIMESTAMP END 2026-11-05T13:07:26+00:00 | REVISION R000043
 # TIMESTAMP START 2026-11-05T13:07:26+00:00 | REVISION R000043
     # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
     manifest['common'] = asset('shared-data', encode_transport({'foundation': initial_foundation, 'mudroom': mudroom,
         'commonMeshRanges':common_mesh_ranges,
-        'baselineAudit': {'sha256': variants['baseline']['sha256'], 'verification': model['joinery_verification']}}), 'pack', compress=True)
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+        'baselineAudit': {'sha256': variants['baseline']['sha256'], 'verification': model['joinery_verification']}}, compact=True), 'pack', compress=True)
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
     # TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
 # TIMESTAMP END 2026-11-05T13:07:26+00:00 | REVISION R000043
     # TIMESTAMP END 2026-11-05T06:13:38+00:00 | REVISION R000027
@@ -220,10 +228,14 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
             # The exact-source drawing cache above owns this generation.
             # TIMESTAMP END 2026-11-06T03:31:53+00:00 | REVISION R000085
             payload['meshRanges'] = json.loads(base.with_suffix('.json').read_text())
-            manifest['meshBuffers'][identifier] = asset('edges-' + identifier, base.with_suffix('.bin').read_bytes(), 'bin', compress=True)
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+            manifest['meshBuffers'][identifier] = asset('edges-' + identifier, encode_edges(base.with_suffix('.bin').read_bytes()), 'bin', compress=True)
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
         # TIMESTAMP END 2026-11-04T19:29:44+00:00 | REVISION R000002
         # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
-        manifest['variants'][identifier] = asset('model-' + identifier, encode_transport(payload), 'pack', compress=True)
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+        manifest['variants'][identifier] = asset('model-' + identifier, encode_transport(payload, compact=True), 'pack', compress=True)
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
         # TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
 
     # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
@@ -286,7 +298,11 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
         runtime = runtime.replace("'" + old + "'", "'/" + target + "'")
 
     runtime = '(async()=>{\nconst SITE_DATA=await OctagonSiteLoader.data;\n' + runtime + '\n})().catch(OctagonSiteLoader.showError);\n'
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+    html = html[:runtime_match.start()] + html[runtime_match.end():]
+    html, runtime, manifest['preview'] = split_viewer(html, runtime, asset, variants['top-entry']['model'], encode)
     manifest['runtime'] = asset('viewer', runtime, 'js')
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
     # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
     loader = (ROOT / 'src/runtime-transport.js').read_text() + '\n' + (ROOT / 'src/runtime-loader.js').read_text()
     # TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
@@ -296,24 +312,11 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
     # TIMESTAMP END 2026-11-10T13:28:50+00:00 | REVISION R000001
     bootstrap = '<script type="application/json" id="site-assets">' + encode(manifest) + '</script>\n<script>\n' + loader
     bootstrap += "\nOctagonSiteLoader.configure(JSON.parse(document.getElementById('site-assets').textContent));\n</script>\n"
-    bootstrap += '<script defer src="' + manifest['runtime'] + '"></script>'
-    # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
-    html = html[:runtime_match.start()] + html[runtime_match.end():]
-    # Begin the selected model's four downloads before the stylesheet blocks
-    # parsing; the deferred viewer still waits for the completed document.
-    assert 0 <= html.index('<style>') < html.index('</head>')
-    html = html.replace('<style>', bootstrap + '\n<style>', 1)
-    # TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
-    styles = re.findall(r'<style>(.*?)</style>', html, re.S)
-    manifest['styles'] = asset('viewer', '\n'.join(styles), 'css')
-    first = True
-    def stylesheet(match):
-        nonlocal first
-        if not first:
-            return ''
-        first = False
-        return '<link rel="stylesheet" href="' + manifest['styles'] + '">'
-    html = re.sub(r'<style>.*?</style>', stylesheet, html, flags=re.S)
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+    bootstrap += '<script defer src="' + manifest['runtime'] + '" fetchpriority="high" onerror="OctagonSiteLoader.showError(new Error(\'Viewer download failed\'))"></script>'
+    html = inline_styles(html)
+    html = html.replace('</head>', bootstrap + '\n</head>', 1)
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
     # Avoid a redundant browser request for a favicon that the viewer does not use.
     html = html.replace('</head>', '<link rel="icon" href="data:,">\n</head>', 1)
     # TIMESTAMP START 2026-11-10T13:28:50+00:00 | REVISION R000001
@@ -323,7 +326,9 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
     (dist / '_headers').write_text('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n')
     return {'offline_html_bytes': (ROOT / 'index.html').stat().st_size, 'page_bytes': len(html.encode()),
             # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
-            'initial_bytes': {key: len(html.encode()) + sum((dist / manifest[item]).stat().st_size for item in ['runtime', 'styles', 'common', 'commonMesh']) + (dist / path).stat().st_size
+# TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
+            'initial_bytes': {key: len(html.encode()) + sum((dist / manifest[item]).stat().st_size for item in ['runtime', 'preview', 'common', 'commonMesh']) + (dist / path).stat().st_size
+# TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
             # TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
                               # TIMESTAMP START 2026-11-04T19:29:44+00:00 | REVISION R000002
                               + (dist / manifest['meshBuffers'][key]).stat().st_size
