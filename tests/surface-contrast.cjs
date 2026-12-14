@@ -36,7 +36,11 @@ const names=['surfaceDisplayColor','memberEdgeColor','fallbackSegmentIndex','fal
 // TIMESTAMP END 2026-11-10T16:48:00+00:00 | REVISION R000011
 
 // TIMESTAMP END 2026-11-02T13:08:24-05:00 | REVISION R004780
-const functions=names.map(name=>extractFunction(source,name)).join('\n');
+// TIMESTAMP START 2026-12-14T14:50:54-05:00 | REVISION R005289
+names.push('activeSheet','partDisplayColor');
+const functions="const motionMode='sphere',visualSequence=()=>false,selectedPartIds=new Set(['A']);\n"+
+  names.map(name=>extractFunction(source,name)).join('\n');
+// TIMESTAMP END 2026-12-14T14:50:54-05:00 | REVISION R005289
 const results=new Function('source','TimberEdgeMeasurements',`
 const passed=[],check=(yes,msg)=>{if(!yes)throw Error(msg);passed.push(msg)};
 const vadd=(a,b)=>a.map((x,i)=>x+b[i]),vsub=(a,b)=>a.map((x,i)=>x-b[i]),vmul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),length=a=>Math.hypot(...a),unit=a=>vmul(a,1/(length(a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];

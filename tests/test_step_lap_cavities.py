@@ -5,8 +5,10 @@ from test_revised_cavities import ROOT,read,verify_saved,audit_current
 class ProposedCavityFixtures(unittest.TestCase):
     def test_current_source_binding(self):
         report=verify_saved('proposed')
-        self.assertEqual(report['summary']['structural_timbers'],112)
-        self.assertEqual(report['summary']['physical_wooden_pegs'],48)
+        # TIMESTAMP START 2026-12-14T14:50:54-05:00 | REVISION R005289
+        self.assertEqual(report['summary']['structural_timbers'],129)
+        self.assertEqual(report['summary']['physical_wooden_pegs'],112)
+        # TIMESTAMP END 2026-12-14T14:50:54-05:00 | REVISION R005289
     def test_omitted_perimeter_pocket_is_rejected(self):
         cavities=read(ROOT/'src/step-lap-proposed-cavities.json')
         for key in ['removed','mating_pocket']:

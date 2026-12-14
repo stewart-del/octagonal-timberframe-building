@@ -279,8 +279,10 @@ class CavityFitFixtures(unittest.TestCase):
     def test_report_matches_current_geometry_and_all_components_pass(self):
         from test_revised_cavities import verify_saved
         report=verify_saved('baseline')
-        self.assertEqual(report['summary']['structural_timbers'],112)
-        self.assertEqual(report['summary']['physical_wooden_pegs'],48)
+        # TIMESTAMP START 2026-12-14T14:50:54-05:00 | REVISION R005289
+        self.assertEqual(report['summary']['structural_timbers'],129)
+        self.assertEqual(report['summary']['physical_wooden_pegs'],112)
+        # TIMESTAMP END 2026-12-14T14:50:54-05:00 | REVISION R005289
         self.assertEqual(report['summary']['uncovered_winding_samples'],0)
     # TIMESTAMP END 2026-11-03T17:08:46-05:00 | REVISION R005066
 

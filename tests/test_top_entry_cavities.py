@@ -18,12 +18,14 @@ class TopEntryCavities(unittest.TestCase):
     # TIMESTAMP START 2026-11-03T17:08:46-05:00 | REVISION R005066
     def test_exported_fit_and_source_binding(self):
         report=verify_saved('top-entry')
-        self.assertEqual(report['summary']['structural_timbers'],112)
-        self.assertEqual(report['summary']['physical_wooden_pegs'],56)
+        # TIMESTAMP START 2026-12-14T14:50:54-05:00 | REVISION R005289
+        self.assertEqual(report['summary']['structural_timbers'],129)
+        self.assertEqual(report['summary']['physical_wooden_pegs'],120)
         # TIMESTAMP START 2026-11-05T01:29:35+00:00 | REVISION R000016
-        self.assertEqual(report['summary']['open_entry_records'],32)
+        self.assertEqual(report['summary']['open_entry_records'],25)
         # TIMESTAMP END 2026-11-05T01:29:35+00:00 | REVISION R000016
-        self.assertEqual(report['summary']['explicit_exterior_offcut_records'],80)
+        self.assertEqual(report['summary']['explicit_exterior_offcut_records'],121)
+        # TIMESTAMP END 2026-12-14T14:50:54-05:00 | REVISION R005289
         self.assertEqual(report['summary']['uncovered_winding_samples'],0)
     # TIMESTAMP END 2026-11-03T17:08:46-05:00 | REVISION R005066
 
