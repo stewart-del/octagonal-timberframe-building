@@ -45,8 +45,9 @@ jobs:
           node-version: '22'
       - run: "python3 -m pip install --only-binary=:all: -r requirements-geometry.txt"
       - run: python3 tests/test_review_publication.py
-      - run: python3 tests/test_large_source_restore.py
       - run: python3 scripts/build.py --review
+      # The build restores the reference files used for byte-for-byte comparison.
+      - run: python3 tests/test_large_source_restore.py
       - run: node --check tests/viewer-script-check.js
       - run: python3 tests/test_first_paint.py
       - run: python3 -m unittest discover -s tests -p 'test_runtime*.py'
