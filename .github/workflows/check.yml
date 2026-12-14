@@ -6,7 +6,125 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  # TIMESTAMP START 2026-12-14T14:50:14-05:00 | REVISION R005288
+  # A saved-dimension study has a separate input and no final architecture.
+  # Never substitute it for a release build on main, tags or pull requests.
+  inputs:
+    name: Identify model inputs
+    runs-on: ubuntu-latest
+    outputs:
+      study: ${{ steps.model.outputs.study }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/architectural-solids.json
+            /src/review-architectural-solids.json
+            /src/fitted-schedule.json.gz
+      - id: model
+        run: |
+          if [[ ! -e src/architectural-solids.json && -s src/review-architectural-solids.json && -s src/fitted-schedule.json.gz ]]; then
+            echo "study=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "study=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  viewer:
+    name: Saved-dimension viewer
+    needs: inputs
+    if: needs.inputs.outputs.study == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: "python3 -m pip install --only-binary=:all: -r requirements-geometry.txt"
+      - run: python3 tests/test_review_publication.py
+      - run: python3 tests/test_large_source_restore.py
+      - run: python3 scripts/build.py --review
+      - run: node --check tests/viewer-script-check.js
+      - run: python3 tests/test_first_paint.py
+      - run: python3 -m unittest discover -s tests -p 'test_runtime*.py'
+      - run: node tests/runtime-transport.cjs
+      - run: node tests/runtime-speed-packaging.cjs
+      - run: node tests/runtime-loading.cjs
+      - run: node tests/runtime-detail-ownership.cjs
+      - run: python3 tests/test_optional_layers.py
+      - run: node tests/optional-layers.cjs
+      - run: node tests/canvas-renderer.cjs
+      - run: node tests/fallback-edge-index.cjs
+      - run: node tests/multi-selection.cjs src/viewer.template.html
+      - run: node tests/mouse-look-regression.cjs src/viewer.template.html
+      - run: node tests/surface-contrast.cjs src/viewer.template.html
+      - run: node tests/edge-measurements.cjs
+      - run: node tests/cavity-overlay.cjs
+      - run: node tests/geometry-overlays.cjs
+      - run: node tests/display-presets.cjs
+      - run: node tests/navigation-priority.cjs
+      - run: node tests/navigation-hardware.cjs
+      - run: node tests/plan-print.cjs
+      - run: node tests/plans-performance.cjs
+      - run: node tests/frame-assembly.cjs
+      - run: node tests/fitted-playback.cjs
+      - name: Verify the assembled porch and its reversible playback
+        if: hashFiles('scripts/wrap_porch.py') != ''
+        run: node tests/wrap-porch.cjs
+      - name: Load the preview and 3D scene in desktop and mobile Chrome
+        env:
+          SAMPLES: '1'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint" --ignore-scripts --no-fund --no-audit playwright-core@1.56.1
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/paint/node_modules/playwright-core"
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/paint-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8766/ -o /dev/null
+          PREVIEW_URL=http://127.0.0.1:8766/ node tests/measure-paint.cjs
+
+  fit:
+    name: Study geometry and motion
+    needs: inputs
+    if: needs.inputs.outputs.study == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: "python3 -m pip install --only-binary=:all: -r requirements-geometry.txt"
+      - run: python3 scripts/restore_large_sources.py
+      - run: python3 tests/test_physical_data.py
+      - run: python3 tests/test_current_cache_bindings.py
+      - run: node tests/current-cache-bindings.cjs
+      - run: python3 tests/test_current_physical_scene.py
+      - run: python3 tests/test_current_assembly_route.py
+      - run: python3 -m unittest discover -s tests -p 'test_assembly*.py'
+      - run: python3 tests/test_fitted_building.py
+      - run: python3 tests/check_fitted_motion.py
+      - name: Check assembled and moving porch parts against nearby solids
+        if: hashFiles('scripts/wrap_porch.py') != ''
+        run: python3 tests/check_wrap_porch.py
+      - run: python3 -m unittest discover -s tests -p 'test_*cavit*.py'
+  # TIMESTAMP END 2026-12-14T14:50:14-05:00 | REVISION R005288
   check:
+    # TIMESTAMP START 2026-12-14T14:50:14-05:00 | REVISION R005288
+    needs: inputs
+    if: >-
+      needs.inputs.outputs.study != 'true' ||
+      github.event_name != 'push' ||
+      github.ref_type != 'branch' ||
+      github.ref_protected ||
+      github.ref_name == github.event.repository.default_branch
+    # TIMESTAMP END 2026-12-14T14:50:14-05:00 | REVISION R005288
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +136,9 @@ jobs:
         with:
           node-version: '22'
       # TIMESTAMP START 2026-11-05T08:15:49+00:00 | REVISION R000034
-      - run: python3 -m pip install --only-binary=:all: -r requirements-geometry.txt
+      # TIMESTAMP START 2026-12-14T14:42:26-05:00 | REVISION R005287
+      - run: "python3 -m pip install --only-binary=:all: -r requirements-geometry.txt"
+      # TIMESTAMP END 2026-12-14T14:42:26-05:00 | REVISION R005287
       # TIMESTAMP END 2026-11-05T08:15:49+00:00 | REVISION R000034
       - run: python3 scripts/build.py
       # TIMESTAMP START 2026-11-01T22:44:38-05:00 | REVISION R004653

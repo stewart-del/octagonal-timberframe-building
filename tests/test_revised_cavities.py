@@ -50,7 +50,14 @@ class RevisedCavities(unittest.TestCase):
             with self.subTest(variant=variant):
                 saved=verify_saved(variant);actual=audit_current(variant)
                 self.assertEqual(actual['status'],'PASS',actual['failures'])
-                self.assertEqual(actual['summary']['verified_records'],112)
+                # TIMESTAMP START 2026-12-14T14:50:54-05:00 | REVISION R005289
+                # The cupola kingpost and 16 outer rafters are now physical timbers.
+                model = read(ROOT/'src'/FILES[variant][0])
+                timbers = {part['id'] for part in model['parts'] if part['is_timber']}
+                self.assertEqual(len(timbers), 129)
+                self.assertEqual({row['id'] for row in actual['members']}, timbers)
+                self.assertEqual(actual['summary']['verified_records'], len(timbers))
+                # TIMESTAMP END 2026-12-14T14:50:54-05:00 | REVISION R005289
                 self.assertEqual(actual['summary']['uncovered_winding_samples'],0)
                 for key,value in actual['summary'].items():self.assertEqual(value,saved['summary'][key],key)
                 self.assertTrue(all(row['status']=='PASS' for row in actual['members']))
