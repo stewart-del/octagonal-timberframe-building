@@ -18,7 +18,9 @@ jobs:
         with:
           node-version: '22'
       # TIMESTAMP START 2026-11-05T08:15:49+00:00 | REVISION R000034
-      - run: python3 -m pip install --only-binary=:all: -r requirements-geometry.txt
+      # TIMESTAMP START 2026-12-14T14:42:26-05:00 | REVISION R005287
+      - run: "python3 -m pip install --only-binary=:all: -r requirements-geometry.txt"
+      # TIMESTAMP END 2026-12-14T14:42:26-05:00 | REVISION R005287
       # TIMESTAMP END 2026-11-05T08:15:49+00:00 | REVISION R000034
       - run: python3 scripts/build.py
       # TIMESTAMP START 2026-11-01T22:44:38-05:00 | REVISION R004653
