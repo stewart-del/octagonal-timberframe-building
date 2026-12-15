@@ -113,20 +113,59 @@ def split_viewer(html, runtime, asset, model, encode):
         assert runtime.count(marker) == 1, 'Missing first paint hook: ' + marker
         runtime = runtime.replace(marker, replacement)
     runtime = install + runtime
-    shell = (f'<div id="firstView"><img src="{preview}" fetchpriority="high" '
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+    # Inline the generated vector untouched. Keep spaces in the point lists
+    # so HTTP compression can reuse repeated coordinates.
+    from urllib.parse import quote
+    uri = 'data:image/svg+xml,' + quote(drawing, safe=" =/.:,-")
+    shell = (f'<div id="firstView"><img src="{uri}" fetchpriority="high" '
              f'width="{width}" height="{height}" alt="Timber frame and cupola in the saved design">'
              '<span id="firstViewStatus" role="status">Frame preview · Loading the 3D model…</span>'
              '<noscript>Enable JavaScript for the interactive model.</noscript></div>\n')
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
     html = html[:first] + shell + html[last:]
     html = html.replace('id="modelRevisionBadge">Proposed step-lap',
                         'id="modelRevisionBadge">Saved frame preview')
-    html = html.replace('</title>', '</title>\n<link rel="preload" as="image" href="'
-                        + preview + '" fetchpriority="high">', 1)
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+    # No preload. Keep the standalone preview for byte verification.
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
     return html, runtime, preview
 
 
-def inline_styles(html):
-    """Ship the existing small stylesheet with the document, without a network gate."""
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+def shell_styles(css):
+    """Keep loading and toolbar rules in source order, including nested media."""
+    wanted = (':root', '*', 'body', 'header', 'button', '.badge', '.header-actions',
+              '.primary-button', '.quick-jumps', '.workspace-actions', '.porch-pair',
+              '#porchSwitch', '#porchTop', '#toggleControls', '#firstView', '[hidden]')
+    # The template contains plain style rules and media blocks. Keep a copy of
+    # the complete sheet in the deferred viewer, including print and modal CSS.
+    tokens = iter(re.split(r'([{}])', css))
+
+    def rules():
+        keep = []
+        for selector in tokens:
+            marker = next(tokens, None)
+            if marker != '{':
+                break
+            selector = selector.strip()
+            if selector.startswith('@media'):
+                inner = rules()
+                if inner:
+                    keep.append(selector + '{' + inner + '}')
+            else:
+                value = next(tokens)
+                assert next(tokens) == '}', 'Unexpected nested rule in viewer CSS'
+                if selector.startswith(wanted) and not selector.startswith('body.plans-print'):
+                    keep.append(selector + '{' + value + '}')
+        return ''.join(keep)
+
+    return rules()
+
+
+def inline_styles(html, runtime, encode):
+    """Style the visible header and preview before downloading editor controls."""
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
     styles = re.findall(r'<style>(.*?)</style>', html, re.S)
     css = re.sub(r'/\*.*?\*/', '', '\n'.join(styles), flags=re.S)
     css = '\n'.join(line.strip() for line in css.splitlines() if line.strip())
@@ -140,5 +179,14 @@ def inline_styles(html):
         '#firstView~main .viewport-stage>:not(canvas){visibility:hidden}'
     )
     html = re.sub(r'<style>.*?</style>', '', html, flags=re.S)
-    return html.replace('</head>', '<style>'+css+'</style>\n</head>', 1)
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+    early = shell_styles(css)
+    assert '#firstView img{' in early and '#porchSwitch{' in early
+    # Replace the temporary sheet synchronously in the control installation
+    # task. No unstyled frame, duplicate selector precedence or extra request.
+    first, rest = runtime.split('\n', 1)
+    install = "document.getElementById('viewerStyles').textContent=" + encode(css) + ";"
+    return (html.replace('</head>', '<style id="viewerStyles">'+early+'</style>\n</head>', 1),
+            first+'\n'+install+'\n'+rest)
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 # TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006

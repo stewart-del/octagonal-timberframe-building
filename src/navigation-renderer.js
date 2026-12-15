@@ -86,87 +86,156 @@ const grid=min.map((v,k)=>Math.max(1e-7,Math.min(.025,(max[k]-v)/divisions))),po
  }
  return out.length&&out.length<raw.length?new Float32Array(out):raw;
 }
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
 function createBatchRenderer(gl,{fragmentShader}){
- // A shared draw retains each piece's own vertex range, motion and selection.
- // This changes rendering submission only; occupied meshes remain separate.
  if(!gl.getExtension('OES_element_index_uint'))return null;
- const vs=`attribute vec3 position;attribute vec3 normal;attribute vec3 delta;attribute vec4 tint;attribute vec4 edgeTint;uniform mat4 viewProjection;uniform mediump float lineMode;varying vec3 N;varying vec3 W;varying vec4 paint;void main(){W=position+delta;N=normal;paint=mix(tint,edgeTint,lineMode);gl_Position=paint.a<=0.0?vec4(2.0,2.0,2.0,1.0):viewProjection*vec4(W,1.0);}`;
- const fs=fragmentShader.replace('uniform vec3 color;','varying vec4 paint;uniform float pass;').replace('uniform float opacity;','').replace('void main(){','void main(){if(paint.a<=0.0||(pass<0.5&&paint.a<1.0)||(pass>0.5&&paint.a>=1.0))discard;vec3 color=paint.rgb;float opacity=paint.a;');
+ // Submit the same exact geometry while moving and at rest. Face and edge
+ // buffers carry only their own paint. Visibility is handled by draw ranges.
+ const vs='attribute vec3 position;attribute vec3 normal;attribute vec3 delta;attribute vec4 tint;uniform mat4 viewProjection;varying vec3 N;varying vec3 W;varying vec4 paint;void main(){W=position+delta;N=normal;paint=tint;gl_Position=viewProjection*vec4(W,1.0);}';
+ const fs=fragmentShader.replace('uniform vec3 color;','varying vec4 paint;').replace('uniform float opacity;','').replace('void main(){','void main(){vec3 color=paint.rgb;float opacity=paint.a;');
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
- const a=Object.fromEntries(['position','normal','delta','tint','edgeTint'].map(n=>[n,gl.getAttribLocation(program,n)])),u=Object.fromEntries(['viewProjection','lineMode','surfaceContrast','pass'].map(n=>[n,gl.getUniformLocation(program,n)]));
- const rows=[],byId=new Map(),indexCache=new Map();let dirty=true,drawCalls=0,stateUploads=0,stateUpdates=0,navigationFrames=0,lastVersion=null;
- let activeOpaque=[],activeGhost=[];
- function storage(){return {geometry:gl.createBuffer(),state:gl.createBuffer(),values:null,count:0};}
- const faces=storage(),lines=storage(),navigationFaces=storage();
+ const attrs=Object.fromEntries(['position','normal','delta','tint'].map(n=>[n,gl.getAttribLocation(program,n)]));
+ const u=Object.fromEntries(['viewProjection','lineMode','surfaceContrast'].map(n=>[n,gl.getUniformLocation(program,n)]));
+ const rows=[],byId=new Map(),orders=new Map();
+ let dirty=true,lastVersion=null,drawCalls=0,stateUploads=0,stateUpdates=0,navigationFrames=0,rebuilds=0;
+ const asFloats=data=>data instanceof Float32Array?data:new Float32Array(data);
  function register(part,raw,edges){
   if(byId.has(part.id))throw Error('Repeated batched piece '+part.id);
-  // Viewer-owned typed buffers are immutable until replace supplies new ones.
-  const row={part,raw:raw instanceof Float32Array?raw:new Float32Array(raw),edges:edges instanceof Float32Array?edges:new Float32Array(edges),state:null};row.navigationRaw=navigationMesh(row.raw);rows.push(row);byId.set(part.id,row);dirty=true;
+  const row={part,raw:asFloats(raw),edges:asFloats(edges)};
+  byId.set(part.id,row);rows.push(row);
  }
- function replace(part,raw,edges){const row=byId.get(part.id);if(!row)throw Error('Unknown batched piece '+part.id);row.raw=raw instanceof Float32Array?raw:new Float32Array(raw);row.edges=edges instanceof Float32Array?edges:new Float32Array(edges);row.navigationRaw=navigationMesh(row.raw);dirty=true;}
+ function replace(part,raw,edges){
+  const row=byId.get(part.id);
+  if(!row)throw Error('Unknown batched piece '+part.id);
+  row.raw=asFloats(raw);row.edges=asFloats(edges);dirty=true;
+ }
+ function storage(key){
+  return {key,geometry:gl.createBuffer(),state:gl.createBuffer(),count:0,opaque:[],ghost:[]};
+ }
+ const faces=storage('raw'),lines=storage('edges'),stores=[faces,lines];
+ let packedRows=0;
  function rebuild(){
-  for(const [store,key,range] of [[faces,'raw','faceRange'],[lines,'edges','edgeRange'],[navigationFaces,'navigationRaw','navigationRange']]){
-   const count=rows.reduce((sum,r)=>sum+r[key].length,0),values=new Float32Array(count);let start=0;
-   for(const row of rows){values.set(row[key],start);row[range]=[start/6,row[key].length/6];start+=row[key].length;row.state=null;}
-   store.count=count/6;store.values=new Float32Array(store.count*11);
-   gl.bindBuffer(gl.ARRAY_BUFFER,store.geometry);gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
-   gl.bindBuffer(gl.ARRAY_BUFFER,store.state);gl.bufferData(gl.ARRAY_BUFFER,store.values,gl.DYNAMIC_DRAW);
+  for(const store of stores){
+   const values=new Float32Array(rows.reduce((n,r)=>n+r[store.key].length,0));
+   let at=0;
+   for(const row of rows){
+    const data=row[store.key];
+    row[store.key+'Range']={row,start:at/6,count:data.length/6,paint:new Float32Array(7)};
+    values.set(data,at);at+=data.length;
+   }
+   store.count=at/6;
+   store.values=new Float32Array(store.count*7);
+   gl.bindBuffer(gl.ARRAY_BUFFER,store.geometry);
+   gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
+   gl.bindBuffer(gl.ARRAY_BUFFER,store.state);
+   gl.bufferData(gl.ARRAY_BUFFER,store.values.byteLength,gl.DYNAMIC_DRAW);
   }
-  dirty=false;lastVersion=null;
+  for(const order of orders.values())order.previous=null;
+  dirty=false;packedRows=rows.length;lastVersion=null;rebuilds++;
+ }
+ // Only changed, visible pieces need new GPU data. Hiding a piece removes
+ // its ranges and leaves the exact paint available for the next toggle.
+ const next=new Float32Array(7);
+ function paint(store,range,delta,color,alpha){
+  if(!range.count)return;
+  (alpha===1?store.opaque:store.ghost).push(range);
+  next[0]=delta[0];next[1]=delta[1];next[2]=delta[2];
+  next[3]=color[0];next[4]=color[1];next[5]=color[2];next[6]=alpha;
+  let i=0;
+  while(i<7&&next[i]===range.paint[i])i++;
+  if(i===7)return;
+  range.paint.set(next);
+  const start=range.start*7,end=(range.start+range.count)*7;
+  store.values.set(next,start);
+  for(let size=7;start+size<end;size*=2)
+   store.values.copyWithin(start+size,start,Math.min(start+size,end-size));
+  // Combine neighboring updates, including small gaps of unchanged data.
+  const last=store.changed.at(-1);
+  if(last&&start-last.end<=224)last.end=end;
+  else store.changed.push({start,end});
  }
  function update(options){
-  const changed=[];
-  for(const row of rows){const p=row.part,shown=options.isShown(p),highlight=shown&&options.highlighted(p),alpha=shown?options.opacity(p):0;
-   const tint=options.color(p),edge=options.edgeColor(highlight),delta=options.offset(p),state=new Float32Array([...delta,...tint,alpha,...edge,alpha&&(options.edges||highlight)?alpha:0]);
-   if(row.state&&state.every((v,i)=>v===row.state[i]))continue;
-   row.state=state;changed.push(row);
-   for(const [store,range] of [[faces,'faceRange'],[lines,'edgeRange'],[navigationFaces,'navigationRange']]){const [start,count]=row[range];for(let v=start;v<start+count;v++)store.values.set(state,v*11);}
+  for(const store of stores){
+   store.opaque.length=0;store.ghost.length=0;store.changed=[];
+  }
+  const plain=options.edgeColor(false),selected=options.edgeColor(true);
+  for(const row of rows){
+   const p=row.part;
+   if(!options.isShown(p))continue;
+   const alpha=options.opacity(p);
+   if(!(alpha>0))continue;
+   const highlight=options.highlighted(p),delta=options.offset(p);
+   paint(faces,row.rawRange,delta,options.color(p),alpha);
+   if(options.edges||highlight)paint(lines,row.edgesRange,delta,highlight?selected:plain,alpha);
+  }
+  for(const store of stores){
+   if(!store.changed.length)continue;
+   gl.bindBuffer(gl.ARRAY_BUFFER,store.state);
+   for(const {start,end} of store.changed){
+    gl.bufferSubData(gl.ARRAY_BUFFER,start*4,store.values.subarray(start,end));stateUploads++;
+   }
   }
   stateUpdates++;
-  activeOpaque=rows.filter(r=>r.state[6]===1);activeGhost=rows.filter(r=>r.state[6]>0&&r.state[6]<1);
-  // Adjacent changed ranges share an upload. Orbit-only frames upload nothing.
-  for(const [store,range] of [[faces,'faceRange'],[lines,'edgeRange'],[navigationFaces,'navigationRange']]){
-   gl.bindBuffer(gl.ARRAY_BUFFER,store.state);let first=null,end=null;
-   const flush=()=>{if(first!==null&&end>first){gl.bufferSubData(gl.ARRAY_BUFFER,first*44,store.values.subarray(first*11,end*11));stateUploads++;}};
-   for(const row of changed){const [start,count]=row[range];if(first===null){first=start;end=start+count;}else if(start===end)end+=count;else{flush();first=start;end=start+count;}}
-   flush();
-  }
  }
- function bind(store){
-  gl.bindBuffer(gl.ARRAY_BUFFER,store.geometry);for(const [name,size,start] of [['position',3,0],['normal',3,12]]){gl.enableVertexAttribArray(a[name]);gl.vertexAttribPointer(a[name],size,gl.FLOAT,false,24,start);}
-  gl.bindBuffer(gl.ARRAY_BUFFER,store.state);for(const [name,size,start] of [['delta',3,0],['tint',4,12],['edgeTint',4,28]]){gl.enableVertexAttribArray(a[name]);gl.vertexAttribPointer(a[name],size,gl.FLOAT,false,44,start);}
+ function submit(store,active,mode,ghost){
+  if(!active.length)return;
+  gl.bindBuffer(gl.ARRAY_BUFFER,store.geometry);
+  for(const [name,start] of [['position',0],['normal',12]]){
+   gl.enableVertexAttribArray(attrs[name]);gl.vertexAttribPointer(attrs[name],3,gl.FLOAT,false,24,start);
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER,store.state);
+  for(const [name,size,start] of [['delta',3,0],['tint',4,12]]){
+   gl.enableVertexAttribArray(attrs[name]);gl.vertexAttribPointer(attrs[name],size,gl.FLOAT,false,28,start);
+  }
+  if(!ghost&&active.length===packedRows){gl.drawArrays(mode,0,store.count);drawCalls++;return;}
+  const key=store.key+(ghost?'Ghost':'Opaque');
+  let order=orders.get(key);
+  if(!order){order={buffer:gl.createBuffer(),indices:new Uint32Array(0)};orders.set(key,order);}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,order.buffer);
+  // Camera movement never changes opaque order. For translucent parts compare
+  // range references directly instead of building two long strings per frame.
+  if(!order.previous||((ghost||order.version!==stateUpdates)&&
+     (active.length!==order.previous.length||active.some((r,i)=>r!==order.previous[i])))){
+   const count=active.reduce((n,r)=>n+r.count,0);
+   if(order.indices.length<count)order.indices=new Uint32Array(count);
+   let at=0;
+   for(const r of active)for(let i=0;i<r.count;i++)order.indices[at++]=r.start+i;
+   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,order.indices.subarray(0,count),gl.DYNAMIC_DRAW);
+   order.previous=active.slice();order.count=count;
+  }
+  order.version=stateUpdates;
+  gl.drawElements(mode,order.count,gl.UNSIGNED_INT,0);drawCalls++;
  }
  function draw(options){
-  if(dirty)rebuild();
-  if(options.stateVersion===undefined||lastVersion!==options.stateVersion){update(options);lastVersion=options.stateVersion;}
-  const ghost=options.pass==='ghost',active=ghost?activeGhost:activeOpaque;if(!active.length)return;
-  if(ghost){for(const row of active)row.distance=options.distance(row.part);active.sort((x,y)=>y.distance-x.distance);}
-  gl.useProgram(program);gl.uniformMatrix4fv(u.viewProjection,false,options.viewProjection);gl.uniform1f(u.surfaceContrast,options.surfaceContrast?1:0);gl.uniform1f(u.pass,ghost?1:0);
-  function submit(store,range,mode){
-   bind(store);
-   // Dense opaque scenes use sequential vertices; sparse views skip hidden ranges.
-   if(!ghost&&active.length>rows.length*.65){gl.drawArrays(mode,0,store.count);drawCalls++;return;}
-   // Reuse the index buffer on camera-only frames.
-   const key=options.pass+range,signature=active.map(r=>r.part.id+':'+r[range].join(',')).join('|');
-   let cached=indexCache.get(key);
-   if(!cached||cached.signature!==signature){
-    const count=active.reduce((sum,r)=>sum+r[range][1],0),order=new Uint32Array(count);let at=0;
-    for(const r of active){const [start,n]=r[range];for(let k=0;k<n;k++)order[at++]=start+k;}
-    cached={buffer:cached?.buffer||gl.createBuffer(),signature,count};indexCache.set(key,cached);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,cached.buffer);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,order,gl.DYNAMIC_DRAW);
-   }else gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,cached.buffer);
-   gl.drawElements(mode,cached.count,gl.UNSIGNED_INT,0);
-   drawCalls++;
-  }
+  const changed=options.stateVersion===undefined||lastVersion!==options.stateVersion;
+  // Optional roofing arrives in small chunks. A camera-only frame continues
+  // using the complete previous scene until the layer is ready and invalidated.
+  if(dirty||packedRows!==rows.length&&changed)rebuild();
+  if(changed||lastVersion===null){update(options);lastVersion=options.stateVersion;}
+  const ghost=options.pass==='ghost',pass=ghost?'ghost':'opaque';
+  if(!faces[pass].length&&!lines[pass].length)return;
+  if(ghost){
+   for(const range of faces.ghost)range.row.distance=options.distance(range.row.part);
+   for(const range of lines.ghost)if(!range.row.rawRange.count)range.row.distance=options.distance(range.row.part);
+   const farFirst=(a,b)=>b.row.distance-a.row.distance;
+   faces.ghost.sort(farFirst);lines.ghost.sort(farFirst);
+  }else if(options.navigation)navigationFrames++;
+  gl.useProgram(program);gl.uniformMatrix4fv(u.viewProjection,false,options.viewProjection);
+  gl.uniform1f(u.surfaceContrast,options.surfaceContrast?1:0);
   try{
    gl.uniform1f(u.lineMode,0);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
-   try{if(options.navigation){navigationFrames++;submit(navigationFaces,'navigationRange',gl.TRIANGLES);}else submit(faces,'faceRange',gl.TRIANGLES);}finally{gl.disable(gl.POLYGON_OFFSET_FILL);}
-   if(!options.navigation&&(options.edges||active.some(r=>options.highlighted(r.part)))){gl.uniform1f(u.lineMode,1);submit(lines,'edgeRange',gl.LINES);}
-  }finally{for(const n of ['delta','tint','edgeTint'])gl.disableVertexAttribArray(a[n]);}
+   try{submit(faces,faces[pass],gl.TRIANGLES,ghost);}finally{gl.disable(gl.POLYGON_OFFSET_FILL);}
+   if(lines[pass].length){gl.uniform1f(u.lineMode,1);submit(lines,lines[pass],gl.LINES,ghost);}
+  }finally{gl.disableVertexAttribArray(attrs.delta);gl.disableVertexAttribArray(attrs.tint);}
  }
- return {register,replace,draw,get count(){return rows.length;},get stats(){return {pieces:rows.length,vertices:faces.count,drawCalls,stateUploads,stateUpdates,navigationFrames,navigationVertices:navigationFaces.count,visibleVertices:activeOpaque.reduce((n,r)=>n+r.faceRange[1],0)+activeGhost.reduce((n,r)=>n+r.faceRange[1],0)};}};
+ const visible=store=>store.opaque.reduce((n,r)=>n+r.count,0)+store.ghost.reduce((n,r)=>n+r.count,0);
+ return {register,replace,draw,get count(){return rows.length;},get stats(){
+  return {pieces:rows.length,vertices:faces.count,drawCalls,stateUploads,stateUpdates,navigationFrames,
+   navigationVertices:faces.count,visibleVertices:visible(faces),visibleEdges:visible(lines),rebuilds};
+ }};
 }
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 const api={createRenderer,createBatchRenderer,navigationMesh};
 if(root.OctagonPhysicalParts)Object.assign(root.OctagonPhysicalParts,api);
 if(typeof module!=='undefined'&&module.exports)module.exports=api;

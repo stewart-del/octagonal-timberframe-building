@@ -121,20 +121,42 @@ class Page(unittest.TestCase):
         self.assertEqual(len(tags.select('h1')), 1)
         self.assertEqual(len(tags.select('img')), 1)
         preview, = tags.select('img')
-        self.assertEqual(preview['src'], self.manifest['preview'])
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+        from urllib.parse import unquote_to_bytes
+        self.assertTrue(preview['src'].startswith('data:image/svg+xml,'))
+        self.assertFalse(any(link.get('as') == 'image' for link in tags.select('link')))
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
         self.assertEqual(preview['fetchpriority'], 'high')
         self.assertIn('@media(max-width:760px)', self.html)
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
         self.assertLess(len(self.html.encode()), 50000)
-        drawing = (DIST / preview['src']).read_bytes()
+        self.assertLess(len(self.html.split('id="firstView"')[0].encode()), 10000)
+        self.assertLess(self.html.index('id="firstView"'), self.html.index('id="site-assets"'))
+        self.assertLess(self.html.index('id="firstView"'), self.html.index('OctagonSiteLoader.configure'))
+        self.assertIn('#porchSwitch', self.html)
+        self.assertIn('.workspace-actions', self.html)
+        self.assertNotIn('.plans-scroll', self.html)
+        self.assertIn('.plans-scroll', self.runtime.splitlines()[1])
+        self.assertNotIn('fetchpriority="high"', self.html.split('<script defer')[1])
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+        drawing = (DIST / self.manifest['preview']).read_bytes()
+        self.assertEqual(unquote_to_bytes(preview['src'].partition(',')[2]), drawing)
+        self.assertLess(len(gzip.compress(self.html.encode())), 20000)
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
         self.assertLess(len(drawing), 40000)
-        self.assertLess(len(gzip.compress(self.html.encode()))+len(gzip.compress(drawing)), 30000)
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+        # The drawing is included in the compressed shell budget above.
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
         svg = ET.fromstring(drawing)
         self.assertEqual(svg.attrib['width'], preview['width'])
         self.assertEqual(svg.attrib['height'], preview['height'])
         self.assertGreater(len(svg), 20)
         self.assertFalse(any(x.tag.endswith(('script', 'image')) for x in svg.iter()))
         self.assertTrue(all(hashlib.sha256((DIST / key).read_bytes()).hexdigest()[:16]
-                            in key for key in (preview['src'], self.manifest['runtime'])))
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+                            in key for key in (self.manifest['preview'], self.manifest['runtime'])))
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 
     def test_controls_installed_once_and_first_drawing(self):
         installer = self.runtime.splitlines()[0]

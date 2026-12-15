@@ -301,7 +301,10 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
 # TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
     html = html[:runtime_match.start()] + html[runtime_match.end():]
     html, runtime, manifest['preview'] = split_viewer(html, runtime, asset, variants['top-entry']['model'], encode)
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+    html, runtime = inline_styles(html, runtime, encode)
     manifest['runtime'] = asset('viewer', runtime, 'js')
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 # TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
     # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
     loader = (ROOT / 'src/runtime-transport.js').read_text() + '\n' + (ROOT / 'src/runtime-loader.js').read_text()
@@ -313,9 +316,12 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
     bootstrap = '<script type="application/json" id="site-assets">' + encode(manifest) + '</script>\n<script>\n' + loader
     bootstrap += "\nOctagonSiteLoader.configure(JSON.parse(document.getElementById('site-assets').textContent));\n</script>\n"
 # TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
-    bootstrap += '<script defer src="' + manifest['runtime'] + '" fetchpriority="high" onerror="OctagonSiteLoader.showError(new Error(\'Viewer download failed\'))"></script>'
-    html = inline_styles(html)
-    html = html.replace('</head>', bootstrap + '\n</head>', 1)
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+    # No external resource is needed to paint the header or exact preview.
+    # Parse and display the drawing before the transport and model bootstrap.
+    bootstrap += '<script defer src="' + manifest['runtime'] + '" onerror="OctagonSiteLoader.showError(new Error(\'Viewer download failed\'))"></script>'
+    html = html.replace('</body>', bootstrap + '\n</body>', 1)
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 # TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
     # Avoid a redundant browser request for a favicon that the viewer does not use.
     html = html.replace('</head>', '<link rel="icon" href="data:,">\n</head>', 1)
@@ -327,7 +333,9 @@ def write_runtime(html, *, model, variants, wall_joinery, foundation, mudroom, d
     return {'offline_html_bytes': (ROOT / 'index.html').stat().st_size, 'page_bytes': len(html.encode()),
             # TIMESTAMP START 2026-11-08T21:51:47-05:00 | REVISION R000001
 # TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
-            'initial_bytes': {key: len(html.encode()) + sum((dist / manifest[item]).stat().st_size for item in ['runtime', 'preview', 'common', 'commonMesh']) + (dist / path).stat().st_size
+# TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+            'initial_bytes': {key: len(html.encode()) + sum((dist / manifest[item]).stat().st_size for item in ['runtime', 'common', 'commonMesh']) + (dist / path).stat().st_size
+# TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 # TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
             # TIMESTAMP END 2026-11-08T21:51:47-05:00 | REVISION R000001
                               # TIMESTAMP START 2026-11-04T19:29:44+00:00 | REVISION R000002

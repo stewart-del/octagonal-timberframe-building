@@ -148,7 +148,9 @@ jobs:
           for path, expected in sources.items():
               actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
               if path == 'src/viewer.template.html':
-                  expected = '04620b6089470d9df2197c410867fe4db47f52bff1982fbb53b1aee7b7f18742'
+                  # TIMESTAMP START 2026-12-14T20:07:09-05:00 | REVISION R000001
+                  expected = 'c743f6fa4b8968295a7bbde3e15ba1d6e171625becafeb721b54ae65ff0ce730'
+                  # TIMESTAMP END 2026-12-14T20:07:09-05:00 | REVISION R000001
               if actual != expected:
                   raise SystemExit(f'Unexpected change in {path}: {actual} != {expected}')
           print('::warning file=public/review/fitted-audit.json::This report covers the original fit only. The revised porch template and the porch motion have separate checks.')

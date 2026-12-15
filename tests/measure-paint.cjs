@@ -53,7 +53,10 @@ async function check(browser,width,height,trial){
   assert(result.scrollWidth<=result.width);
   assert.equal(requests.length,new Set(requests).size,'An asset was requested more than once');
   assert(!requests.some(name=>/earlier-joint|layer-fasteners|layer-roofing|occupied-detail|receiver-fit|manifold|assembly-steps/.test(name)));
-  assert.equal(requests.filter(name=>name.includes('/frame-preview.')).length,1);
+// TIMESTAMP START 2026-12-14T20:07:09-05:00 | REVISION R000001
+  assert.equal(requests.filter(name=>name.includes('/frame-preview.')).length,0);
+  assert.equal(result.largest,'IMG','The inline drawing is the largest paint');
+// TIMESTAMP END 2026-12-14T20:07:09-05:00 | REVISION R000001
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({mobile,trial,...result}));
  }finally{await context.close();}

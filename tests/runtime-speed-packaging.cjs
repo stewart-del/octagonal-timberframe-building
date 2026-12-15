@@ -13,10 +13,16 @@ const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 const manifest=JSON.parse(html.match(/<script[^>]*id="site-assets"[^>]*>([\s\S]*?)<\/script>/)[1]);
 assert(html.indexOf('charset="utf-8"')<1024,'Early downloads preserve browser UTF-8 detection');
 // TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
-assert(html.includes('OctagonSiteLoader.configure(')&&html.includes('<style>')&&!/<link[^>]+rel="stylesheet"/i.test(html),'Inline CSS leaves no render-blocking stylesheet');
-assert(html.includes('<link rel="preload" as="image" href="'+manifest.preview+'" fetchpriority="high">'));
+// TIMESTAMP START 2026-12-14T20:07:09-05:00 | REVISION R000001
+assert(html.includes('OctagonSiteLoader.configure(')&&html.includes('<style id="viewerStyles">')&&!/<link[^>]+rel="stylesheet"/i.test(html),'Inline CSS leaves no render-blocking stylesheet');
+// TIMESTAMP END 2026-12-14T20:07:09-05:00 | REVISION R000001
+// TIMESTAMP START 2026-12-14T20:07:09-05:00 | REVISION R000001
 assert.equal((html.match(/<img /g)||[]).length,1);
-assert(html.includes('<img src="'+manifest.preview+'" fetchpriority="high"'),'Use the preloaded frame sketch at either viewport size');
+const inline=html.match(/<img src="data:image\/svg\+xml,([^"]+)" fetchpriority="high"/);
+assert(inline,'The first frame needs no extra network request');
+assert.equal(decodeURIComponent(inline[1]),fs.readFileSync(path.join(dist,manifest.preview),'utf8'));
+assert(!html.includes('as="image"'),'Avoid redundant preview preload');
+// TIMESTAMP END 2026-12-14T20:07:09-05:00 | REVISION R000001
 assert(html.includes('id="firstViewStatus"')&&html.indexOf('id="firstViewStatus"')<html.indexOf('</body>'));
 // TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 assert(html.indexOf('OctagonRuntimeTransport=')<html.indexOf('OctagonSiteLoader.configure('),'Lossless decoder precedes the loader');
@@ -32,7 +38,9 @@ assert(fs.existsSync(path.join(dist,preview)));
 // TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 const bytes=file=>fs.statSync(path.join(dist,file)).size;
 // TIMESTAMP START 2026-12-12T21:55:44-05:00 | REVISION R000006
-const sizes=Object.fromEntries(Object.keys(manifest.variants).map(id=>[id,Buffer.byteLength(html)+[manifest.runtime,preview,manifest.common,manifest.commonMesh,manifest.variants[id],manifest.meshBuffers[id]].reduce((total,file)=>total+bytes(file),0)]));
+// TIMESTAMP START 2026-12-14T20:07:09-05:00 | REVISION R000001
+const sizes=Object.fromEntries(Object.keys(manifest.variants).map(id=>[id,Buffer.byteLength(html)+[manifest.runtime,manifest.common,manifest.commonMesh,manifest.variants[id],manifest.meshBuffers[id]].reduce((total,file)=>total+bytes(file),0)]));
+// TIMESTAMP END 2026-12-14T20:07:09-05:00 | REVISION R000001
 // TIMESTAMP END 2026-12-12T21:55:44-05:00 | REVISION R000006
 
 function digest(filename){const result=spawnSync(process.execPath,[__filename,'digest',filename],{encoding:'utf8',maxBuffer:1024*1024});assert.equal(result.status,0,result.stderr);return result.stdout.trim();}

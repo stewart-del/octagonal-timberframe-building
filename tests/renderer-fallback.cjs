@@ -90,7 +90,9 @@ let labels=0,packed=0,computed=0;
 const lazy={id:'lazy',schematic:true,mesh_instance:{prototype:'shape',transform:transform(0)},get vertices(){throw Error('Canvas startup must not expand instance vertices');}};
 const ordinary={id:'P0',vertices:prototype.vertices,triangles:prototype.triangles};
 // TIMESTAMP START 2026-11-10T13:34:38+00:00 | REVISION R000002
-const context={OctagonOptionalLayers:require('../src/optional-layers.js'),parts:[ordinary],schematicParts:[lazy],gl:null,physicalRenderer:null,batchRenderer:null,meshParts:[],MODEL_CONTEXT:{parametric:false,meshCache:new Map([['P0',new Float32Array(0)]])},OctagonPhysicalParts:{triangleBuffer(){packed++;throw Error('Unused GPU array');},drawingEdges(){computed++;throw Error('Unused GPU edges');}},featureEdges(){throw Error('Unused feature analysis');},document:{createElement:()=>({dataset:{},addEventListener(){}})},labelLayer:{appendChild(){labels++;}},selectPart(){}};
+// TIMESTAMP START 2026-12-14T20:07:09-05:00 | REVISION R000001
+const context={FLOOR_FOUNDATION_DATA:{},OctagonOptionalLayers:require('../src/optional-layers.js'),parts:[ordinary],schematicParts:[lazy],gl:null,physicalRenderer:null,batchRenderer:null,meshParts:[],MODEL_CONTEXT:{parametric:false,meshCache:new Map([['P0',new Float32Array(0)]])},OctagonPhysicalParts:{triangleBuffer(){packed++;throw Error('Unused GPU array');},drawingEdges(){computed++;throw Error('Unused GPU edges');}},featureEdges(){throw Error('Unused feature analysis');},document:{createElement:()=>({dataset:{},addEventListener(){}})},labelLayer:{appendChild(){labels++;}},selectPart(){}};
+// TIMESTAMP END 2026-12-14T20:07:09-05:00 | REVISION R000001
 // TIMESTAMP END 2026-11-10T13:34:38+00:00 | REVISION R000002
 vm.runInNewContext(initialization,context);assert.equal(labels,1);assert.equal(packed,0);assert.equal(computed,0);assert.equal(context.meshParts.length,0);
 // TIMESTAMP START 2026-11-10T13:34:38+00:00 | REVISION R000002

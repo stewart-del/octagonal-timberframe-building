@@ -44,70 +44,222 @@ function measurements(model,porch=false){
 // TIMESTAMP END 2026-11-02T20:56:29-05:00 | REVISION R004874
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
 function wrapDrawing(model,view){
- const w=model.wrapPorch,parts=model.wrapParts;
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+ const w=model.wrapPorch,parts=model.wrapParts,roof=w.canopy;
+ const overhang=Math.round(roof.overhang/.0254)+' in',slope=Math.round(roof.pitch*12)+' in 12';
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
  const [d,w0,w1,nw0,nw1,nn,ne,a,b,c]=w.corners;
  const ink='#243b55',wood='#efcf9f',line='#b58d5d',accent='#a6421c';
  const inch=m=>(m/.0254).toFixed(2)+' in';
- const plan=view==='top',title=plan?'WEST &amp; NORTHWEST   /   PORCH PLAN':'NORTH STAIR   /   ELEVATION';
- const svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 936" role="img" aria-label="'+title+'"><rect width="1000" height="936" fill="#fffdf8"/><g font-family="Arial,sans-serif" fill="'+ink+'">'];
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const plan=view==='top',title=plan?'WRAPAROUND ROOF   /   PORCH PLAN':'NORTH STAIR   /   ELEVATION';
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008
+ const svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1178" role="img" aria-label="'+title+'"><rect width="1000" height="1178" fill="#fffdf8"/><g font-family="Arial,sans-serif" fill="'+ink+'">'];
+// TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008
  const txt=(x,y,label,size=16,anchor='middle',color=ink)=>svg.push('<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" text-anchor="'+anchor+'" fill="'+color+'">'+label+'</text>');
  const rule=(x,y,X,Y,color=ink,width=1)=>svg.push('<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+color+'" stroke-width="'+width+'" fill="none"/>');
  const poly=(pts,fill,stroke=ink)=>svg.push('<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.7"/>');
  const box=(x,y,width,height,color)=>poly([[x,y],[x+width,y],[x+width,y+height],[x,y+height]],color);
  txt(44,50,title,25,'start');txt(950,49,'0'+(plan?1:2)+'   /   02',16,'end',accent);
  rule(44,72,956,72);
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const padRun=w.side+roof.landing-w.flight;
  if(plan){
-  const xy=([x,y])=>[615+66*x,655-66*y];
-  const face=(pieces,color)=>poly(pieces.map(xy),color);
-  face([d,c,b,a,[a[0],d[1]]],'#e4ebef');
+  const scale=38.5,xy=([x,y])=>[404+scale*x,460-scale*y],blue='#19637c';
+  const face=(pts,color,stroke=ink)=>poly(pts.map(xy),color,stroke);
+  const wall=roof.inner.map(pt=>pt.map(v=>v*w.apothem/roof.wall));
+  face(roof.outer,'#e4eef0',blue);
+  // Project the real panel seams so the change in direction at each hip is visible.
+  for(const p of parts.filter(p=>p.id.startsWith('WRAP-ROOF-SEAM-'))){
+   const pts=p.vertices.map(v=>w.basis.slice(0,2).map(row=>dot(row,v)));
+   const far=pts.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b));
+   rule(...xy(far[0]),...xy(far.at(-1)),'#bccfd4',1);
+  }
+  face(roof.inner,'#f1ede3',blue);
+  face(wall,'#fffaf0');
   face([d,w0,w1,c],wood);face([c,nw0,nw1,b],wood);
   face([w1,nw0,c],'#f6e3c6');face([nw1,nn,b],'#f6e3c6');
-  face([nn,ne,a,b],'#f8e6ce');
-  const r=66*w.run,[sx,sy]=xy(nn),length=66*w.side;
-  for(let i=1;i<8;i++)rule(sx+i*r,sy,sx+i*r,sy+length,line,2);
-  box(sx+length,sy,66*1.035,length,'#d8dad9');
-  for(let i=0;i<6;i++)rule(...xy(w.corners[i]),...xy(w.corners[i+1]),accent,4);
-  const y=sy+length/2;
-  rule(sx+length-20,y,sx+22,y,accent,4);
-  poly([[sx+16,y],[sx+32,y-8],[sx+32,y+8]],accent,accent);
-  txt(sx+length/2,y-20,'UP TO WEST',16,'middle',accent);
-  txt(sx+length/2,sy-15,'NORTH STAIR',16);
-  txt(204,627,'WEST',21);txt(204,654,inch(w.side)+' square',15);
-  txt(325,357,'NORTHWEST',20);txt(325,383,inch(w.side)+' square',15);
-  txt(164,478,'TURN',14);txt(439,250,'TURN',14);
-  txt(536,545,'OCTAGON',21);txt(536,570,'Main floor ±0',15);
+  const r=scale*w.run,[sx,sy]=xy(nn),length=scale*w.side;
+  box(sx,sy,w.flight*scale,length,'#f8e6ce');
+  box(sx+w.flight*scale,sy,padRun*scale,length,'#d8dad9');
+  for(let i=1;i<w.stepCount;i++)rule(sx+i*r,sy,sx+i*r,sy+length,line,1.8);
+  for(const [u,v] of roof.hips)rule(...xy(u),...xy(v),'#688b96',1.8);
+  face(roof.inner,'none',blue);
+  face(roof.outer,'none',blue);
+  for(let i=0;i<5;i++)rule(...xy(w.corners[i]),...xy(w.corners[i+1]),accent,3);
+  rule(sx,sy,sx+scale*w.flight,sy,accent,3);
   rule(...xy([-w.apothem,-.47]),...xy([-w.apothem,.47]),accent,7);
-  txt(349,658,'Door',15,'start',accent);
-  txt(878,150,'N',20);rule(878,165,878,222,ink,3);
-  poly([[878,162],[871,181],[885,181]],ink);
-  txt(45,819,'Two equal bays  ·  '+inch(w.side)+' per side  ·  6 in below the west door',18,'start');
-  txt(45,850,'Heavy line marks the outer guard. Both turning platforms are level.',16,'start');
+  for(const p of parts.filter(p=>p.canopy&&p.postBase!=null)){
+   const [x,y]=xy(w.basis.slice(0,2).map(row=>dot(row,p.center)));
+   box(x-3.4,y-3.4,6.8,6.8,ink);
+  }
+  const y=sy+length/2;
+  rule(sx+46,y,sx+9,y,accent,3);
+  poly([[sx+7,y],[sx+19,y-6],[sx+19,y+6]],accent,accent);
+  txt(sx+27,y-14,'UP',14,'middle',accent);
+  txt(450,219,'LANDING',15);txt(450,241,'at grade',14);
+  txt(168,456,'WEST',17);txt(168,478,'Deck',14);
+  txt(237,287,'NORTHWEST',14);txt(237,308,'Deck',14);
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  txt(404,426,'OCTAGON',23);txt(404,453,'Main cedar roof',16);
+  rule(320,476,488,476,'#99aaac');
+  txt(404,505,roof.postCount+' posts   /   '+roof.hipCount+' hip carriers',15);
+  txt(404,530,roof.braces+' timber knee braces',15);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+  txt(264,466,'Entry',14,'start',accent);
+  txt(875,155,'N',20);rule(875,170,875,224,ink,3);
+  poly([[875,166],[868,185],[882,185]],ink);
+  txt(780,306,'ROOF PLAN',17,'start',blue);
+  rule(780,319,950,319,blue);
+  for(const [i,fill,label] of [[0,'#e4eef0','Covered ground'],[1,wood,'Raised porch'],[2,'#d8dad9','Level landing']]){
+   box(780,342+i*37,19,17,fill);txt(810,356+i*37,label,15,'start');
+  }
+  box(785,457,9,9,ink);txt(810,467,'Roof post',15,'start');
+  rule(780,499,800,499,accent,4);txt(810,504,'Guard or entry',15,'start');
+  txt(780,568,'NORTH STAIR',16,'start',blue);
+  txt(780,595,inch(w.flight)+' run',15,'start');
+  txt(780,619,inch(w.side)+' wide',15,'start');
+  const gross=8*Math.tan(Math.PI/8)*(roof.rim**2-w.apothem**2)/.3048**2;
+  txt(780,683,'ROOF COVER',16,'start',blue);
+  txt(780,712,Math.round(gross).toLocaleString('en-US')+' sq ft',20,'start');
+  txt(780,736,'Outside the walls,',15,'start');
+  txt(780,757,'including overhang',15,'start');
+  const ex=560,ey=xy(nn)[1];
+  rule(ex,ey,ex,ey-scale*roof.overhang,blue,2);
+  for(const Y of [ey,ey-scale*roof.overhang])rule(ex-8,Y,ex+8,Y,blue,2);
+  txt(ex+15,ey-9,overhang,15,'start',blue);
+  txt(44,848,'Standing-seam roof on all eight sides    /    '+overhang+' past the porch and landing',18,'start',blue);
  }else{
-  // Looking south, west is on the right. Project the eight exposed treads, with
-  // the walking surface of the turning platform forming the ninth rise.
-  const scale=150,base=629,x=225,top=base-(w.deck-w.grade)*scale,edge=x+w.side*scale;
-  box(70,base,155,18,'#d8dad9');rule(45,base+18,955,base+18);
-  for(let i=0;i<8;i++){
+  // Looking south with the landing to the east and the upper turn to the west.
+  const scale=113,base=649,pad=161,x=pad+scale*padRun,edge=x+w.flight*scale;
+  const top=base-(w.deck-w.grade)*scale;
+  const tip=pad-(roof.outer[0][0]-a[0]-roof.landing)*scale;
+  const end=tip+(roof.outer[0][0]-roof.outer[1][0])*scale;
+  box(pad,base,x-pad,18,'#d8dad9');rule(45,base+18,955,base+18);
+  const low=base-(roof.eave-w.grade)*scale,peak=base-(roof.high-w.grade)*scale;
+  box(tip,peak,end-tip,low-peak,'#d6e5e7');
+  for(let X=tip+42;X<end;X+=42)rule(X,peak+1,X,low-1,'#9db9c2',1);
+  const center=(tip+end)/2;
+  svg.push('<rect x="'+(center-144)+'" y="'+((peak+low)/2-13)+'" width="288" height="26" fill="#d6e5e7"/>');
+  box(tip,low,end-tip,12,'#945531');
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  // Project the actual outer north posts and their perimeter knee braces.
+  const posts=parts.filter(p=>p.id.startsWith('WRAP-ROOF-POST-OUT0-')||
+     /^WRAP-ROOF-POST-CORNER[01]$/.test(p.id));
+  const postX=p=>edge+(b[0]-dot(w.basis[0],p.center))*scale;
+  const ht=z=>base-(z-w.grade)*scale;
+  const underside=ht(posts[0].postShoulder);
+  const left=Math.min(...posts.map(postX)),right=Math.max(...posts.map(postX));
+  box(left-9,low+12,right-left+18,underside-low-12,'#b68653');
+  for(const p of posts){
+   const post=postX(p),bottom=ht(p.postBase);
+   const width=roof.postWidth*scale;
+   box(post-width/2,underside,width,bottom-underside,wood);
+   if(p.postSupport==='pier')box(post-.127*scale,bottom,.254*scale,base-bottom,'#afb9bc');
+   for(const brace of parts.filter(q=>q.bracePost===p.id&&!q.radialBrace)){
+    const sign=Math.sign(postX(brace)-post);
+    const end=post+sign*(Math.max(...brace.vertices.map(v=>Math.abs(dot(w.basis[0],v)-dot(w.basis[0],p.center))))*scale);
+    const start=post+sign*width/2;
+    const bottom=ht(Math.min(...brace.vertices.map(v=>v[1])));
+    const lip=.144*scale;
+    poly([[start,bottom],[start,bottom-lip],[end-sign*lip,underside],[end,underside]],'#c28951');
+   }
+  }
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+  txt(center,(peak+low)/2+6,'NORTH ROOF   /   '+slope+' pitch',17);
+  for(let i=0;i<w.stepCount;i++){
    const yy=base-(i+1)*w.rise*scale,xx=x+i*w.run*scale;
    box(xx,yy,w.run*scale,base-yy,wood);
    rule(xx,yy,xx+w.run*scale,yy,ink,4);
   }
-  box(edge,top,163,22,wood);
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  const deckPost=posts.find(p=>p.postSupport==='blocked girder');
+  const support=parts.find(p=>p.id===deckPost.postPier),pierX=postX(deckPost);
+  const girderY=ht(Math.max(...support.vertices.map(v=>v[1])));
+  const deckEnd=postX(deckPost)+.50*scale;
+  box(pierX-.127*scale,girderY,.254*scale,base-girderY,'#afb9bc');
+  box(edge,top,deckEnd-edge,7.5*.0254*scale,wood);
+  box(edge,top+7.5*.0254*scale,deckEnd-edge,girderY-top-7.5*.0254*scale,'#b68653');
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
   const high=top-w.guardHeight*scale;
-  for(const [X,Y] of [[x,base-w.rise*scale],[x+w.side*scale/2,base-4.5*w.rise*scale],[edge,top]]){
+  for(const [X,Y] of [[x,base-w.rise*scale],[edge,top]]){
    rule(X,Y,X,Y-w.guardHeight*scale,ink,8);
   }
   rule(x,base-w.guardHeight*scale-w.rise*scale,edge,high,ink,7);
-  rule(edge,high,edge+163,high,ink,7);
-  txt(496,155,'EIGHT TREADS   /   NINE EQUAL RISES',22);
-  txt(496,194,inch(w.run)+' going   ·   '+inch(w.rise)+' rise   ·   '+inch(w.side)+' stair width',18);
-  txt(148,base-19,'EAST  /  GRADE',15);txt(edge+82,top-21,'WEST  /  TURN',15);
-  rule(x,690,edge,690);for(const X of [x,edge])rule(X,680,X,700);
-  txt((x+edge)/2,723,inch(w.side)+' total run',18);
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  rule(edge,high,deckEnd,high,ink,7);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+  txt(496,125,'FIVE TREADS   /   SIX EQUAL RISES',22);
+  txt(496,163,inch(w.run)+' going   ·   '+inch(w.rise)+' rise   ·   '+inch(w.side)+' stair width',18);
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  txt(412,base-21,'EAST  /  GRADE',15);
+  txt(782,723,'WEST  /  TURN',15);
+  txt(496,773,'North plate and knee braces   /   Clear above the stair',16);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+  rule(pad,690,edge,690);for(const X of [pad,x,edge])rule(X,680,X,700);
+  txt((pad+x)/2,723,inch(padRun)+' landing',18);
+  txt((x+edge)/2,723,inch(w.flight)+' run',18);
   txt(45,819,'The stair climbs west alongside the north wall to the northwest porch.',18,'start');
-  txt(45,850,'The deck is '+inch(w.deck-w.grade)+' above grade. The west entry is one 6 in step higher.',16,'start');
+  txt(45,850,'The roof reaches '+overhang+' past the porch. The deck is '+inch(w.deck-w.grade)+' above grade.',16,'start');
  }
- rule(44,875,956,875);txt(44,907,'PORCH STUDY   /   Roof omitted for clarity. Connections and loads remain unverified.',15,'start');
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008
+ // The fall and enlarged joint use the same horizontal and vertical
+ // scales within each view. Positive distance runs out toward the stair.
+ const teal='#19637c',rust='#ab6338';
+ rule(44,873,956,873);rule(600,895,600,1100,'#bbc6c7');
+ txt(44,909,'NORTH EAVE   /   SECTION',18,'start');
+ txt(635,909,'DRIP EDGE   /   ENLARGED',18,'start');
+ const scale=88,outerX=558,wallX=outerX-scale*(roof.rim-roof.wall);
+ const drop=roof.mainDripHeight-roof.high,atY=997,outerY=atY+scale*(roof.high-roof.eave);
+ const upperX=wallX+scale*roof.underlap,upperY=atY-scale*drop;
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ const postX=outerX-(roof.rim-roof.outerPlate)*scale;
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+ box(wallX-21,upperY,17,82,wood);box(postX-5,outerY-7,10,1082-outerY,wood);
+ rule(44,upperY-(upperX-44)/3,upperX,upperY,rust,7);
+ rule(wallX,atY,outerX,outerY,teal,7);
+ txt(44,1014,'Octagon',15,'start');txt(345,978,'Metal roof   /   '+slope+' pitch',16,'middle',teal);
+ rule(307,990,397,997.5,teal,2);
+ poly([[405,998],[390,992],[389,1002]],teal,teal);
+ txt(338,1062,inch(roof.rim-roof.wall)+' run   ·   '+inch(roof.high-roof.eave)+' fall',15);
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ txt(44,1098,'All eight roof faces slope away from the cedar eaves.',16,'start');
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const zoom=1300,flashing=733,drip=flashing+zoom*roof.underlap;
+ const back=flashing-zoom*(roof.wall-roof.fascia),metalY=1042,dripY=metalY-zoom*drop;
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const upturn=parts.find(p=>p.id==='WRAP-ROOF-UPSTAND-0-0');
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const up=zoom*(Math.max(...upturn.vertices.map(v=>v[1]))-roof.high);
+ box(back-16,dripY+18,16,1080-dripY-18,wood);
+ rule(640,dripY-(drip-640)/3,drip,dripY,rust,10);
+ rule(flashing,metalY-up,flashing,metalY,teal,4);
+ rule(flashing,metalY,951,metalY+(951-flashing)*roof.pitch,teal,6);
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const lap=parts.find(p=>p.id==='WRAP-ROOF-LAP-SLOPE-0');
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const yAt=v=>metalY-zoom*(v[1]-roof.high);
+ const lapStart=flashing+zoom*(Math.min(...lap.vertices.map(v=>dot(w.basis[1],v)))-roof.wall);
+ const lapEnd=flashing+zoom*(roof.kick-roof.wall);
+ const lapY=Math.min(...lap.vertices.map(yAt)),endY=Math.max(...lap.vertices.map(yAt));
+ rule(lapStart,lapY,lapEnd,endY,rust,3.5);
+ rule(lapStart,lapY,lapStart,metalY-13,rust,2);
+ rule(drip,dripY+9,drip,lapY-5,accent,2);
+ poly([[drip,lapY],[drip-4,lapY-8],[drip+4,lapY-8]],accent,accent);
+ rule(lapEnd,endY+4,lapEnd,metalY+5,accent,2);
+ poly([[lapEnd,metalY+9],[lapEnd-4,metalY+1],[lapEnd+4,metalY+1]],accent,accent);
+ txt(790,965,'Cedar drip',15,'start',rust);
+ txt(797,991,'Flashing',15,'start',rust);
+ txt(760,1034,'Apron',15,'start',teal);
+ txt(635,1098,inch(roof.kick-roof.drip)+' beyond the cedar drip',16,'start');
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ rule(44,1118,956,1118);txt(44,1148,'FRAME STUDY   /   Verify timber sizes, joints, uplift, soil and drainage before construction.',15,'start');
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
  svg.push('</g></svg>');
  return {svg:svg.join(''),parts,bounds:bounds(parts),measurements:w};
 }

@@ -20,7 +20,13 @@ function localBounds(part,porch){
  return bounds;
 }
 // TIMESTAMP END 2026-11-10T16:59:11+00:00 | REVISION R000014
-function build(foundation,porch,{allowance=.10,tubeStockLengthM=12*FT,actualTubeDiameterM=null}={}){
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+function build(foundation,porch,{allowance=.10,tubeStockLengthM=12*FT,actualTubeDiameterM=null,includePorch=true}={}){
+ if(!includePorch){
+  porch={components:[]};
+  foundation={...foundation,pads:foundation.pads?.filter(p=>p.padFor.startsWith('PIER-'))};
+ }
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
  if(!(allowance>=0&&allowance<=1))throw Error('Concrete allowance must be between zero and one');
  const columns=foundation.piers.map(p=>{
   const diameterM=actualTubeDiameterM??p.diameterM,lengthM=p.aboveGradeM+p.embedDepthM;
@@ -51,7 +57,9 @@ function build(foundation,porch,{allowance=.10,tubeStockLengthM=12*FT,actualTube
 
  });
 // TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
- if(!pours.length)throw Error('Missing modeled stair landing concrete');
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ if(includePorch&&!pours.length)throw Error('Missing modeled stair landing concrete');
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
  const pads=foundation.pads||[],byColumn=new Map(pads.map(p=>[p.padFor,p]));
  if(pads.length&&(byColumn.size!==columns.length||pads.length!==columns.length))throw Error('Footing count mismatch');
  let padVolumeM3=0;
@@ -100,7 +108,9 @@ function render(host,report,document){
 // TIMESTAMP END 2026-11-05T08:49:48+00:00 | REVISION R000037
  const round=report.columns.filter(p=>p.shape==='round'),example=round[0];
  if(example)add('p',round.length+' round forms, '+section(example)+': cut each to '+num(example.lengthM/I)+' inches from '+num(report.tubeStockLengthM/FT)+'-foot stock. Each leaves '+num(example.offcutM/FT)+' feet; total offcut '+num(report.totalTubeOffcutM/FT)+' feet. '+example.diameterBasis+'.');
- add('p',report.columns.filter(p=>p.shape==='rectangular').length+' porch columns need square forms.');
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ add('p',report.porchVolumeM3?report.columns.filter(p=>p.shape==='rectangular').length+' porch columns need square forms.':'Porch off. Quantities cover the main building only.');
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
  const table=add('table',''),head=add('thead','',table),hr=add('tr','',head);
  for(const label of ['Pier / form','Section','Full pour length','Exposed / buried','Net concrete'])add('th',label,hr);
  const body=add('tbody','',table);
@@ -108,7 +118,9 @@ function render(host,report,document){
 // TIMESTAMP START 2026-11-05T08:49:48+00:00 | REVISION R000037
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
- add('h4',report.padCount?'Square footings and north stair landing':'Additional concrete');
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ add('h4',report.padCount?(report.stairVolumeM3?'Square footings and north stair landing':'Main building footings'):'Additional concrete');
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
 // TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
 // TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
  const poursTable=add('table',''),poursHead=add('thead','',poursTable),poursRow=add('tr','',poursHead);
@@ -133,10 +145,12 @@ function footingDrawing(foundation,study,basis){
  text(40,50,'SQUARE FOOTINGS   /   STUDY',26,700);text(40,81,study.notice,15);
  line(40,100,1060,100);text(40,136,'01   /   Plan   ·   North up',19,700);
  for(const {p,e,n} of points){
-  const x=431+46*e,y=535-46*n,w=p.padWidthM*46,main=p.padFor.startsWith('PIER-');
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+  const x=355+36*e,y=466-36*n,w=p.padWidthM*36,main=p.padFor.startsWith('PIER-');
   rect(x-w/2,y-w/2,w,w,main?'#afc6da':'#efc591');
-  if(main)svg.push('<circle cx="'+x+'" cy="'+y+'" r="'+(.2032*46)+'" fill="#f9faf9" stroke="#20334c"/>');
-  else rect(x-.127*46,y-.127*46,.254*46,.254*46,'#fff9f4');
+  if(main)svg.push('<circle cx="'+x+'" cy="'+y+'" r="'+(.2032*36)+'" fill="#f9faf9" stroke="#20334c"/>');
+  else rect(x-.127*36,y-.127*36,.254*36,.254*36,'#fff9f4');
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
  }
  line(685,125,685,780);
  text(714,137,'02   /   Section through a pier',19,700);
@@ -154,7 +168,10 @@ function footingDrawing(foundation,study,basis){
  text(711,729,'and allowable bearing still need',17);text(711,753,'site-specific review.',17);
  line(40,792,1060,792);
  for(const [main,label,side,count,y] of [[true,'Building',study.mainWidth,piers.length,843],[false,'Porch',study.porchWidth,pads.length-piers.length,896]]){
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  if(!count)continue;
   rect(44,y-20,22,22,main?'#afc6da':'#efc591');
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
   const shaftArea=main?Math.PI*8**2:10**2,area=inches(side)**2;
   text(83,y,label+'   /   '+count+' pads',18,600);
   text(313,y,inches(side)+' × '+inches(side)+' × '+inches(study.thickness)+' in',18,600);

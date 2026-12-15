@@ -67,12 +67,35 @@ async function check(search,expected){
  const allIds=Object.keys(data.commonMeshRanges).concat(Object.keys(data.meshRanges));
 // TIMESTAMP START 2026-12-13T09:02:25-05:00 | REVISION R000003
 // TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
- assert.equal(data.meshCache.size,expected==='top-entry'?3292:3284);
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008
+ const roof=data.foundation.architecture.parts.filter(p=>p.canopy);
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ assert.equal(roof.length,613);
+ assert.equal(roof.filter(p=>p.kneeBrace).length,61);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ assert.equal(data.meshCache.size,(expected==='top-entry'?3231:3223)+roof.length);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+ assert(![...data.meshCache.keys()].some(k=>/PORCH|VALLEY|^MUD-(POST|ROOF|RAFTER)/.test(k)));
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008
+ assert(roof.every(p=>data.meshCache.has(p.id)));
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
  const pads=data.foundation.architecture.parts.filter(p=>p.padFor);
- assert.equal(new Set(pads.map(p=>p.padFor)).size,31);
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ assert.equal(new Set(pads.map(p=>p.padFor)).size,56);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
  assert(pads.every(p=>data.meshCache.has(p.id)));
 // TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
- for(const key of ['WRAP-W-BOARD-01','WRAP-NW-BOARD-25','WRAP-N-TREAD-8-3','WRAP-N-PAD'])
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ for(const key of ['WRAP-W-BOARD-01','WRAP-NW-BOARD-25','WRAP-N-TREAD-5-2','WRAP-N-PAD'])
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
   assert(data.meshCache.has(key),'Missing porch mesh '+key);
  assert(!data.foundation.wrapPorch.retired.some(k=>data.meshCache.has(k)),'Retired west stair or pan still present');
 // TIMESTAMP END 2026-12-13T09:02:25-05:00 | REVISION R000003
@@ -105,7 +128,9 @@ async function check(search,expected){
  assert.equal(calls.get(manifest.study),3,'A failed request is evicted so a retry can succeed');
  assert.equal(errors.length,0);
 // TIMESTAMP START 2026-12-12T22:07:47-05:00 | REVISION R000007
- return {id:expected,initialBytes:Buffer.byteLength(html)+bytes(manifest.preview)+bytes(manifest.commonMesh)+bytes(manifest.common)+bytes(manifest.runtime)+bytes(manifest.variants[expected])+bytes(manifest.meshBuffers[expected]),parts:data.meshCache.size};
+// TIMESTAMP START 2026-12-14T20:07:23-05:00 | REVISION R000002
+ return {id:expected,initialBytes:Buffer.byteLength(html)+bytes(manifest.commonMesh)+bytes(manifest.common)+bytes(manifest.runtime)+bytes(manifest.variants[expected])+bytes(manifest.meshBuffers[expected]),parts:data.meshCache.size};
+// TIMESTAMP END 2026-12-14T20:07:23-05:00 | REVISION R000002
 // TIMESTAMP END 2026-12-12T22:07:47-05:00 | REVISION R000007
 }
 (async()=>{

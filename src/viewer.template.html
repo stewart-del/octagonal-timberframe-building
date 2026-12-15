@@ -160,7 +160,23 @@ body>header #toggleControls{margin-left:0}
 #motionActions>*,#floorView>*{min-height:29px;min-width:0;font-size:12px;padding:4px 7px;border-radius:6px}
 #motionActions select,#floorView select{background:white;color:var(--ink);border:1px solid var(--line)}
 #assemblyChapter{flex:1 1 110px;max-width:100%}
+/* TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010 */
 #assemblyPlay{background:#203f74;color:white;font-weight:600;min-width:60px}
+.porch-pair{display:flex;align-items:stretch;gap:1px;min-width:0}
+.porch-pair #porchTop{border-radius:7px 0 0 7px;flex:1}
+#porchSwitch{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #2e5971;border-radius:0 7px 7px 0;color:#20364b;background:#f4f6f7;min-width:66px;padding:5px 7px}
+#porchSwitch::before{content:"";width:22px;height:13px;border-radius:8px;background:radial-gradient(circle at 6.5px 50%,#fff 4px,transparent 5px),#708393}
+#porchSwitch[aria-checked=true]{color:#fff;background:#28576f}
+#porchSwitch[aria-checked=true]::before{background:radial-gradient(circle at 15.5px 50%,#28576f 4px,transparent 5px),#fff}
+#porchSwitch:focus-visible,#porchTop:focus-visible{outline:3px solid #b56833;outline-offset:1px;z-index:1}
+#braceView[aria-pressed=true]{background:#294d64;color:white}
+@media(max-width:760px){
+ .workspace-actions{grid-template-columns:.85fr 1.35fr 1.16fr 1fr}
+ #porchSwitch{min-width:38px;flex:1;padding:2px;gap:1px;flex-direction:column}
+ #roofControls button{font-size:11px;padding:6px}
+}
+@media(max-width:360px){.workspace-actions button{font-size:10px;padding:2px}#roofControls button{padding:5px 4px}}
+/* TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010 */
 #floorView select{flex:1 1 auto}
 #floorView label{display:flex;align-items:center;font-size:12px}
 #motionActions[hidden],#floorView[hidden]{display:none!important}
@@ -177,7 +193,9 @@ body>header #toggleControls{margin-left:0}
 <!-- TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
 <!-- TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
 <button id="footingsTop" type="button" class="primary-button" aria-controls="modelViewport" disabled>Footings</button>
-<button id="porchTop" type="button" class="primary-button" aria-controls="modelViewport" disabled>Porch</button>
+<!-- TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010 -->
+<div class="porch-pair"><button id="porchTop" type="button" class="primary-button" aria-controls="modelViewport" title="View porch" disabled>Porch</button><button id="porchSwitch" type="button" role="switch" aria-label="Show porch" aria-checked="true" aria-controls="modelViewport" title="Include porch, stairs, roof and footings" disabled>On</button></div>
+<!-- TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010 -->
 <!-- TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
 <button id="openPlansTop" type="button" class="primary-button" aria-controls="plansModal" disabled>Architectural Plans</button>
 <!-- TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
@@ -225,7 +243,17 @@ body>header #toggleControls{margin-left:0}
 <!-- TIMESTAMP END 2026-11-02T21:09:01-05:00 | REVISION R004877 -->
 <!-- TIMESTAMP START 2026-11-02T14:22:13-05:00 | REVISION R004792 -->
 <!-- TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
-<section class="section" id="mudroomControls"><h2>West &amp; northwest porch</h2><label class="checkline"><input id="layerMudroom" type="checkbox" checked> Show porch</label><p class="description">Two square bays, 6 in below the west door. Follow the level turns to the north stair. Eight treads descend east to grade.</p><div class="mini-actions"><button id="viewMudroom">View porch</button><button id="northStair">North stair</button><button id="porchPlans">Porch plans</button><button id="lookInsideMudroom" aria-pressed="false">Hide porch roof</button></div><p class="description" id="mudroomStatus" role="status">Open porch · roof shown</p></section>
+<!-- TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005 -->
+<!-- TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005 -->
+<!-- TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008 -->
+<!-- TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009 -->
+<!-- TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010 -->
+<section class="section" id="mudroomControls"><h2>Wraparound roof &amp; porch</h2><label class="checkline"><input id="layerMudroom" type="checkbox" checked> Include porch, stairs, roof and footings</label><p class="description">The standing-seam roof tucks under all eight cedar eaves. It reaches 31 in past the porch and stair landing. The west and northwest decks lead to five treads down to the north landing. The other sides shelter open ground.</p><p class="description">The frame study includes 32 posts and 61 knee braces. Timber sizes, joints, uplift and soil bearing still need engineering review.</p><div class="mini-actions"><button id="viewMudroom">View porch</button><button id="inspectBraces">Porch framing</button><button id="northStair">North stair</button><button id="porchPlans">Porch plans</button><button id="lookInsideMudroom" aria-pressed="false">Hide porch roof</button></div><p class="description" id="mudroomStatus" role="status">Covered porch · roof shown</p></section>
+<!-- TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010 -->
+<!-- TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009 -->
+<!-- TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008 -->
+<!-- TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005 -->
+<!-- TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005 -->
 <!-- TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002 -->
 <!-- TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792 -->
 <details class="section" id="browsePieces" open><summary>Find a piece</summary><input id="search" class="search" placeholder="ID, type or member name" aria-label="Search pieces"><div id="partCount" class="count-line"></div><div id="partList" class="parts"></div></details>
@@ -238,7 +266,15 @@ body>header #toggleControls{margin-left:0}
 </aside>
 <!-- TIMESTAMP START 2026-11-01T23:06:10-05:00 | REVISION R004659 -->
 <!-- TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
-<!-- TIMESTAMP START 2026-11-03T08:08:16-05:00 | REVISION R004938 --><section class="viewport" id="modelViewport" tabindex="-1" aria-label="Interactive three-dimensional model"><div class="viewport-stage"><canvas id="scene" tabindex="0" aria-label="Octagon 3D model. Choose Free / WASD to travel and move the mouse to look. Q and E move down and up. Press Escape to release the mouse. In Orbit, drag to rotate."></canvas><div id="labels"></div><div id="loadReviewOverlay" aria-label="Applied self-weight and unresolved connection markers" hidden></div><div id="loadReviewViewportLegend" hidden>Applied timber self-weight only · red width = force, not pressure · ! unresolved review locations · unflagged ≠ safe</div><div id="pieceCenter" class="center-marker" hidden><span id="pieceCenterLabel"></span></div><div class="axis-key">West door · Northwest porch · North stair</div><div id="footingCaption" hidden style="position:absolute;left:12px;top:12px;max-width:min(405px,85%);padding:10px 13px;border-radius:8px;background:#fffcf4f2;color:#263a4a;box-shadow:0 2px 12px #263a4a18;font-size:13px"><strong>31 square footings · Concept study</strong><br>52 in of buried shaft + 8 in of concrete pad. Depth and bearing require site review.<div class="mini-actions" style="margin-top:6px"><button id="showPadPlan">Plan &amp; quantities</button><button id="leavePads">Full building</button></div></div><div class="hint" id="viewHint">Drag to orbit · wheel / pinch to zoom · click a piece</div><div class="legend"><span><i style="background:#a47748"></i>Frame</span><span><i style="background:#208caa"></i>Selected</span><span><i style="background:#363c40"></i>Temporary</span></div><div id="error"></div></div><div class="viewport-toolbar">
+<!-- TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005 -->
+<!-- TIMESTAMP START 2026-12-13T09:48:58-05:00 | REVISION R000006 -->
+<!-- TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009 -->
+<!-- TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010 -->
+<!-- TIMESTAMP START 2026-11-03T08:08:16-05:00 | REVISION R004938 --><section class="viewport" id="modelViewport" tabindex="-1" aria-label="Interactive three-dimensional model"><div class="viewport-stage"><canvas id="scene" tabindex="0" aria-label="Octagon 3D model. Choose Free / WASD to travel and move the mouse to look. Q and E move down and up. Press Escape to release the mouse. In Orbit, drag to rotate."></canvas><div id="labels"></div><div id="loadReviewOverlay" aria-label="Applied self-weight and unresolved connection markers" hidden></div><div id="loadReviewViewportLegend" hidden>Applied timber self-weight only · red width = force, not pressure · ! unresolved review locations · unflagged ≠ safe</div><div id="pieceCenter" class="center-marker" hidden><span id="pieceCenterLabel"></span></div><div class="axis-key">West door · Northwest porch · North stair</div><div id="roofControls" hidden style="position:absolute;top:10px;left:10px;max-width:calc(100% - 20px);padding:5px;border-radius:10px;background:#fffdf7ec;box-shadow:0 1px 8px #173b5420"><div style="display:flex;gap:4px;flex-wrap:wrap"><button id="cutRoof">Hide roof</button><button id="braceView" type="button" aria-pressed="false">Framing</button><button id="otherBay">North stair</button><button id="porchSheet" type="button" aria-controls="plansModal">Plan</button><button id="exitRoof" aria-label="Full building">✕</button></div></div><div id="footingCaption" hidden style="position:absolute;left:12px;top:12px;max-width:min(405px,85%);padding:10px 13px;border-radius:8px;background:#fffcf4f2;color:#263a4a;box-shadow:0 2px 12px #263a4a18;font-size:13px"><strong id="padCountLabel">56 square footings · Concept study</strong><br>52 in of buried shaft + 8 in of concrete pad. Depth and bearing require site review.<div class="mini-actions" style="margin-top:6px"><button id="showPadPlan">Plan &amp; quantities</button><button id="leavePads">Full building</button></div></div><div class="hint" id="viewHint">Drag to orbit · wheel / pinch to zoom · click a piece</div><div class="legend"><span><i style="background:#a47748"></i>Frame</span><span><i style="background:#208caa"></i>Selected</span><span><i style="background:#363c40"></i>Temporary</span></div><div id="error"></div></div><div class="viewport-toolbar">
+<!-- TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010 -->
+<!-- TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009 -->
+<!-- TIMESTAMP END 2026-12-13T09:48:58-05:00 | REVISION R000006 -->
+<!-- TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005 -->
 <!-- TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004 -->
 <!-- TIMESTAMP START 2026-11-06T03:14:49+00:00 | REVISION R000083 -->
 <!--__PUBLICATION_STATUS__-->
@@ -490,13 +526,38 @@ const canonicalPartId=id=>DATA.component_id_history?.[id]||id;
 const schematicLayout=MODEL_CONTEXT.parametricLayouts?.schematicLayout||OctagonFloorFoundation.roomLayout(DATA,OctagonWallJoinery.applyLayout(TimberSchematicWalls.build(parts),MODEL_CONTEXT.wallJoinery),FLOOR_FOUNDATION_DATA);
 const rawMudroomLayout=MODEL_CONTEXT.parametricLayouts?.mudroomLayout||OctagonMudroom.build(DATA);
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
-const wrap=FLOOR_FOUNDATION_DATA.wrapPorch;
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+const baseWrap=FLOOR_FOUNDATION_DATA.wrapPorch;
+const roofRise=MODEL_CONTEXT.parametric?((MODEL_CONTEXT.parameters?.wallHeightIn??OctagonParametric.BASE_WALL)-OctagonParametric.BASE_WALL)*.0254:0;
+// TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008
+const wrap=roofRise&&baseWrap?.canopy?{...baseWrap,canopy:{...baseWrap.canopy,eave:baseWrap.canopy.eave+roofRise,high:baseWrap.canopy.high+roofRise,mainDripHeight:baseWrap.canopy.mainDripHeight+roofRise}}:baseWrap;
+// TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008
+function canopyHeight(p){
+ if(!roofRise||!p.canopy)return p;
+ const post=p.postBase!=null;
+ const vertices=p.vertices.map(([x,y,z])=>[x,y+(post&&Math.abs(y-p.postBase)<1e-7?0:roofRise),z]);
+ const center=p.center.slice(),localBounds=p.localBounds.slice();
+ center[1]+=roofRise*(post?.5:1);
+ localBounds[2]+=post?0:roofRise;localBounds[3]+=roofRise;
+ MODEL_CONTEXT.meshCache?.delete(p.id);
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ return {...p,vertices,center,localBounds,label_position:center,
+    ...(post?{postShoulder:p.postShoulder+roofRise}:{}),
+    volumeM3:p.volumeM3+(post?roofRise*baseWrap.canopy.postWidth**2:0)};
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+}
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
 function revisedParametricParts(layout){
  if(!layout||!wrap)return layout?.components;
  const retired=new Set(wrap.retired);
- const kept=layout.components.filter(p=>!retired.has(p.id)&&!/^MUD-(?:SILL|LANDING|STAIR|ENTRY|GUARD|BENCH|COAT|FRONT|PAN|CHANNEL|GRATE|DRAIN|FLOOR|SIDE|SUPPORT)-?/.test(p.id));
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ const kept=layout.components.filter(p=>!retired.has(p.id)&&!p.mudroomRoof&&
+   (!p.id.startsWith('MUD-')||p.id.startsWith('MUD-THRESHOLD-'))&&!/PORCH|VALLEY/.test(p.id));
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
 // TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
- return kept.concat(FLOOR_FOUNDATION_DATA.architecture.parts.filter(p=>p.wrapPorch||p.padFor));
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+ return kept.concat(FLOOR_FOUNDATION_DATA.architecture.parts.filter(p=>p.wrapPorch||p.padFor).map(canopyHeight));
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
 // TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
 }
 const schematicParts=revisedParametricParts(MODEL_CONTEXT.parametricLayouts)||OctagonArchitecture.compose(DATA,[...schematicLayout.components,...TimberRoofCoverings.build(DATA).components,...rawMudroomLayout.components],FLOOR_FOUNDATION_DATA.architecture).components;
@@ -519,9 +580,17 @@ if(wrap){
   .filter(j=>existing.has(j.donor)&&existing.has(j.receiver))};
  mudroomLayout.dimensions={...mudroomLayout.dimensions,clearWidthM:wrap.side,clearDepthM:wrap.side,
   backFloorY_M:wrap.deck,frontFloorY_M:wrap.deck,floorSlope:0,floorFallM:0,stairWidthM:wrap.side,
-  stairRiserCount:9,stairRiserM:wrap.rise,stairTreadM:wrap.run};
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+  stairRiserCount:wrap.stepCount+1,stairRiserM:wrap.rise,stairTreadM:wrap.run};
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
  mudroomLayout.floorHeight=()=>wrap.deck;
- mudroomLayout.notes=['Square west and northwest bays linked by level landings. The stair ascends west along the north wall.'];
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ mudroomLayout.notes=['All eight standing-seam slopes begin under the cedar eaves. Two raised bays and the north stair share the roof with five open sides.',wrap.canopy.study];
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
 // TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
  const foundation=schematicLayout.foundation;
  foundation.pads=schematicParts.filter(p=>p.padFor);
@@ -588,11 +657,25 @@ function ensureScrewSeats(){
  })().catch(err=>{fittedPromise=null;throw err;});
  return fittedPromise;
 }
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+let selectPorchPlayback=null;
 async function ensureAssemblyPlayback(){
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
  if(!assemblyPlaybackPromise)assemblyPlaybackPromise=(async()=>{
   const report=typeof ASSEMBLY_STEPS_DATA==='function'?await ASSEMBLY_STEPS_DATA():ASSEMBLY_STEPS_DATA;
   const physical=[...disassemblyScene.values()].filter(p=>OctagonDisplayPresets.included(p,'complete'));
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
   const sequences=[false,true].map(frame=>OctagonOrderedExplode.fittedPlayback(report,physical,frame));
+  let main;
+  selectPorchPlayback=include=>{
+   if(include)return sequences[0];
+   if(!main){
+    const subset=PorchOption.mainOnly(report,physical);
+    main=OctagonOrderedExplode.fittedPlayback(subset.report,subset.parts);
+   }
+   return main;
+  };
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
   return sequences;
  })().catch(error=>{assemblyPlaybackPromise=null;throw error;});
  return assemblyPlaybackPromise;
@@ -675,7 +758,72 @@ $('motionSliderLabel').textContent=motionMode==='sphere'?'Spherical spread':'Dis
 // TIMESTAMP END 2026-11-03T13:30:29-05:00 | REVISION R005026
 // TIMESTAMP END 2026-11-02T15:57:59-05:00 | REVISION R004811
 // TIMESTAMP START 2026-11-02T20:19:08-05:00 | REVISION R004863
-let mudroomEnabled=true,mudroomCutaway=false,mudroomStructureOnly=false;
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+let mudroomEnabled=true,mudroomCutaway=false,mudroomStructureOnly=false,stairFocus=false;
+const PorchOption=(()=>{
+// Include the complete porch even when a component belongs to the foundation layer.
+function porchMember(p){
+ return !!(p&&(p.wrapPorch||p.id?.startsWith('MUD-')||p.padFor?.startsWith('MUD-SUPPORT-')));
+}
+function mainOnly(report,physical){
+ const parts=physical.filter(p=>!porchMember(p)),ids=new Set(parts.map(p=>p.id));
+ const events=report.installation_events.map(g=>({...g,member_ids:g.member_ids.filter(id=>ids.has(id))}))
+   .filter(g=>g.member_ids.length);
+ return {parts,report:{...report,physical_ids:[...ids],installation_events:events}};
+}
+function retime(old,next,progress,forward){
+ if(progress<=0||progress>=1)return progress;
+ const at=(forward?progress:1-progress)*old.count,step=old.steps[Math.floor(at)];
+ if(!step)return progress;
+ const i=next.steps.findIndex(g=>g.sequence>=step.sequence);
+ const fraction=i<0?1:(i+(next.steps[i].sequence===step.sequence?at%1:0))/next.count;
+ return forward?fraction:1-fraction;
+}
+return {porchMember,mainOnly,retime};
+})();
+let porchOn=true,porchFocus=false,framingOnly=false;
+const porchPreference='octagon.includePorch';
+try{porchOn=localStorage.getItem(porchPreference)!=='off';}catch{}
+function rememberPorch(on){
+ porchOn=on;
+ try{localStorage.setItem(porchPreference,on?'on':'off');}catch{}
+}
+function setPorch(on){
+ rememberPorch(on);
+ if(!on){
+  const member=id=>PorchOption.porchMember(partById.get(id));
+  if(member(isolatedId))isolatedId=null;
+  if([...selectedPartIds].some(member))clearPieceSelection();
+ }
+ if(visualSequence(motionMode)&&assemblyPlayback&&!frameScope(motionMode)&&selectPorchPlayback){
+  const old=assemblyPlayback;
+  assemblyPlayback=selectPorchPlayback(on);
+  const progress=PorchOption.retime(old,assemblyPlayback,explode,builds(motionMode));
+  const resume=playing;
+  ++motionProgressRequest;stopPlayback();refreshPhases();setExplodeProgress(progress);
+  if(resume&&progress<1)$('assemblyPlay').click();
+ }
+ syncDisplayControls();syncIsolationButton();renderList();updateDisassemblyStatus();
+ if(!$('footingCaption').hidden)fitModel();
+ else if(on&&!porchFocus&&wrap&&mudroomEnabled&&!isolatedId&&navigation==='orbit'){
+  // Opening a saved main-only scene fits a smaller footprint. Preserve its
+  // direction and pivot, backing away just enough to include the new eaves.
+  const basis=orbitBasis(),v=Math.tan(25*Math.PI/180);
+  let distance=0;
+  for(const p of [...PLAN_DATA.wrapParts,...schematicLayout.foundation.pads]){
+   if(!p.canopyPanel&&!p.padFor)continue;
+   for(const point of p.vertices){
+    const r=vsub(point,camera.target);
+    distance=Math.max(distance,Math.max(Math.abs(dot(r,basis.right))/aspect,Math.abs(dot(r,basis.up)))/v-dot(r,basis.forward));
+   }
+  }
+  camera.distance=Math.max(camera.distance,1.08*distance);
+ }
+ requestRender();
+}
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
 // TIMESTAMP END 2026-11-02T20:19:08-05:00 | REVISION R004863
 // TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792
 /*__DISPLAY_PRESETS__*/
@@ -705,7 +853,12 @@ let isolatedId=null;const hiddenPieces=new Set();let inspectionCutId=null;
 // TIMESTAMP START 2026-11-05T12:40:59+00:00 | REVISION R000041
 // TIMESTAMP START 2026-11-05T17:09:28+00:00 | REVISION R000057
 // TIMESTAMP START 2026-11-10T13:28:50+00:00 | REVISION R000001
-function layerShown(p){if(!optionalLayers.shown(p))return false;if(p.collisionEnvelopeOnly)return false;if(p.windowReference){const binding=displayLayerBindings[p.windowDisplayRole];return !!binding?.[1]();}if(p.mudroomRoof&&!mudroomEnabled)return false;const role=OctagonDisplayPresets.role(p);if(role==='deferred')return false;if(role==='mudroom'&&mudroomStructureOnly&&!OctagonDisplayPresets.included(p,'skeleton'))return false;const binding=displayLayerBindings[role];return binding?binding[1]():false;}
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+function layerShown(p){
+ if(!porchOn&&PorchOption.porchMember(p))return false;
+ if(framingOnly&&p.canopy&&p.mudroomRole==='roof')return false;
+ if(!optionalLayers.shown(p))return false;if(p.collisionEnvelopeOnly)return false;if(p.windowReference){const binding=displayLayerBindings[p.windowDisplayRole];return !!binding?.[1]();}if(p.mudroomRoof&&!mudroomEnabled)return false;const role=OctagonDisplayPresets.role(p);if(role==='deferred')return false;if(role==='mudroom'&&mudroomStructureOnly&&!OctagonDisplayPresets.included(p,'skeleton'))return false;const binding=displayLayerBindings[role];return binding?binding[1]():false;}
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
 // TIMESTAMP END 2026-11-10T13:28:50+00:00 | REVISION R000001
 // TIMESTAMP END 2026-11-05T17:09:28+00:00 | REVISION R000057
 // TIMESTAMP END 2026-11-05T12:40:59+00:00 | REVISION R000041
@@ -966,12 +1119,11 @@ let requested=false;
 // TIMESTAMP START 2026-11-10T13:53:58+00:00 | REVISION R000003
 let sceneVersion=0;
 function requestRender(sceneChanged=true){if(sceneChanged)sceneVersion++;canvasRenderer?.cancel();if(!requested){requested=true;requestAnimationFrame(render);}}
-let cameraMoving=false,cameraSettleTimer=null;
-function requestCameraRender(){
- cameraMoving=true;clearTimeout(cameraSettleTimer);
- cameraSettleTimer=setTimeout(()=>{cameraMoving=false;requestRender(false);},800);
- requestRender(false);
-}
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+// A camera change only needs a new projection. There is no mesh swap or
+// late repaint that can make edges flash when a drag or pinch stops.
+function requestCameraRender(){requestRender(false);}
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 // TIMESTAMP END 2026-11-10T13:53:58+00:00 | REVISION R000003
 // TIMESTAMP END 2026-11-08T22:10:22-05:00 | REVISION R000002
 // TIMESTAMP START 2026-11-03T07:02:34-05:00 | REVISION R004905
@@ -1087,7 +1239,9 @@ function render() {
     // TIMESTAMP START 2026-11-05T06:06:56+00:00 | REVISION R000026
 // TIMESTAMP START 2026-12-12T19:09:46-05:00 | REVISION R000004
     const sheet=activeSheet(),visibleMesh=sheet?p=>p.id!==sheet.id&&isShown(p):isShown;
-    const shown=meshParts.filter(m=>!m.batched&&visibleMesh(m.part));
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+    const shown=batchRenderer?[]:meshParts.filter(m=>visibleMesh(m.part));
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
     let partial;
     if(sheet){
      const raw=OctagonPhysicalParts.triangleBuffer(sheet),edges=featureEdges(sheet.vertices,sheet.triangles);
@@ -1124,7 +1278,10 @@ function render() {
     // TIMESTAMP START 2026-11-05T06:06:56+00:00 | REVISION R000026
 // TIMESTAMP START 2026-11-10T13:53:58+00:00 | REVISION R000003
     const drawPhysical=pass=>{
-      const navigating=cameraMoving&&selectedPartIds.size===0&&(navigation==='orbit'?camera.distance:freeFocusDistance)>5;
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+      if(!batchRenderer&&!physicalRenderer)return;
+      const navigating=finishRender.version===sceneVersion;
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 // TIMESTAMP END 2026-11-10T13:53:58+00:00 | REVISION R000003
 // TIMESTAMP START 2026-11-10T13:53:58+00:00 | REVISION R000003
 // TIMESTAMP START 2026-11-11T19:21:10+00:00 | REVISION R000003
@@ -1188,16 +1345,24 @@ function render() {
 }
 function finishRender(){
   // TIMESTAMP END 2026-11-08T22:10:22-05:00 | REVISION R000002
-  drawCavityVolumes();
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+  // Every camera frame redraws active overlays. Static control text and
+  // hidden labels only need refreshing when the scene itself changes.
+  const changed=!batchRenderer||finishRender.version!==sceneVersion;
+  finishRender.version=sceneVersion;
+  if(changed||selectedPartIds.size)drawCavityVolumes();
   drawCutFaces();
-  updateLabels();
-  updateEndLabels();
-  updateCutLabel();
-  updatePieceCenter();
-  updateEdgeMeasurementLabels();
-  updateHollowStatus();
-  updateLoadReview();
-  updateSchematicWalls();
+  if(changed||labelsOn){
+   updateLabels();
+   updateEndLabels();
+   updateCutLabel();
+   updateSchematicWalls();
+  }
+  if(changed||inspectionPartId)updatePieceCenter();
+  if(changed||edgeMeasurementsOn)updateEdgeMeasurementLabels();
+  if(changed)updateHollowStatus();
+  if(changed||loadReviewOn)updateLoadReview();
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 }
 const endLabels=['A','B'].map(end=>{const el=document.createElement('div');el.className='label detail';el.style.pointerEvents='none';$('labels').appendChild(el);return el;});
 function updateEndLabels(){for(const el of endLabels)el.style.display='none';if(!selected||!labelsOn)return;const p=parts.find(p=>p.id===selected);if(!p||!isShown(p))return;[p.axis_start,p.axis_end].forEach((point,i)=>{if(!point)return;const q=project(vadd(point,offset(p)));if(!q)return;const el=endLabels[i];el.textContent=p.id+(i?'-B':'-A')+' | R01 REF '+num(angle(p)[i?'display_end_B_off_square_deg':'display_end_A_off_square_deg'],2)+'° off square';el.style.left=q.x+'px';el.style.top=(q.y+25)+'px';el.style.display='block';});}
@@ -1414,31 +1579,49 @@ function syncDisplayControls(){
  updateMudroomControls();
 }
 // TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+// Optional layers have their own switches and never determine a preset.
+const presetParts=[...parts,...schematicParts].filter(p=>!p.collisionEnvelopeOnly&&!OctagonOptionalLayers.layer(p));
+let activePreset;
 function syncDisplayPreset(){
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 // TIMESTAMP START 2026-11-02T14:22:13-05:00 | REVISION R004792
 // TIMESTAMP START 2026-11-10T16:40:40+00:00 | REVISION R000009
- const all=[...parts,...schematicParts].filter(p=>!p.collisionEnvelopeOnly),name=Object.keys(OctagonDisplayPresets.PRESETS).find(key=>!isolatedId&&!(mudroomEnabled&&mudroomCutaway)&&all.every(p=>{
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+ const name=Object.keys(OctagonDisplayPresets.PRESETS).find(key=>!isolatedId&&!(mudroomEnabled&&mudroomCutaway)&&presetParts.every(p=>{
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 // TIMESTAMP END 2026-11-10T16:40:40+00:00 | REVISION R000009
 
 // TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792
  const shown=p.schematic?layerShown(p):visible.has(p.group)&&!hiddenPieces.has(p.id);
 // TIMESTAMP START 2026-11-10T13:28:50+00:00 | REVISION R000001
 // TIMESTAMP START 2026-11-10T16:40:40+00:00 | REVISION R000009
- const expected=p.windowReference?OctagonDisplayPresets.included({displayRole:p.windowDisplayRole},key):OctagonDisplayPresets.included(p,key);
- return !!OctagonOptionalLayers.layer(p)||(!hiddenPieces.has(p.id)&&shown)===expected;
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ const expected=(!porchOn&&PorchOption.porchMember(p))?false:
+    p.windowReference?OctagonDisplayPresets.included({displayRole:p.windowDisplayRole},key):OctagonDisplayPresets.included(p,key);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+ return (!hiddenPieces.has(p.id)&&shown)===expected;
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 // TIMESTAMP END 2026-11-10T16:40:40+00:00 | REVISION R000009
 
 // TIMESTAMP END 2026-11-10T13:28:50+00:00 | REVISION R000001
  }));
 // TIMESTAMP START 2026-11-10T16:40:40+00:00 | REVISION R000009
 // TIMESTAMP START 2026-12-12T19:09:46-05:00 | REVISION R000004
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+ activePreset=name;
+ updatePresetLabel();
+ for(const [id,key] of [['presetComplete','complete'],['presetSkeleton','skeleton'],['presetFoundation','foundation'],['presetFloor','floor']]){$(id).setAttribute('aria-pressed',String(name===key));$(id).classList[name===key?'add':'remove']('active');}
+}
+function updatePresetLabel(){
+ const name=activePreset;
  const seated=builds(motionMode)?explode===1:motionMode==='frame-assembly'?false:explode===0;
 // TIMESTAMP END 2026-12-12T19:09:46-05:00 | REVISION R000004
  const optional=key=>optionalLayers.enabled[key]?'on':'off';
  $('displayPresetStatus').textContent=name?(seated?'Assembled · ':'Sequence view · ')+OctagonDisplayPresets.PRESETS[name]+(name==='complete'?' · Fasteners '+optional('fasteners')+' · Roof pieces '+optional('roofing'):''):'Custom';
 // TIMESTAMP END 2026-11-10T16:40:40+00:00 | REVISION R000009
-
- for(const [id,key] of [['presetComplete','complete'],['presetSkeleton','skeleton'],['presetFoundation','foundation'],['presetFloor','floor']]){$(id).setAttribute('aria-pressed',String(name===key));$(id).classList[name===key?'add':'remove']('active');}
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 }
 // TIMESTAMP START 2026-11-10T16:40:40+00:00 | REVISION R000009
 function applyDisplayPreset(key,{preserveMotion=false}={}){
@@ -1454,11 +1637,17 @@ function applyDisplayPreset(key,{preserveMotion=false}={}){
 // TIMESTAMP END 2026-11-09T08:35:08-05:00 | REVISION R000001
 // TIMESTAMP START 2026-11-02T14:22:13-05:00 | REVISION R004792
 // TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
  $('footingCaption').hidden=true;
+ $('roofControls').hidden=true;
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
  if(!OctagonDisplayPresets.PRESETS[key])throw Error('Unknown preset');
 // TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
  // TIMESTAMP START 2026-11-02T20:19:08-05:00 | REVISION R004863
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ porchFocus=false;framingOnly=false;
  mudroomCutaway=false;mudroomStructureOnly=key==='skeleton';
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
  // TIMESTAMP END 2026-11-02T20:19:08-05:00 | REVISION R004863
 // TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792
 // TIMESTAMP START 2026-11-10T16:40:40+00:00 | REVISION R000009
@@ -1488,17 +1677,39 @@ function applyDisplayPreset(key,{preserveMotion=false}={}){
 
 }
 // TIMESTAMP START 2026-11-02T14:22:13-05:00 | REVISION R004792
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
 function updateMudroomControls(){
+ const toggle=$('porchSwitch');
+ toggle.setAttribute('aria-checked',String(porchOn));toggle.textContent=porchOn?'On':'Off';
+ $('layerMudroom').checked=porchOn;
+ $('roofControls').hidden=!(porchFocus&&porchOn);
+ $('braceView').setAttribute('aria-pressed',String(framingOnly));
+ $('braceView').textContent=framingOnly?'Full roof':'Framing';
+ $('padCountLabel').textContent=(porchOn?schematicLayout.foundation.pads?.length:schematicLayout.foundation.piers?.length)+' square footings · Concept study';
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
  $('lookInsideMudroom').textContent=mudroomCutaway?'Show porch roof':'Hide porch roof';
  $('lookInsideMudroom').setAttribute('aria-pressed',String(mudroomCutaway));
  // TIMESTAMP START 2026-11-02T20:19:08-05:00 | REVISION R004863
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
- $('mudroomStatus').textContent=!mudroomEnabled?'Porch hidden':mudroomStructureOnly?'Porch structure':mudroomCutaway?'West gable hidden · both turns open':'Gable over west entrance · northwest bay open';
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ $('mudroomStatus').textContent=!porchOn?'Porch off · main building only':!mudroomEnabled?'Porch enabled for building views':framingOnly?'Porch frame · 32 posts and 61 knee braces':mudroomStructureOnly?'Porch structure':mudroomCutaway?'Roof hidden · porch and stair exposed':'Eight-sided roof · 31 in past the deck and landing';
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+ $('cutRoof').textContent=mudroomCutaway?'Show roof':'Hide roof';
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+ $('otherBay').textContent=stairFocus?'All sides':'North stair';
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
 // TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
  // TIMESTAMP END 2026-11-02T20:19:08-05:00 | REVISION R004863
 }
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
-function viewMudroom(inside=false,stair=false){
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+function viewMudroom(inside=false,stair=false,showFrame=false,activate=true){
+ if(!porchOn&&activate)rememberPorch(true);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
 // TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 // TIMESTAMP START 2026-11-10T16:40:40+00:00 | REVISION R000009
  applyDisplayPreset('complete');releaseMouseLook();setNavigation('orbit');clearMovement();clearPieceSelection();isolatedId=null;
@@ -1513,18 +1724,54 @@ function viewMudroom(inside=false,stair=false){
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
  if(wrap){
   resize();
-  const focus=PLAN_DATA.wrapParts.filter(p=>p.wrapPorch&&!p.underground&&(!stair||p.id.startsWith('WRAP-N-')||p.id.startsWith('WRAP-GUARD-6-')));
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  stairFocus=stair;porchFocus=true;framingOnly=showFrame;
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+  // A covered close-up needs both halves of the junction. Leave the
+  // optional roofing bundle deferred on unrelated views.
+  if(!inside&&!optionalLayers.enabled.roofing)void setOptionalLayer('roofing',true);
+// TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008
+  $('roofControls').hidden=false;
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+  const focus=PLAN_DATA.wrapParts.filter(p=>p.wrapPorch&&!p.underground&&
+    !(inside&&(p.canopy||p.mudroomRole==='foundation'))&&
+    (!stair||p.id.startsWith('WRAP-N-')||p.id.startsWith('WRAP-GUARD-6-')||p.canopyFace===0));
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
   const points=focus.flatMap(p=>p.vertices);
   camera.target=[0,1,2].map(k=>(Math.min(...points.map(v=>v[k]))+Math.max(...points.map(v=>v[k])))/2);
-  camera.theta=stair?1.49:2.81;
-  camera.phi=stair?.39:inside?.75:.43;
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+  // Keep the nearest footing pads in view below the wide eaves.
+  if(!stair&&!inside)camera.target[1]-=wrap.foundationStudy.depth/2;
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  camera.theta=stair?1.49:showFrame?3.05:2.81;
+  if(!stair&&!inside){
+   // Include the bases below grade even with a very wide window.
+   if(showFrame)camera.target[1]=.53;
+   for(const pad of schematicLayout.foundation.pads)points.push(...pad.vertices);
+  }
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T10:39:25-05:00 | REVISION R000008
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  camera.phi=showFrame?.105:inside?(stair?.39:.75):(stair?.31:.58);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
+// TIMESTAMP END 2026-12-13T10:39:25-05:00 | REVISION R000008
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
   const frame=orbitBasis(),t=Math.tan(25*Math.PI/180);
   let distance=0;
   for(const point of points){
    const r=vsub(point,camera.target),depth=dot(r,frame.forward);
    distance=Math.max(distance,Math.abs(dot(r,frame.right))/(t*aspect)-depth,Math.abs(dot(r,frame.up))/t-depth);
   }
-  camera.distance=Math.max(5,distance*1.19);
+// TIMESTAMP START 2026-12-13T12:06:08-05:00 | REVISION R000009
+  camera.distance=Math.max(5,distance*(stair||inside?1.19:1.12));
+// TIMESTAMP END 2026-12-13T12:06:08-05:00 | REVISION R000009
  }else{
   camera.target=mudroomLayout.world(0,inside?.6:.7,d.rearZ_M+d.clearDepthM*.52);
   camera.theta=Math.atan2(w.normal[0],w.normal[2])+(inside?.10:.35);camera.phi=inside?.78:.30;camera.distance=inside?6.2:8.5;
@@ -1534,16 +1781,39 @@ function viewMudroom(inside=false,stair=false){
 }
 function initSchematicWalls(){
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
  $('porchTop').disabled=false;
- $('viewMudroom').onclick=$('porchTop').onclick=()=>viewMudroom(true);
- $('northStair').onclick=()=>viewMudroom(true,true);
- $('porchPlans').onclick=()=>{$('plansMudroom').checked=true;openPlans();};
+ $('porchSwitch').disabled=false;
+ $('porchSwitch').onclick=()=>setPorch(!porchOn);
+ $('inspectBraces').onclick=()=>viewMudroom(false,false,true);
+ $('braceView').onclick=()=>viewMudroom(false,stairFocus,!framingOnly);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+ $('viewMudroom').onclick=$('porchTop').onclick=()=>viewMudroom();
+ $('northStair').onclick=()=>viewMudroom(false,true);
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ $('otherBay').onclick=()=>viewMudroom(mudroomCutaway,!stairFocus,framingOnly);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+ $('exitRoof').onclick=()=>applyDisplayPreset('complete');
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T09:48:58-05:00 | REVISION R000006
+ $('porchSheet').onclick=$('porchPlans').onclick=()=>{$('plansMudroom').checked=true;openPlans();};
+// TIMESTAMP END 2026-12-13T09:48:58-05:00 | REVISION R000006
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
 // TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
- $('lookInsideMudroom').onclick=()=>viewMudroom(!mudroomCutaway);
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+ $('cutRoof').onclick=$('lookInsideMudroom').onclick=()=>viewMudroom(!mudroomCutaway,stairFocus);
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
 // TIMESTAMP END 2026-11-02T14:22:13-05:00 | REVISION R004792
  $('schematicFloor').onchange=()=>{foundationEnabled=floorStructureEnabled=floorFinishEnabled=$('schematicFloor').checked;syncDisplayControls();requestRender();};
  // TIMESTAMP START 2026-11-02T20:19:08-05:00 | REVISION R004863
- for(const binding of Object.values(displayLayerBindings))$(binding[0]).onchange=()=>{binding[2]($(binding[0]).checked);if(binding[0]==='layerMudroom')mudroomStructureOnly=false;syncDisplayControls();requestRender();};
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ for(const binding of Object.values(displayLayerBindings))$(binding[0]).onchange=()=>{
+  if(binding[0]==='layerMudroom'){setPorch($('layerMudroom').checked);return;}
+  binding[2]($(binding[0]).checked);syncDisplayControls();requestRender();
+ };
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
  // TIMESTAMP END 2026-11-02T20:19:08-05:00 | REVISION R004863
  for(const [id,key] of [['presetComplete','complete'],['presetSkeleton','skeleton'],['presetFoundation','foundation'],['presetFloor','floor']])$(id).onclick=()=>applyDisplayPreset(key);
 // TIMESTAMP START 2026-12-12T18:40:29-05:00 | REVISION R000001
@@ -1835,7 +2105,14 @@ function interiorCenter(){
 function fitModel(){
  inspectionPivot=null;inspectionPartId=null;inspectionCutId=null;resize();
  // TIMESTAMP START 2026-11-05T06:06:56+00:00 | REVISION R000026
- const shown=[...parts,...schematicParts].filter(isShown),verts=shown.flatMap(p=>OctagonPhysicalParts.bounds(p).corners.map(v=>vadd(v,offset(p))));if(!verts.length)return;
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+ const shown=[...parts,...schematicParts].filter(isShown),verts=[];
+ for(const p of shown){
+  const delta=offset(p);
+  for(const v of OctagonPhysicalParts.bounds(p).corners)verts.push(vadd(v,delta));
+ }
+ if(!verts.length)return;
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
  // TIMESTAMP END 2026-11-05T06:06:56+00:00 | REVISION R000026
  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(const v of verts)for(let i=0;i<3;i++){min[i]=Math.min(min[i],v[i]);max[i]=Math.max(max[i],v[i]);}
  const wholeRoom=!isolatedId&&parts.filter(p=>p.group==='perimeter_posts').every(isShown);
@@ -1924,7 +2201,11 @@ for(const p of parts)for(const c of p.reference_end_faces||[]){const f=normalize
 const cutMeshes=cuts.map(face=>{const raw=[];for(const tri of face.triangles)for(const i of tri)raw.push(...face.vertices[i],...face.normal);return {face,count:raw.length/6,buffer:gl?buildBuffer(raw):null};});
 function cutVisible(face){const p=partById.get(face.part_id);return p&&isShown(p)&&(face.reference?showEndRefs:showCutFaces)&&(!selected||p.id===selected);}
 function cutOffset(face){const p=partById.get(face.part_id);return vadd(offset(p),vmul(face.normal,.002+cutExplode*.55));}
-function drawCutFaces(){if(gl){for(const m of cutMeshes){if(!cutVisible(m.face))continue;gl.uniform3fv(loc.translation,cutOffset(m.face));gl.uniform3fv(loc.color,m.face.id===selectedCut?[.85,.18,.40]:m.face.reference?[.49,.38,.73]:[.95,.58,.15]);gl.uniform1f(loc.lineMode,1);bind(m.buffer);gl.drawArrays(gl.TRIANGLES,0,m.count);}}else if(fallback){for(const m of cutMeshes){if(!cutVisible(m.face))continue;const off=cutOffset(m.face);for(const tri of m.face.triangles){const pp=tri.map(i=>project(vadd(m.face.vertices[i],off)));if(pp.some(q=>!q))continue;fallback.beginPath();pp.forEach((p,i)=>i?fallback.lineTo(p.x,p.y):fallback.moveTo(p.x,p.y));fallback.closePath();fallback.fillStyle=m.face.reference?'#8064ba':'#ef9526';fallback.fill();}}}}
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+function drawCutFaces(){
+ if(!showCutFaces&&!showEndRefs)return;
+ if(gl){for(const m of cutMeshes){if(!cutVisible(m.face))continue;gl.uniform3fv(loc.translation,cutOffset(m.face));gl.uniform3fv(loc.color,m.face.id===selectedCut?[.85,.18,.40]:m.face.reference?[.49,.38,.73]:[.95,.58,.15]);gl.uniform1f(loc.lineMode,1);bind(m.buffer);gl.drawArrays(gl.TRIANGLES,0,m.count);}}else if(fallback){for(const m of cutMeshes){if(!cutVisible(m.face))continue;const off=cutOffset(m.face);for(const tri of m.face.triangles){const pp=tri.map(i=>project(vadd(m.face.vertices[i],off)));if(pp.some(q=>!q))continue;fallback.beginPath();pp.forEach((p,i)=>i?fallback.lineTo(p.x,p.y):fallback.moveTo(p.x,p.y));fallback.closePath();fallback.fillStyle=m.face.reference?'#8064ba':'#ef9526';fallback.fill();}}}}
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 const cutLabel=document.createElement('div');cutLabel.className='label detail selected';labelLayer.appendChild(cutLabel);
 function updateCutLabel(){cutLabel.style.display='none';if(!labelsOn)return;const f=cuts.find(c=>c.id===selectedCut&&c.part_id===selected);if(!f||!cutVisible(f))return;const q=project(vadd(f.center,cutOffset(f)));if(!q)return;cutLabel.textContent=f.id+' · '+f.part_id+' · '+angleText(surfaceAngles(partById.get(f.part_id),f).offSquare)+' off square'+(f.mate_part_id?' ↔ '+f.mate_part_id:'');cutLabel.style.left=q.x+'px';cutLabel.style.top=q.y+'px';cutLabel.style.display='block';}
 function appendCutList(host,p){const list=document.createElement('div'),title=document.createElement('h2');title.textContent='Cut surfaces / references';list.appendChild(title);const buckets=new Map();for(const f of cuts.filter(f=>f.part_id===p.id)){const key=f.reference?'R01 A/B reference surfaces':'Related member: '+(f.mate_part_id||'unassigned');if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(f);}if(!buckets.size){const t=document.createElement('div');t.className='cut-info';t.textContent='No separate cut faces recorded for this piece.';list.appendChild(t);}for(const [key,faces] of buckets){const group=document.createElement('details'),summary=document.createElement('summary');summary.textContent=key+' · '+faces.length+' patches';group.appendChild(summary);for(const f of faces){const button=document.createElement('button');button.className='cut-button';button.textContent=f.id+' · '+angleText(surfaceAngles(p,f).offSquare)+' off square';button.onclick=()=>selectCut(f);group.appendChild(button);}list.appendChild(group);}const note=document.createElement('div');note.className='description';note.textContent='Related IDs identify the receiving member. The surfaces show geometric contact; bearing area and connection details remain unresolved.';list.appendChild(note);host.appendChild(list);const detail=document.createElement('div');detail.id='cutDetail';detail.className='cut-info';host.appendChild(detail);}
@@ -2136,7 +2417,10 @@ function setExplodeProgress(progress){
  $('explodeValue').textContent=(explode*100).toFixed(3).replace(/\.?0+$/,'')+'%';
 // TIMESTAMP END 2026-11-10T13:53:58+00:00 | REVISION R000003
 // TIMESTAMP START 2026-11-10T13:53:58+00:00 | REVISION R000003
- updateDisassemblyStatus();syncDisplayPreset();sceneVersion++;requestCameraRender();
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+ // Only progress changed. Don't rescan the entire inventory for each tick.
+ updateDisassemblyStatus();updatePresetLabel();requestRender();
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
 // TIMESTAMP END 2026-11-10T13:53:58+00:00 | REVISION R000003
 }
 // TIMESTAMP START 2026-11-05T06:13:38+00:00 | REVISION R000027
@@ -2438,7 +2722,9 @@ function updateConcreteTakeoff(){
  try{
   const diameter=$('tubeInsideDiameter'),allowance=$('concreteAllowance');
   if(!diameter.checkValidity()||!allowance.checkValidity()||allowance.value==='')throw Error('Enter an allowance from 0 to 100% and a positive actual inside diameter.');
-  concreteReport=OctagonFoundationTakeoff.build(schematicLayout.foundation,mudroomLayout,{allowance:Number(allowance.value)/100,actualTubeDiameterM:diameter.value===''?null:Number(diameter.value)*.0254});
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  concreteReport=OctagonFoundationTakeoff.build(schematicLayout.foundation,mudroomLayout,{includePorch:porchOn,allowance:Number(allowance.value)/100,actualTubeDiameterM:diameter.value===''?null:Number(diameter.value)*.0254});
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
   OctagonFoundationTakeoff.render($('concreteTakeoff'),concreteReport,document);$('concreteInputStatus').textContent='';$('downloadConcrete').disabled=false;
  }catch(error){concreteReport=null;$('concreteTakeoff').replaceChildren();$('concreteInputStatus').textContent=error.message;$('downloadConcrete').disabled=true;}
 }
@@ -2446,12 +2732,18 @@ function updateConcreteTakeoff(){
 // TIMESTAMP START 2026-12-13T09:06:20-05:00 | REVISION R000004
 function openPierSettingOut(id=null){releaseMouseLook();clearMovement();pierReturnFocus=document.activeElement;const report=OctagonFloorFoundation.build(DATA);pierSVG=OctagonFloorFoundation.settingOutSVG(report);
  if(wrap){
-  const sheet=OctagonFoundationTakeoff.footingDrawing(schematicLayout.foundation,wrap.foundationStudy,wrap.basis);
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+  const base=schematicLayout.foundation;
+  const foundation=porchOn?base:{...base,pads:base.pads.filter(p=>!PorchOption.porchMember(p))};
+  const sheet=OctagonFoundationTakeoff.footingDrawing(foundation,wrap.foundationStudy,wrap.basis);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
   const detail=pierSVG.replace('6ft below-grade column shown','square base dimensions on the first sheet');
   const h=Number(detail.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)?.[1]||2600);
   pierSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 '+(1040+h)+'">'+
    sheet.replace('<svg ','<svg width="1100" height="1040" ')+detail.replace('<svg ','<svg y="1040" width="1100" height="'+h+'" ')+'</svg>';
- }$('pierTitle').textContent=(id?id+' · ':'')+(report.piers.length+(wrap?.piers.length??4))+' pier forms, concrete and main setting-out';updateConcreteTakeoff();$('pierDrawing').innerHTML=pierSVG;$('pierModal').classList.add('open');document.querySelector('header').inert=true;document.querySelector('main').inert=true;$('closePierModal').focus();}
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ }$('pierTitle').textContent=(id?id+' · ':'')+(report.piers.length+(porchOn?(wrap?.piers.length??4):0))+' pier forms, concrete and main setting-out';updateConcreteTakeoff();$('pierDrawing').innerHTML=pierSVG;$('pierModal').classList.add('open');document.querySelector('header').inert=true;document.querySelector('main').inert=true;$('closePierModal').focus();}
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
 // TIMESTAMP END 2026-12-13T09:06:20-05:00 | REVISION R000004
 // TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002
 $('concreteAllowance').oninput=updateConcreteTakeoff;$('tubeInsideDiameter').oninput=updateConcreteTakeoff;
@@ -2489,7 +2781,9 @@ async function setMotionMode(mode){
    const [sequences,fasteners,roof]=await Promise.all([ensureAssemblyPlayback(),setOptionalLayer('fasteners',true),setOptionalLayer('roofing',true),ensureScrewSeats()]);
    if(request!==motionRequest)return;
    if(!fasteners||!roof)throw Error('A construction layer could not load. Select the sequence again to retry.');
-   assemblyPlayback=sequences[frameScope(mode)?1:0];
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+   assemblyPlayback=frameScope(mode)?sequences[1]:selectPorchPlayback(porchOn);
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
    $('motionSliderLabel').textContent=builds(mode)?'Assembly progress':'Disassembly progress';
    refreshPhases();
    explode=builds(mode)?1:0;fitModel();explode=0;
@@ -2533,7 +2827,16 @@ function openStudyView(){
  if(MODEL_CONTEXT.id!=='top-entry'||MODEL_CONTEXT.parametric)return;
  const view=window.location?.hash?.slice(1);
 // TIMESTAMP START 2026-12-13T08:51:43-05:00 | REVISION R000002
- if(view==='porch'||view==='north-stair'){viewMudroom(true,view==='north-stair');return;}
+// TIMESTAMP START 2026-12-13T09:30:13-05:00 | REVISION R000005
+// TIMESTAMP START 2026-12-13T12:31:28-05:00 | REVISION R000010
+ if(['porch','porch-frame','north-stair','porch-open','north-stair-open'].includes(view)){
+  // A saved Off choice survives a reload. Explicit porch navigation can still restore it.
+  if(!porchOn&&view.startsWith('north-stair'))applyDisplayPreset('complete');
+  else viewMudroom(view.endsWith('-open'),view.startsWith('north-stair'),view==='porch-frame',false);
+  return;
+ }
+// TIMESTAMP END 2026-12-13T12:31:28-05:00 | REVISION R000010
+// TIMESTAMP END 2026-12-13T09:30:13-05:00 | REVISION R000005
  if(view==='porch-plans'){$('plansMudroom').checked=true;openPlans();return;}
  if(!['frame','floor','building'].includes(view))return;
 // TIMESTAMP END 2026-12-13T08:51:43-05:00 | REVISION R000002

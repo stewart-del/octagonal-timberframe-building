@@ -25,7 +25,9 @@ function cavityDataFor(p){
  return CAVITIES.available===false?null:CAVITIES.parts?.[p.id];
 }
 function cavityRecords(){
- if(!showHollows)return [];
+// TIMESTAMP START 2026-12-14T20:07:23-05:00 | REVISION R000002
+ if(!showHollows||!selectedPartIds.size)return [];
+// TIMESTAMP END 2026-12-14T20:07:23-05:00 | REVISION R000002
 // TIMESTAMP START 2026-11-02T20:38:50-05:00 | REVISION R004870
  const candidates=[...parts,...(typeof schematicParts==='undefined'?[]:schematicParts.filter(p=>p.joineryCavity))];
 // TIMESTAMP END 2026-11-02T20:38:50-05:00 | REVISION R004870

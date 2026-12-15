@@ -23,8 +23,13 @@ const origin=process.env.PREVIEW_URL||'http://127.0.0.1:8766/';
   });
   fs.writeFileSync('/workspace/scratch/assembly-navigation-progress.json',JSON.stringify(result.navigation));
   console.log('Camera navigation measured');
-  assert(result.navigation.after.batch.navigationFrames>0,'Camera frames use reduced drawing meshes');
-  assert(result.navigation.after.batch.navigationVertices<result.navigation.after.batch.vertices*.4);
+// TIMESTAMP START 2026-12-14T17:54:13-05:00 | REVISION R005290
+  const moving=result.navigation.after.batch,rest=result.navigation.before.batch;
+  assert(moving.navigationFrames>rest.navigationFrames,'Camera-only draws were exercised');
+  assert.equal(moving.navigationVertices,rest.vertices,'Retain exact faces during navigation');
+  assert.equal(moving.visibleEdges,rest.visibleEdges,'Retain feature lines during navigation');
+  assert.equal(moving.rebuilds,rest.rebuilds,'Movement never repacks geometry');
+// TIMESTAMP END 2026-12-14T17:54:13-05:00 | REVISION R005290
   assert.equal(result.navigation.after.batch.stateUpdates,result.navigation.before.batch.stateUpdates,'Camera frames reuse piece state');
   assert.equal(result.navigation.after.instances.instanceBuilds,result.navigation.before.instances.instanceBuilds,'Camera frames reuse hardware transforms');
   const box=await page.locator('#scene').boundingBox();
